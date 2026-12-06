@@ -2,12 +2,15 @@ package com.vydrop.mobile;
 
 import android.Manifest;
 import android.app.Activity;
+import android.app.LoaderManager;
 import android.content.*;
+import android.database.Cursor;
 import android.content.pm.PackageManager;
 import android.graphics.Typeface;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
 import android.os.*;
+import android.provider.MediaStore;
 import android.view.*;
 import android.widget.*;
 import androidx.lifecycle.LiveData;
@@ -15,12 +18,13 @@ import androidx.lifecycle.Observer;
 import androidx.work.*;
 import java.util.*;
 
-public final class MainActivity extends Activity {
+public final class MainActivity extends Activity implements LoaderManager.LoaderCallbacks<Cursor> {
     private static final int INK = 0xff231f25, MUTED = 0xff655d64, RED = 0xffac2544;
     private LinearLayout page, rows;
     private EditText input;
     private WorkManager work;
     private LiveData<List<WorkInfo>> jobs;
+    private Cursor savedFiles;
     private final Observer<List<WorkInfo>> observer = this::render;
 
     @Override public void onCreate(Bundle state) {
@@ -28,6 +32,7 @@ public final class MainActivity extends Activity {
         work = WorkManager.getInstance(this);
         buildPage();
         jobs = work.getWorkInfosByTagLiveData(VideoWorker.TAG);
+        getLoaderManager().initLoader(0, null, this);
         if (state == null && (getIntent().getFlags() & Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY) == 0)
             receive(getIntent());
     }
@@ -94,25 +99,43 @@ public final class MainActivity extends Activity {
         page.setFocusableInTouchMode(true); page.requestFocus();
     }
 
+    @Override public Loader<Cursor> onCreateLoader(int id, Bundle args) {
+        String[] columns = { MediaStore.Downloads._ID, MediaStore.Downloads.DISPLAY_NAME };
+        return new CursorLoader(this, MediaStore.Downloads.EXTERNAL_CONTENT_URI, columns,
+                "relative_path = ? AND is_pending = 0 AND mime_type LIKE ?",
+                new String[]{ Environment.DIRECTORY_DOWNLOADS + "/Vydrop/", "video/%" }, "date_added DESC, _id DESC");
+    }
+
+    @Override public void onLoadFinished(Loader<Cursor> loader, Cursor data) {
+        savedFiles = data;
+        render(jobs.getValue());
+    }
+
+    @Override public void onLoaderReset(Loader<Cursor> loader) {
+        savedFiles = null;
+        render(jobs.getValue());
+    }
+
+    private LinearLayout downloadCard(String title) {
+        LinearLayout card = new LinearLayout(this);
+        card.setOrientation(LinearLayout.VERTICAL); card.setPadding(dp(16),dp(12),dp(16),dp(12));
+        card.setBackground(box(0xffffffff, 0xffe1dce0)); add(rows, card, -2, 10);
+        card.addView(label(title, 16, INK, true));
+        return card;
+    }
+
     private void render(List<WorkInfo> values) {
         rows.removeAllViews();
-        if (values == null || values.isEmpty()) {
-            add(rows, label(getString(R.string.empty), 16, MUTED, false), -2, 12);
-            return;
-        }
-        List<WorkInfo> sorted = new ArrayList<>(values);
+        List<WorkInfo> sorted = values == null ? new ArrayList<>() : new ArrayList<>(values);
         sorted.sort(Comparator.comparing((WorkInfo w) -> tag(w, "time=")).reversed());
         for (WorkInfo info : sorted) {
-            LinearLayout card = new LinearLayout(this);
-            card.setOrientation(LinearLayout.VERTICAL); card.setPadding(dp(16),dp(12),dp(16),dp(12));
-            card.setBackground(box(0xffffffff, 0xffe1dce0)); add(rows, card, -2, 10);
+            if (info.getState() == WorkInfo.State.SUCCEEDED) continue;
             Data out = info.getOutputData();
             String title = out.getString("title");
-            card.addView(label(title == null ? tag(info, "site=") : title, 16, INK, true));
+            LinearLayout card = downloadCard(title == null ? tag(info, "site=") : title);
             WorkInfo.State state = info.getState();
             int status = switch(state) {
                 case RUNNING -> R.string.working;
-                case SUCCEEDED -> R.string.saved;
                 case FAILED -> R.string.failed;
                 case CANCELLED -> R.string.stopped;
                 default -> R.string.queued;
@@ -123,15 +146,21 @@ public final class MainActivity extends Activity {
             if (state == WorkInfo.State.FAILED && out.getString("error") != null) detail += "\n" + out.getString("error");
             add(card, label(detail, 14, MUTED, false), -2, 4);
             Button action = null;
-            if (!state.isFinished()) action = button(getString(R.string.cancel), () -> work.cancelWorkById(info.getId()));
-            if (state == WorkInfo.State.SUCCEEDED) action = button(getString(R.string.open), () -> open(out.getString("uri")));
+            if (!state.isFinished()) action = button(getString(R.string.cancel), () -> sendBroadcast(CancelDownload.intent(this, info.getId())));
             if (state == WorkInfo.State.FAILED && out.getString("url") != null) action = button(getString(R.string.retry), () -> startDownload(out.getString("url")));
             if (action != null) card.addView(action, -2, dp(48));
         }
+        if (savedFiles != null && savedFiles.moveToFirst()) {
+            do {
+                Uri uri = ContentUris.withAppendedId(MediaStore.Downloads.EXTERNAL_CONTENT_URI, savedFiles.getLong(0));
+                LinearLayout card = downloadCard(savedFiles.getString(1));
+                add(card, label(getString(R.string.saved), 14, MUTED, false), -2, 4);
+                card.addView(button(getString(R.string.open), () -> open(uri)), -2, dp(48));
+            } while (savedFiles.moveToNext());
+        }
+        if (rows.getChildCount() == 0) add(rows, label(getString(R.string.empty), 16, MUTED, false), -2, 12);
     }
-    private void open(String value) {
-        if (value == null) return;
-        Uri uri = Uri.parse(value);
+    private void open(Uri uri) {
         try { startActivity(new Intent(Intent.ACTION_VIEW).setDataAndType(uri, getContentResolver().getType(uri)).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)); }
         catch (ActivityNotFoundException | SecurityException ex) { Toast.makeText(this, R.string.unavailable, Toast.LENGTH_LONG).show(); }
     }

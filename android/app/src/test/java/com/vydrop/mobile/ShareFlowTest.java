@@ -3,15 +3,29 @@ package com.vydrop.mobile;
 import android.app.Application;
 import android.content.*;
 import android.content.pm.PackageManager;
+import android.content.CursorLoader;
+import android.database.MatrixCursor;
+import android.database.Cursor;
+import android.database.sqlite.SQLiteDatabase;
+import android.net.ConnectivityManager;
+import android.provider.MediaStore;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
 import android.os.Bundle;
 import androidx.work.*;
 import androidx.work.testing.WorkManagerTestInitHelper;
+import androidx.work.testing.TestListenableWorkerBuilder;
+import java.nio.file.Files;
+import java.io.File;
+import java.util.UUID;
 import java.util.List;
 import org.junit.*;
 import org.junit.runner.RunWith;
 import org.robolectric.*;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowContentResolver;
 import static org.junit.Assert.*;
 
 @RunWith(RobolectricTestRunner.class)
@@ -58,5 +72,71 @@ public class ShareFlowTest {
         assertNull(ShareLink.parse("file:///tmp/movie"));
         assertNull(ShareLink.parse("https://user:password@example.org/a"));
         assertNull(ShareLink.parse("https://example.org/a https://example.org/b"));
+    }
+
+    @Test public void interruptedWorkReusesPartialBytesAndCancellationRemovesOnlyThatJob() throws Exception {
+        UUID id = UUID.randomUUID();
+        File partial = new File(DownloadFiles.prepare(app, id), "clip.mp4.part");
+        byte[] bytes = {1, 2, 3, 4};
+        Files.write(partial.toPath(), bytes);
+        VideoWorker worker = TestListenableWorkerBuilder.from(app, VideoWorker.class).setId(id)
+                .setInputData(new Data.Builder().putString("url", "https://example.org/video").build()).build();
+        Shadows.shadowOf(app.getSystemService(ConnectivityManager.class)).setActiveNetworkInfo(null);
+        assertEquals(ListenableWorker.Result.retry(), worker.doWork());
+        assertArrayEquals(bytes, Files.readAllBytes(new File(DownloadFiles.prepare(app, id), partial.getName()).toPath()));
+        File other = DownloadFiles.prepare(app, UUID.randomUUID());
+        DownloadFiles.discard(DownloadFiles.directory(app, id));
+        assertFalse(partial.exists());
+        assertTrue(other.isDirectory());
+        assertTrue(VideoWorker.transientConnectionFailure("Connection reset by peer"));
+        assertFalse(VideoWorker.transientConnectionFailure("No space left on device"));
+    }
+
+    @Test public void completedFileAppearsAndOpensWithNoWorkHistory() throws Exception {
+        assertTrue(downloads().isEmpty());
+        ActivityController<MainActivity> screen = Robolectric.buildActivity(MainActivity.class).setup();
+        MainActivity activity = screen.get();
+        CursorLoader loader = (CursorLoader) activity.onCreateLoader(0, null);
+        assertEquals(MediaStore.Downloads.EXTERNAL_CONTENT_URI, loader.getUri());
+        assertArrayEquals(new String[]{"Download/Vydrop/", "video/%"}, loader.getSelectionArgs());
+        assertTrue(loader.getSelection().contains("is_pending = 0"));
+        SQLiteDatabase catalog = SQLiteDatabase.create(null);
+        catalog.execSQL("CREATE TABLE downloads (_id INTEGER PRIMARY KEY, _display_name TEXT, relative_path TEXT, is_pending INTEGER, mime_type TEXT, date_added INTEGER)");
+        catalog.execSQL("INSERT INTO downloads VALUES (42,'My saved clip.mp4','Download/Vydrop/',0,'video/mp4',10)," +
+                "(43,'Pending','Download/Vydrop/',1,'video/mp4',20),(44,'Other folder','Download/',0,'video/mp4',30)");
+        ShadowContentResolver.registerProviderInternal("media", new ContentProvider() {
+            @Override public boolean onCreate() { return true; }
+            @Override public Cursor query(android.net.Uri uri, String[] projection, String selection, String[] args, String sort) {
+                return catalog.query("downloads", projection, selection, args, null, null, sort);
+            }
+            @Override public String getType(android.net.Uri uri) { return "video/mp4"; }
+            @Override public android.net.Uri insert(android.net.Uri uri, ContentValues v) { throw new UnsupportedOperationException(); }
+            @Override public int update(android.net.Uri uri, ContentValues v, String s, String[] a) { throw new UnsupportedOperationException(); }
+            @Override public int delete(android.net.Uri uri, String s, String[] a) { throw new UnsupportedOperationException(); }
+        });
+        Cursor cursor = loader.loadInBackground();
+        assertEquals(1, cursor.getCount());
+        activity.onLoadFinished(loader, cursor);
+        View content = activity.findViewById(android.R.id.content);
+        assertNotNull(findText(content, "My saved clip.mp4"));
+        findText(content, activity.getString(R.string.open)).performClick();
+        assertEquals(ContentUris.withAppendedId(MediaStore.Downloads.EXTERNAL_CONTENT_URI, 42),
+                Shadows.shadowOf(activity).getNextStartedActivity().getData());
+        activity.onLoadFinished(loader, new MatrixCursor(loader.getProjection()));
+        assertNull(findText(content, "My saved clip.mp4"));
+        screen.pause().stop().destroy();
+        cursor.close();
+        catalog.close();
+    }
+
+    private static TextView findText(View view, String text) {
+        if (view instanceof TextView label && text.contentEquals(label.getText())) return label;
+        if (view instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                TextView match = findText(group.getChildAt(i), text);
+                if (match != null) return match;
+            }
+        }
+        return null;
     }
 }

@@ -25,7 +25,24 @@ with tempfile.TemporaryDirectory() as tmp:
                     "-f", "lavfi", "-i", "sine=frequency=440", "-t", "1", "-c:v", "mpeg4",
                     "-c:a", "aac", str(source)], check=True)
     (root / "post.html").write_text('<title>Share fixture</title><video controls src="fixture.mp4"></video>')
-    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=tmp)
+    original = source.read_bytes()
+    prefix_size = len(original) // 2
+    resumed = threading.Event()
+
+    class MediaHandler(http.server.SimpleHTTPRequestHandler):
+        def do_GET(self):
+            if self.path == "/fixture.mp4" and self.headers.get("Range") == f"bytes={prefix_size}-":
+                self.send_response(206)
+                self.send_header("Content-Type", "video/mp4")
+                self.send_header("Content-Length", str(len(original) - prefix_size))
+                self.send_header("Content-Range", f"bytes {prefix_size}-{len(original) - 1}/{len(original)}")
+                self.end_headers()
+                self.wfile.write(original[prefix_size:])
+                resumed.set()
+            else:
+                super().do_GET()
+
+    handler = functools.partial(MediaHandler, directory=tmp)
     with http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
         thread = threading.Thread(target=server.serve_forever, daemon=True)
         thread.start()
@@ -39,5 +56,11 @@ with tempfile.TemporaryDirectory() as tmp:
                 probe = subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(output)])
                 assert {s["codec_type"] for s in json.loads(probe)["streams"]} == {"audio", "video"}
                 print("Verified audio and video from", route)
+            output = root / "interrupted.mp4"
+            output.with_suffix(".mp4.part").write_bytes(original[:prefix_size])
+            subprocess.run([sys.executable, str(engine), "--ignore-config", "--continue", "-o", str(output),
+                            f"http://127.0.0.1:{server.server_port}/fixture.mp4"], check=True)
+            assert resumed.is_set() and output.read_bytes() == original
+            print("Verified resume from the saved offset and byte-identical completed video")
         finally:
             server.shutdown()

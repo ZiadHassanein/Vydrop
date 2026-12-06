@@ -4,6 +4,7 @@ import android.app.*;
 import android.content.*;
 import android.content.pm.ServiceInfo;
 import android.net.Uri;
+import android.net.ConnectivityManager;
 import android.os.Environment;
 import android.os.SystemClock;
 import android.provider.MediaStore;
@@ -28,16 +29,21 @@ public final class VideoWorker extends Worker {
         Context context = getApplicationContext();
         String url = getInputData().getString("url");
         if (url == null || !url.equals(ShareLink.parse(url))) return Result.failure();
-        File staging = new File(context.getCacheDir(), "video-" + getId());
+        ConnectivityManager connectivity = context.getSystemService(ConnectivityManager.class);
+        if (connectivity.getActiveNetwork() == null) return Result.retry();
+        File staging = DownloadFiles.directory(context, getId());
+        boolean retry = false;
         try {
             setForegroundAsync(foreground()).get();
-            if (!staging.isDirectory() && !staging.mkdir()) throw new IOException("Could not prepare download storage.");
+            ensureRunning();
+            DownloadFiles.prepare(context, getId());
             YoutubeDL engine = YoutubeDL.getInstance();
             engine.init(context);
             FFmpeg.getInstance().init(context);
             ensureRunning();
             YoutubeDLRequest request = new YoutubeDLRequest(url);
             request.addOption("--ignore-config");
+            request.addOption("--continue");
             request.addOption("--no-playlist");
             request.addOption("--playlist-end", "1");
             request.addOption("--match-filter", "!is_live");
@@ -58,6 +64,11 @@ public final class VideoWorker extends Worker {
             Uri saved = publish(files[0]);
             return Result.success(new Data.Builder().putString("uri", saved.toString()).putString("title", files[0].getName()).build());
         } catch (Exception failure) {
+            if (isStopped() || connectivity.getActiveNetwork() == null ||
+                    (getRunAttemptCount() < 3 && transientConnectionFailure(failure.getMessage()))) {
+                retry = true;
+                return Result.retry();
+            }
             String detail = failure.getMessage();
             if (detail == null || detail.trim().isEmpty()) detail = context.getString(R.string.failed);
             String[] lines = detail.trim().split("\\R");
@@ -65,10 +76,16 @@ public final class VideoWorker extends Worker {
             return Result.failure(new Data.Builder().putString("error", detail.substring(0, Math.min(detail.length(), 210)))
                     .putString("url", url).build());
         } finally {
-            File[] files = staging.listFiles();
-            if (files != null) for (File file : files) file.delete();
-            staging.delete();
+            if (!retry && !isStopped()) DownloadFiles.discard(staging);
         }
+    }
+
+    static boolean transientConnectionFailure(String detail) {
+        if (detail == null) return false;
+        String text = detail.toLowerCase(Locale.ROOT);
+        return text.contains("connection reset") || text.contains("network is unreachable") ||
+                text.contains("timed out") || text.contains("temporary failure in name resolution") ||
+                text.contains("connection aborted") || text.contains("remote end closed connection");
     }
 
     private Uri publish(File video) throws IOException, InterruptedException {
@@ -119,7 +136,7 @@ public final class VideoWorker extends Worker {
                 .setSmallIcon(R.drawable.vydrop).setContentTitle("Vydrop").setContentText(context.getString(R.string.working))
                 .setOngoing(true).setContentIntent(open)
                 .addAction(new Notification.Action.Builder(null, context.getString(R.string.cancel),
-                        WorkManager.getInstance(context).createCancelPendingIntent(getId())).build()).build();
+                        CancelDownload.notificationAction(context, getId())).build()).build();
         return new ForegroundInfo(getId().hashCode(), notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
     }
 
