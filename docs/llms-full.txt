@@ -36,6 +36,7 @@ Source: https://github.com/ZiadHassanein/Vydrop/blob/main/README.md
 Vydrop video downloader logo
 
   [Download Vydrop v4.4.19 ZIP for Windows — App and extensions](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.19/Vydrop-v4.4.19-win-x64.zip)
+  [Download the Vydrop 0.1.0 test APK for Android 10 and later](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.1.0/Vydrop-Android-0.1.0-test.apk)
 
   [Total GitHub release downloads](https://github.com/ZiadHassanein/Vydrop/releases)
 

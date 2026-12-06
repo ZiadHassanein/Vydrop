@@ -2,6 +2,7 @@
 
 <p align="center">
   <a href="https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.19/Vydrop-v4.4.19-win-x64.zip"><img src="assets/download-windows.svg" width="210" alt="Download Vydrop v4.4.19 ZIP for Windows — App and extensions"></a>
+  <a href="https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.1.0/Vydrop-Android-0.1.0-test.apk"><img src="assets/download-android.svg" width="210" alt="Download the Vydrop 0.1.0 test APK for Android 10 and later"></a>
   <br>
   <br><br>
   <a href="https://github.com/ZiadHassanein/Vydrop/releases"><img src="https://img.shields.io/github/downloads/ZiadHassanein/Vydrop/total?label=release%20downloads&amp;color=CB2D42" alt="Total GitHub release downloads"></a>
