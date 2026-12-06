@@ -1,0 +1,10 @@
+<resources>
+<string name="share_target">Vydrop</string><string name="downloads">Downloads</string>
+<string name="hint">Paste a video link</string><string name="download">Download</string>
+<string name="empty">Share a video link to Vydrop to start downloading.</string>
+<string name="invalid">Share one http or https video link.</string><string name="queued">Queued</string>
+<string name="working">Downloading</string><string name="failed">Download failed</string>
+<string name="stopped">Cancelled</string><string name="saved">Saved in Downloads/Vydrop</string>
+<string name="cancel">Cancel</string><string name="open">Open video</string><string name="retry">Retry</string>
+<string name="channel">Video downloads</string><string name="unavailable">No player could open this file. Check Downloads/Vydrop.</string>
+</resources>

@@ -1,0 +1,10 @@
+<resources>
+<string name="share_target">Vydrop</string><string name="downloads">التنزيلات</string>
+<string name="hint">الصق رابط فيديو</string><string name="download">تنزيل</string>
+<string name="empty">شارك رابط فيديو مع Vydrop لبدء تنزيله.</string>
+<string name="invalid">شارك رابط فيديو واحدًا يبدأ بـ http أو https.</string><string name="queued">في الانتظار</string>
+<string name="working">جارٍ التنزيل</string><string name="failed">فشل التنزيل</string>
+<string name="stopped">أُلغي التنزيل</string><string name="saved">حُفظ في Downloads/Vydrop</string>
+<string name="cancel">إلغاء</string><string name="open">فتح الفيديو</string><string name="retry">إعادة المحاولة</string>
+<string name="channel">تنزيلات الفيديو</string><string name="unavailable">تعذّر فتح الملف. راجع مجلد Downloads/Vydrop.</string>
+</resources>
