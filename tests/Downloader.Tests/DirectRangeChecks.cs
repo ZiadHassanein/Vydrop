@@ -7,6 +7,14 @@ internal static class DirectRangeChecks
 {
     private static void Check(bool condition, string message) { if (!condition) throw new Exception(message); Console.WriteLine("PASS: " + message); }
     private sealed class InlineProgress(Action<DownloadProgress> report) : IProgress<DownloadProgress> { public void Report(DownloadProgress p) => report(p); }
+    private sealed class StalledStream : MemoryStream
+    {
+        public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
+        {
+            await Task.Delay(Timeout.Infinite, cancellationToken);
+            return 0;
+        }
+    }
     private sealed class Server(byte[] bytes, string mode = "normal") : HttpMessageHandler
     {
         internal int Requests;
@@ -27,6 +35,12 @@ internal static class DirectRangeChecks
             byte[] payload = bytes[(int)from..((int)to + 1)];
             if (mode == "truncated-once" && number == 2) payload = payload[..32768];
             var response = new HttpResponseMessage(HttpStatusCode.PartialContent) { Content = new ByteArrayContent(payload) };
+            if (mode == "stalled-probe" && number == 1)
+            {
+                response.Content.Dispose();
+                response.Content = new StreamContent(new StalledStream());
+                response.Content.Headers.ContentLength = 1;
+            }
             response.Headers.ETag = new(mode == "changed" && number > 1 ? "\"changed\"" : "\"stable\"");
             response.Content.Headers.ContentType = new MediaTypeHeaderValue("video/mp4");
             response.Content.Headers.ContentRange = new ContentRangeHeaderValue(from, mode == "wrong-range" && number > 1 ? to - 1 : to, bytes.Length);
@@ -46,6 +60,17 @@ internal static class DirectRangeChecks
             Check(file != null && SHA256.HashData(File.ReadAllBytes(file)).SequenceEqual(SHA256.HashData(bytes)) && server.Requests == workers + 1, "Parallel ranges assemble exact original bytes using strong validators with " + workers + " workers");
             string original = Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(file)));
             Check(await engine.TryDownloadAsync(options, null, CancellationToken.None) == null && original == Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(file))), "Existing completed files are never overwritten by the range engine");
+        }
+        using (var client = new HttpClient(new Server(bytes, "stalled-probe")))
+        using (var engine = new DirectRangeDownloader(client))
+        {
+            var queue = new DownloadQueue();
+            var entry = queue.Add(Options(Path.Combine(root, "stalled-probe")));
+            await queue.RunJobAsync(entry.Id, async (options, progress, token) =>
+                new DownloadResult { FilePath = await engine.TryDownloadAsync(options, progress, token), Completed = 1 },
+                (_, _) => Task.CompletedTask);
+            Check(entry.State == QueueState.Completed && entry.Attempts == 2 && File.Exists(entry.Result.FilePath),
+                "A stalled range probe is a retryable network timeout and the queue finishes on retry");
         }
         foreach (string mode in new[] { "ignored", "no-validator" })
         {

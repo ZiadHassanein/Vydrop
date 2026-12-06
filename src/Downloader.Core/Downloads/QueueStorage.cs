@@ -57,12 +57,14 @@ public sealed partial class DownloadQueue
     }
     internal static void ValidateSnapshot(QueueSnapshot snapshot)
     {
-        if (snapshot == null || snapshot.Version != 1 || snapshot.Jobs == null || snapshot.Jobs.Count > Capacity) throw new InvalidDataException();
+        if (snapshot == null || snapshot.Version != 1 || snapshot.Jobs == null) throw new InvalidDataException();
+        int unfinished = 0;
         var ids = new HashSet<Guid>();
         foreach (var job in snapshot.Jobs)
         {
             if (job == null || job.Options == null || job.Files == null || job.Files.Length > 1000 || job.Id == Guid.Empty || !ids.Add(job.Id) || !Enum.IsDefined(job.State) || !double.IsFinite(job.Percent) || string.IsNullOrWhiteSpace(job.Options.Url) || job.Options.Url.Length > 8192 || job.Title?.Length > 4096) throw new InvalidDataException();
             if (job.Options.Playlist is { } playlist && (playlist.Entries == null || playlist.Entries.Count > 10000 || playlist.Entries.Any(entry => entry == null))) throw new InvalidDataException();
+            if (job.State != QueueState.Completed && ++unfinished > Capacity) throw new InvalidDataException();
         }
     }
     private static DownloadOptions WithJobIdentity(DownloadOptions value, Guid id) { value.JobId = id; return value; }

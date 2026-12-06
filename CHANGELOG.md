@@ -4,6 +4,15 @@ All notable user-facing changes are recorded here. Use the versioned release lin
 
 ## [Unreleased]
 
+## [4.4.20] - 2026-12-06
+
+### Fixed
+
+- Completed Library items no longer count toward the 100 unfinished-download limit.
+- Switching a queue link from audio to video selects a supported format and quality.
+- Batch links start without subtitles selected for a different video.
+- A stalled connection during a direct MP4 range check triggers a network retry.
+
 ## [4.4.19] - 2026-11-15
 
 ### Added
@@ -312,6 +321,7 @@ All notable user-facing changes are recorded here. Use the versioned release lin
 - Builds run the recommended .NET analyzers and code-style rules with warnings treated as errors; sources use file-scoped namespaces and an explicit line-ending policy.
 
 [Unreleased]: https://github.com/ZiadHassanein/Vydrop/tree/main
+[4.4.20]: https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.20
 [4.3.0]: https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.3.0
 [4.2.5]: https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.2.5
 [4.2.4]: https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.2.4

@@ -223,7 +223,7 @@ internal static class Texts
         { "Open the queue to start or manage downloads.", "افتح قائمة التنزيلات لبدء التنزيل أو إدارة الروابط." },
         { "Could not add download", "تعذّرت إضافة التنزيل" },
         { "Languages shown come from the first available playlist video. Availability may vary for other videos.", "اللغات المعروضة من أول فيديو متاح بالقائمة. قد تختلف الترجمة المتوفرة في بقية الفيديوهات." },
-        { "The queue can hold at most 100 downloads. Remove finished items first.", "يمكن إضافة 100 تنزيل إلى القائمة كحد أقصى. أزل التنزيلات المكتملة أولًا." },
+        { "The queue can hold at most 100 unfinished downloads.", "يمكن أن تضم القائمة 100 تنزيل غير مكتمل كحد أقصى." },
         { "{0} links added to the queue.", "عدد الروابط المضافة للقائمة: {0}." },
         { "Queue paused", "التنزيلات متوقفة مؤقتًا" },
         { "Queue finished", "انتهت التنزيلات" },

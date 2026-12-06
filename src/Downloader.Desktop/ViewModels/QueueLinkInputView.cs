@@ -29,7 +29,7 @@ public sealed class QueueLinkInputView : ObservableObject
     private QualityChoice selectedQuality;
     private readonly QueueMediaTypeChoice videoType, audioType;
     private IReadOnlyList<QueueMediaTypeChoice> mediaTypes = Array.Empty<QueueMediaTypeChoice>();
-    private IReadOnlyList<string> formats = Array.Empty<string>();
+    private string[] formats = Array.Empty<string>();
 
     internal QueueLinkInputView(Func<string, string> translate, Action<QueueLinkInputView> changed, DownloadOptions defaults)
     {
@@ -47,6 +47,7 @@ public sealed class QueueLinkInputView : ObservableObject
     public bool HasOutputOptions => metadata != null || playlist;
     public bool HasPendingOutput => !string.IsNullOrWhiteSpace(Url) && !HasOutputOptions && !HasError;
     public bool CanChooseOutput => HasOutputOptions && !checking;
+    internal bool ReadyToQueue => CanChooseOutput && !HasError && selectedQuality != null && Formats.Contains(SelectedFormat);
     internal bool NeedsInspection => HasPendingOutput && !checking;
     internal DateTime ChangedAtUtc { get; private set; }
     public string StatusLabel => translate(checking ? "Checking formats…" : "Waiting to check formats…");
@@ -114,6 +115,8 @@ public sealed class QueueLinkInputView : ObservableObject
     {
         RefreshMediaTypes();
         RefreshFormats();
+        if (!audio && formats.Length > 0 && !formats.Contains(SelectedFormat))
+            videoFormat = Enum.Parse<VideoContainer>(formats[0], true);
         OnPropertyChanged(nameof(Formats)); OnPropertyChanged(nameof(SelectedFormat));
         if (!HasOutputOptions)
         {
@@ -166,8 +169,6 @@ public sealed class QueueLinkInputView : ObservableObject
         metadata = info.Collection == null ? info : null; playlist = info.Collection != null;
         RefreshMediaTypes();
         if (!MediaTypes.Any(choice => choice.Audio == audio)) audio = MediaTypes[0].Audio;
-        RefreshFormats();
-        if (!Formats.Contains(SelectedFormat)) videoFormat = Enum.Parse<VideoContainer>(Formats[0], true);
         RefreshQualities(); OnPropertyChanged(string.Empty);
     }
     internal void UsePlaylistOptions() { metadata = null; playlist = true; videoFormat = VideoContainer.Mp4; height = 0; RefreshQualities(); OnPropertyChanged(string.Empty); }
@@ -183,6 +184,7 @@ public sealed class QueueLinkInputView : ObservableObject
         request.Audio = audio; request.VideoContainer = videoFormat; request.AudioEncoding = audioFormat;
         request.Height = height; request.AudioBitrate = bitrate; request.AudioSource = metadata?.AudioSource;
         request.Selection = null; request.QualityKey = null; request.Playlist = null;
+        request.Captions = null;
         // Never attach a different editor video's identity or stale selection to a batch link.
         request.StableOutputName = metadata?.Title; request.ThumbnailUrl = metadata?.ThumbnailUrl;
         request.Uploader = metadata?.Uploader; request.Duration = metadata?.Duration ?? 0;

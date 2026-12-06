@@ -32,12 +32,12 @@ public sealed partial class MainViewModel
             RefreshQueueLinkLabels();
         });
         PasteQueueLinkCommand = new RelayCommand<QueueLinkInputView>(field => PasteQueueLinks(field, actions.ClipboardText()));
-        AddLinksCommand = new RelayCommand(() => { AddLinks(); }, () => !QueueLinkInputs.Any(field => field.HasPendingOutput) && QueueLinkInputs.Any(field => !string.IsNullOrWhiteSpace(field.Url) && field.HasOutputOptions && !field.HasError));
+        AddLinksCommand = new RelayCommand(() => { AddLinks(); }, () => !QueueLinkInputs.Any(field => field.HasPendingOutput) && QueueLinkInputs.Any(field => field.ReadyToQueue));
         QueueDownloadCommand = new AsyncRelayCommand(async () =>
         {
             if (HasDraftLinks && !AddLinks()) return;
             if (QueuePrimaryCommand.CanExecute(null)) await QueuePrimaryCommand.ExecuteAsync(null);
-        }, () => IsIdle && (HasDraftLinks ? QueueLinkInputs.Where(field => !string.IsNullOrWhiteSpace(field.Url)).All(field => field.HasOutputOptions && !field.HasError) : QueuePrimaryCommand.CanExecute(null)));
+        }, () => IsIdle && (HasDraftLinks ? QueueLinkInputs.Where(field => !string.IsNullOrWhiteSpace(field.Url)).All(field => field.ReadyToQueue) : QueuePrimaryCommand.CanExecute(null)));
         QueueLinkInputs.Add(NewQueueLinkInput());
         RefreshQueueLinkLabels();
     }
@@ -145,7 +145,7 @@ public sealed partial class MainViewModel
     {
         if (QueueLinkInputs.Any(field => field.HasPendingOutput)) return false;
         int added = 0;
-        foreach (var field in QueueLinkInputs.Where(field => !string.IsNullOrWhiteSpace(field.Url) && field.HasOutputOptions && !field.HasError).ToArray())
+        foreach (var field in QueueLinkInputs.Where(field => field.ReadyToQueue).ToArray())
         {
             try
             {

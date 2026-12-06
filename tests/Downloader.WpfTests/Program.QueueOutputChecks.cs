@@ -78,8 +78,14 @@ internal static partial class Program
         model.SelectLanguageCommand.Execute("en");
         model.LibraryFilterCommand.Execute("all"); model.OpenWorkspace(WorkspacePage.QueueComposer);
         Check(video.SelectedFormat == "MKV" && audio.SelectedQuality.Bitrate == 128, "Navigation preserves each draft's output choices");
-        var stale = new DownloadOptions { StableOutputName = "Wrong editor video", SourcePage = "https://example.test/wrong", MediaId = "wrong" };
+        var switched = new QueueLinkInputView(x => x, _ => { }, new DownloadOptions { Audio = true, VideoContainer = VideoContainer.WebM });
+        switched.SetMetadata(new VideoInfo { HasAudio = true, Qualities = { new VideoQuality { Resolution = 720 } } });
+        switched.Audio = false;
+        Check(switched.ReadyToQueue && switched.SelectedFormat == "MP4" && switched.SelectedQuality.Height == 720,
+            "Switching from audio to video selects a supported format and resolution");
+        var stale = new DownloadOptions { StableOutputName = "Wrong editor video", SourcePage = "https://example.test/wrong", MediaId = "wrong", Captions = new("ar", false, CaptionFormat.Srt) };
         video.ApplyOutput(stale);
+        Check(stale.Captions == null, "Batch links do not inherit the other video's subtitle selection");
         Check(stale.StableOutputName == video.InspectedTitle && stale.StableOutputName != "Wrong editor video" && stale.SourcePage == null && stale.MediaId == null && stale.Selection == null,
             "Batch jobs use their own identity and never another editor video's selection");
         model.AddLinkFieldCommand.Execute(null); var changed = model.QueueLinkInputs[^1];

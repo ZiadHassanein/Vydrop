@@ -28,7 +28,7 @@ internal sealed class DirectRangeDownloader : IDisposable
             headersDeadline.CancelAfter(TimeSpan.FromSeconds(20));
             HttpResponseMessage response;
             try { response = await client.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, headersDeadline.Token).ConfigureAwait(false); }
-            catch (OperationCanceledException) when (!token.IsCancellationRequested) { throw new HttpRequestException("The media server did not send response headers in time."); }
+            catch (OperationCanceledException ex) when (!token.IsCancellationRequested) { throw new HttpRequestException("The media connection timed out waiting for response headers.", ex); }
             if ((int)response.StatusCode is not (301 or 302 or 303 or 307 or 308)) return response;
             var location = response.Headers.Location;
             response.Dispose();
@@ -41,8 +41,7 @@ internal sealed class DirectRangeDownloader : IDisposable
     internal async Task<string> TryDownloadAsync(DownloadOptions options, IProgress<DownloadProgress> progress, Action<string> validate, CancellationToken token)
     {
         if (!options.DirectFileAcceleration || options.Connections is not (2 or 4 or 8) || options.JobId == Guid.Empty || options.Audio || options.PlaylistItem || options.Captions != null || options.VideoContainer != VideoContainer.Mp4 || !new Uri(options.Url).AbsolutePath.EndsWith(".mp4", StringComparison.OrdinalIgnoreCase)) return null;
-        using var probeTimeout = CancellationTokenSource.CreateLinkedTokenSource(token); probeTimeout.CancelAfter(TimeSpan.FromSeconds(20));
-        using var probe = await RequestAsync(options.Url, 0, 0, null, probeTimeout.Token).ConfigureAwait(false);
+        using var probe = await RequestAsync(options.Url, 0, 0, null, token).ConfigureAwait(false);
         var range = probe.Content.Headers.ContentRange;
         string etag = probe.Headers.ETag is { IsWeak: false } validator ? validator.Tag : null;
         long size = range?.Length ?? 0;
@@ -50,10 +49,17 @@ internal sealed class DirectRangeDownloader : IDisposable
         if (probe.StatusCode != HttpStatusCode.PartialContent || range?.Unit != "bytes" || range.From != 0 || range.To != 0 || size < 1024 * 1024 || size > 1024L * 1024 * 1024 * 1024 || etag == null ||
             probe.Content.Headers.ContentType?.MediaType != "video/mp4" || probe.Content.Headers.ContentEncoding.Any(e => e != "identity")) return null;
         if (probe.Content.Headers.ContentLength is { } probeLength && probeLength != 1) return null;
-        using (var body = await probe.Content.ReadAsStreamAsync(probeTimeout.Token).ConfigureAwait(false))
+        using var probeTimeout = CancellationTokenSource.CreateLinkedTokenSource(token);
+        probeTimeout.CancelAfter(TimeSpan.FromSeconds(20));
+        try
         {
+            using var body = await probe.Content.ReadAsStreamAsync(probeTimeout.Token).ConfigureAwait(false);
             byte[] one = new byte[1];
             if (await body.ReadAsync(one, probeTimeout.Token).ConfigureAwait(false) != 1 || await body.ReadAsync(one, probeTimeout.Token).ConfigureAwait(false) != 0) return null;
+        }
+        catch (OperationCanceledException ex) when (!token.IsCancellationRequested)
+        {
+            throw new HttpRequestException("The media connection timed out checking range support.", ex);
         }
         int workers = options.Connections;
         string validatorId = Convert.ToHexStringLower(SHA256.HashData(Encoding.UTF8.GetBytes(etag + "\n" + size.ToString(System.Globalization.CultureInfo.InvariantCulture))))[..24];

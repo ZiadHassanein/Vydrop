@@ -8,7 +8,7 @@ internal static class QueueRecoveryChecks
     {
         string root = Path.Combine(AppContext.BaseDirectory, "queue-recovery-" + Guid.NewGuid().ToString("N"));
         var failures = new List<string>();
-        foreach (var check in new Func<string, Task>[] { BackupChecks, InvalidSnapshotChecks, ScheduledStartChecks, CompletionMetadataChecks })
+        foreach (var check in new Func<string, Task>[] { BackupChecks, InvalidSnapshotChecks, ScheduledStartChecks, CompletionMetadataChecks, LibraryCapacityChecks })
         {
             try { await check(Path.Combine(root, check.Method.Name)); }
             catch (Exception error) { failures.Add(error.Message); Console.WriteLine("FAIL: " + error.Message); }
@@ -46,6 +46,21 @@ internal static class QueueRecoveryChecks
         try { store.Save(invalid); } catch (InvalidDataException) { rejected = true; }
         Check(rejected && File.ReadAllBytes(store.FilePath).SequenceEqual(primary) && File.ReadAllBytes(store.FilePath + ".backup").SequenceEqual(backup),
             "Invalid replacement snapshots cannot modify either valid queue file");
+        return Task.CompletedTask;
+    }
+
+    private static Task LibraryCapacityChecks(string root)
+    {
+        var store = new LocalQueueStorage(root);
+        var snapshot = new QueueSnapshot();
+        for (int i = 0; i < DownloadQueue.Capacity; i++)
+            snapshot.Jobs.Add(new() { Id = Guid.NewGuid(), State = QueueState.Completed, Options = new() { Url = "https://example.com/" + i } });
+        store.Save(snapshot);
+        var queue = new DownloadQueue(store);
+        queue.Add(new() { Url = "https://example.com/another" });
+        var reloaded = new DownloadQueue(store);
+        Check(reloaded.Entries.Count(e => e.State == QueueState.Completed) == DownloadQueue.Capacity && reloaded.Entries.Count(e => e.State == QueueState.Pending) == 1,
+            "A full Library permits a new download and all entries survive restart");
         return Task.CompletedTask;
     }
 
