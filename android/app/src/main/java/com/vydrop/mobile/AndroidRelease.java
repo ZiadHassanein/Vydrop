@@ -1,18 +1,12 @@
 package com.vydrop.mobile;
 
-import android.content.Context;
-import android.content.pm.PackageInfo;
-import android.content.pm.PackageManager;
-import android.content.pm.Signature;
 import android.os.Build;
-import androidx.work.Data;
 import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 import java.io.*;
 import java.net.*;
 import java.nio.charset.StandardCharsets;
-import java.security.*;
 import java.util.Arrays;
 import java.util.regex.Pattern;
 
@@ -34,12 +28,12 @@ final class AndroidRelease {
         return "https://github.com/" + REPO + "/releases/download/android-v" + version + "/" + name;
     }
 
-    static PackageInfo installed(Context context) throws PackageManager.NameNotFoundException {
-        return context.getPackageManager().getPackageInfo(context.getPackageName(), PackageManager.GET_SIGNING_CERTIFICATES);
+    String page() {
+        return "https://github.com/" + REPO + "/releases/tag/android-v" + version;
     }
 
-    static AndroidRelease check(Context app) throws Exception {
-        HttpURLConnection connection = connect(API);
+    static AndroidRelease check() throws Exception {
+        HttpURLConnection connection = connect();
         try (InputStream in = connection.getInputStream(); ByteArrayOutputStream bytes = new ByteArrayOutputStream()) {
             byte[] buffer = new byte[16384];
             int count;
@@ -48,15 +42,16 @@ final class AndroidRelease {
                 bytes.write(buffer, 0, count);
             }
             JSONArray releases = new JSONArray(bytes.toString(StandardCharsets.UTF_8.name()));
-            return select(releases, installed(app).versionName, Arrays.asList(Build.SUPPORTED_ABIS).contains("arm64-v8a"));
+            return select(releases, BuildConfig.VERSION_NAME, Arrays.asList(Build.SUPPORTED_ABIS).contains("arm64-v8a"));
         } finally {
             connection.disconnect();
         }
     }
 
-    static HttpURLConnection connect(String url) throws IOException {
-        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
+    private static HttpURLConnection connect() throws IOException {
+        HttpURLConnection connection = (HttpURLConnection) new URL(API).openConnection();
         connection.setUseCaches(false);
+        connection.setInstanceFollowRedirects(false);
         connection.setConnectTimeout(15000);
         connection.setReadTimeout(30000);
         connection.setRequestProperty("User-Agent", "Vydrop-Android");
@@ -102,56 +97,13 @@ final class AndroidRelease {
         return universal;
     }
 
-    boolean arm64() { return name.contains("-arm64-"); }
+    boolean arm64() { return name.endsWith("-arm64.apk"); }
 
     private boolean valid() {
         if (version == null || name == null || digest == null || !VERSION.matcher(version).matches()) return false;
         String prefix = "Vydrop-Android-" + version + "-";
-        return (name.equals(prefix + "arm64-test.apk") || name.equals(prefix + "universal-test.apk"))
+        return (name.equals(prefix + "arm64.apk") || name.equals(prefix + "universal.apk"))
                 && digest.matches("sha256:[a-fA-F0-9]{64}") && size > 0 && size <= 512L * 1024 * 1024;
     }
 
-    Data data() {
-        return new Data.Builder().putString("version", version).putString("name", name)
-                .putString("digest", digest).putLong("size", size).build();
-    }
-
-    static AndroidRelease from(Data data) {
-        AndroidRelease release = new AndroidRelease(data.getString("version"), data.getString("name"),
-                data.getString("digest"), data.getLong("size", 0));
-        if (!release.valid()) throw new SecurityException("Invalid release");
-        return release;
-    }
-
-    File file(Context app) { return new File(new File(app.getCacheDir(), "updates"), name); }
-
-    void verifyBytes(File file) throws IOException, NoSuchAlgorithmException {
-        if (file.length() != size) throw new SecurityException("Incomplete APK");
-        MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
-        try (InputStream input = new FileInputStream(file)) {
-            byte[] buffer = new byte[131072];
-            int n;
-            while ((n = input.read(buffer)) != -1) sha256.update(buffer, 0, n);
-        }
-        StringBuilder hex = new StringBuilder("sha256:");
-        for (byte b : sha256.digest()) hex.append(Integer.toHexString((b & 255) + 256).substring(1));
-        if (!digest.equalsIgnoreCase(hex.toString())) throw new SecurityException("Invalid APK digest");
-    }
-
-    void verify(Context app, File file) throws Exception {
-        verifyBytes(file);
-        PackageInfo current = installed(app);
-        PackageInfo apk = app.getPackageManager().getPackageArchiveInfo(file.getAbsolutePath(), PackageManager.GET_SIGNING_CERTIFICATES);
-        if (apk == null || apk.signingInfo == null || current.signingInfo == null)
-            throw new SecurityException("Missing APK signature");
-        verifyIdentity(current, apk, current.signingInfo.getApkContentsSigners(), apk.signingInfo.getApkContentsSigners());
-    }
-
-    void verifyIdentity(PackageInfo current, PackageInfo apk, Signature[] expected, Signature[] actual) {
-        if (!current.packageName.equals(apk.packageName) || !version.equals(apk.versionName)
-                || apk.getLongVersionCode() <= current.getLongVersionCode() || compare(version, current.versionName) <= 0)
-            throw new SecurityException("Unexpected APK");
-        if (expected == null || expected.length == 0 || !Arrays.equals(expected, actual))
-            throw new SecurityException("APK signer mismatch");
-    }
 }

@@ -9,7 +9,7 @@ import android.widget.*;
 
 final class Views {
     private final Activity activity;
-    final int ink, muted, accent, page, surface, outline, line, selection, navigation, action, success;
+    final int ink, muted, accent, page, surface, outline, line, selection, navigation, action, success, tonal, onAction;
 
     Views(Activity activity) {
         this.activity = activity;
@@ -24,9 +24,15 @@ final class Views {
         navigation = activity.getColor(R.color.navigation);
         action = activity.getColor(R.color.action);
         success = activity.getColor(R.color.success);
+        tonal = activity.getColor(R.color.tonal);
+        onAction = activity.getColor(R.color.on_action);
     }
 
     int dp(int size) { return Math.round(size * activity.getResources().getDisplayMetrics().density); }
+
+    boolean compactHeight() { return activity.getResources().getConfiguration().screenHeightDp < 480; }
+
+    boolean largeText() { return activity.getResources().getConfiguration().fontScale > 1.3f; }
 
     LinearLayout column() {
         LinearLayout layout = new LinearLayout(activity);
@@ -55,12 +61,13 @@ final class Views {
         label.setText(text);
         label.setTextSize(size);
         label.setTextColor(color);
-        if (bold) label.setTypeface(Typeface.DEFAULT, Typeface.BOLD);
+        if (bold) label.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         return label;
     }
 
     TextView heading(int title) {
-        TextView label = text(activity.getString(title), 24, ink, true);
+        TextView label = text(activity.getString(title), compactHeight() ? 22 : 28, ink, true);
+        label.setPadding(0, dp(compactHeight() ? 0 : 8), 0, dp(4));
         label.setAccessibilityHeading(true);
         return label;
     }
@@ -78,10 +85,39 @@ final class Views {
         return view;
     }
 
+    Drawable navigationIcon(int icon, boolean selected) {
+        GradientDrawable indicator = box(selected ? selection : navigation, 0, 18);
+        indicator.setSize(dp(56), dp(32));
+        LayerDrawable badge = new LayerDrawable(new Drawable[]{indicator, icon(icon, selected ? accent : muted)});
+        badge.setLayerGravity(1, Gravity.CENTER);
+        badge.setLayerSize(1, dp(24), dp(24));
+        return badge;
+    }
+
+    // Center the label and its leading icon as one unit, including in RTL layouts.
+    private static final class ActionButton extends Button {
+        ActionButton(Activity activity) { super(activity, null, android.R.attr.borderlessButtonStyle); }
+
+        @Override protected void onLayout(boolean changed, int left, int top, int right, int bottom) {
+            super.onLayout(changed, left, top, right, bottom);
+            Drawable[] icons = getCompoundDrawablesRelative();
+            if (icons[0] == null || getLayout() == null) return;
+            float widest = 0;
+            for (int i = 0; i < getLineCount(); i++) widest = Math.max(widest, getLayout().getLineWidth(i));
+            int gap = Math.max(0, Math.round((getWidth() - getCompoundPaddingLeft()
+                    - getCompoundPaddingRight() - widest) / 2f));
+            Drawable leading = icons[0];
+            int x = getLayoutDirection() == LAYOUT_DIRECTION_RTL ? -gap : gap;
+            leading.setBounds(x, 0, x + leading.getIntrinsicWidth(), leading.getIntrinsicHeight());
+        }
+    }
+
     Button button(String text, Runnable action) {
-        Button button = new Button(activity, null, android.R.attr.borderlessButtonStyle);
+        Button button = new ActionButton(activity);
         button.setAllCaps(false);
         button.setText(text);
+        button.setLetterSpacing(0);
+        button.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         button.setMinWidth(dp(48));
         button.setMinHeight(dp(48));
         button.setPadding(dp(12), dp(8), dp(12), dp(8));
@@ -93,10 +129,12 @@ final class Views {
 
     Button primary(int title, Runnable click) {
         Button b = button(activity.getString(title), click);
-        b.setTextColor(0xffffffff);
+        b.setTextColor(onAction);
         b.setTextSize(16);
-        b.setMinHeight(dp(52));
-        b.setBackground(ripple(action));
+        b.setMinHeight(dp(56));
+        b.setBackground(ripple(action, 0, 18));
+        b.setCompoundDrawablesRelativeWithIntrinsicBounds(icon(R.drawable.ic_download, onAction), null, null, null);
+        b.setCompoundDrawablePadding(dp(10));
         return b;
     }
 
@@ -107,21 +145,61 @@ final class Views {
         button.setMinimumWidth(dp(48));
         button.setMinimumHeight(dp(48));
         button.setPadding(dp(12), dp(12), dp(12), dp(12));
-        button.setOnClickListener(v -> click.run());
+        if (click != null) button.setOnClickListener(v -> click.run());
         return button;
     }
 
     GradientDrawable box(int fill, int stroke) {
+        return box(fill, stroke, 14);
+    }
+
+    private GradientDrawable box(int fill, int stroke, int radius) {
         GradientDrawable d = new GradientDrawable();
         d.setColor(fill);
-        d.setCornerRadius(dp(12));
+        d.setCornerRadius(dp(radius));
         if (stroke != 0) d.setStroke(dp(1), stroke);
         return d;
     }
 
     RippleDrawable ripple(int fill) {
+        return ripple(fill, 0, 14);
+    }
+
+    RippleDrawable ripple(int fill, int stroke, int radius) {
         return new RippleDrawable(ColorStateList.valueOf((ink & 0x00ffffff) | 0x24000000),
-                box(fill, 0), box(0xffffffff, 0));
+                box(fill, stroke, radius), box(0xffffffff, 0, radius));
+    }
+
+    Button choice(String label, boolean selected, int iconId, Runnable action) {
+        Button b = button(label, action);
+        int color = selected ? accent : ink;
+        b.setSelected(selected);
+        b.setTextColor(color);
+        b.setBackground(ripple(selected ? selection : surface, selected ? accent : outline, 14));
+        b.setPadding(dp(8), dp(8), dp(8), dp(8));
+        b.setMinHeight(dp(iconId == 0 ? 48 : 56));
+        if (iconId != 0 && !largeText()) {
+            b.setTextSize(16);
+            b.setCompoundDrawablesRelativeWithIntrinsicBounds(icon(iconId, color), null, null, null);
+        } else if (selected && !largeText()) {
+            b.setCompoundDrawablesRelativeWithIntrinsicBounds(icon(R.drawable.ic_check, color), null, null, null);
+        }
+        if (largeText() && selected) b.setTypeface(Typeface.DEFAULT_BOLD);
+        b.setCompoundDrawablePadding(dp(5));
+        return b;
+    }
+
+    ImageView mediaIcon(boolean audio) {
+        ImageView icon = image(audio ? R.drawable.ic_audio : R.drawable.ic_video, ink);
+        icon.setBackground(box(tonal, 0));
+        icon.setPadding(dp(10), dp(10), dp(10), dp(10));
+        return icon;
+    }
+
+    void separate(LinearLayout parent) {
+        View lineView = new View(activity);
+        lineView.setBackgroundColor(line);
+        parent.addView(lineView, -1, dp(1));
     }
 
     EditText input(int hint) {
@@ -132,13 +210,14 @@ final class Views {
         field.setHintTextColor(muted);
         field.setTextColor(ink);
         field.setPaddingRelative(dp(12), dp(12), dp(8), dp(12));
-        field.setMinHeight(dp(52));
+        field.setMinHeight(dp(56));
         field.setBackground(null);
         return field;
     }
 
     LinearLayout field(EditText field) {
         LinearLayout row = row();
+        row.setPaddingRelative(0, dp(2), dp(4), dp(2));
         row.setBackground(box(surface, outline));
         field.setOnFocusChangeListener((v, focused) -> row.setBackground(box(surface, focused ? accent : outline)));
         flex(row, field);

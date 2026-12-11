@@ -7,8 +7,10 @@
     <color name="action">#C13046</color>
     <color name="line">#363C45</color>
     <color name="outline">#84909F</color>
-    <color name="selection">#482830</color>
-    <color name="navigation">#1B1F27</color>
+    <color name="selection">#542832</color>
+    <color name="navigation">#202329</color>
+    <color name="tonal">#30353D</color>
+    <color name="on_action">#FFFFFF</color>
     <color name="success">#85D1A2</color>
     <bool name="light_bars">false</bool>
 </resources>

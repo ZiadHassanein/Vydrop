@@ -38,7 +38,10 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
     private EditText input, search;
     private int inputRevision;
     private ListView queueList, libraryList;
-    private TextView queueEmpty, libraryEmpty;
+    private TextView libraryEmpty;
+    private Button libraryAction;
+    private LinearLayout libraryFilters;
+    private final MediaThumbnails thumbnails = new MediaThumbnails();
     private final List<WorkInfo> queue = new ArrayList<>();
     private final List<Integer> matches = new ArrayList<>();
     private final Set<UUID> observed = new HashSet<>();
@@ -92,10 +95,9 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         jobs.removeObserver(observer);
         super.onStop();
     }
-    @Override protected void onActivityResult(int requestCode, int resultCode, Intent data) {
-        super.onActivityResult(requestCode, resultCode, data);
-        if (requestCode == AppUpdates.INSTALL_SETTINGS && getPackageManager().canRequestPackageInstalls())
-            updates.install();
+    @Override protected void onDestroy() {
+        thumbnails.close();
+        super.onDestroy();
     }
     @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); receive(intent); }
     @Override public void onBackPressed() {
@@ -159,31 +161,32 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
     }
 
     private void buildPage() {
-        rail = getResources().getConfiguration().screenWidthDp >= 600;
+        int width = getResources().getConfiguration().screenWidthDp;
+        rail = width >= 600 || (ui.compactHeight() && width >= 480);
         LinearLayout root = rail ? ui.row() : ui.column();
         navigation = rail ? ui.column() : ui.row();
-        navigation.setPadding(ui.dp(6), ui.dp(6), ui.dp(6), ui.dp(6));
+        navigation.setPadding(ui.dp(4), ui.dp(4), ui.dp(4), ui.dp(4));
         navigation.setBackgroundColor(ui.navigation);
-        if (rail) root.addView(navigation, ui.dp(112), -1);
+        int railWidth = rail ? (ui.largeText() ? 120 : 92) : 0;
+        if (rail) {
+            ScrollView navScroll = new ScrollView(this);
+            navScroll.setBackgroundColor(ui.navigation);
+            navScroll.addView(navigation);
+            root.addView(navScroll, ui.dp(railWidth), -1);
+        }
         LinearLayout workspace = ui.column();
-        int margin = ui.dp(rail ? 32 : 20);
-        workspace.setPadding(margin, 0, margin, 0);
+        int margin = Math.max(width < 360 ? 16 : rail ? 28 : 20, (width - railWidth - 680) / 2);
+        workspace.setPadding(ui.dp(margin), 0, ui.dp(margin), 0);
         LinearLayout brand = ui.row();
-        brand.setPadding(0, ui.dp(4), 0, ui.dp(4));
+        brand.setPadding(0, ui.dp(ui.compactHeight() ? 0 : 4), 0, 0);
         ImageView logo = new ImageView(this);
-        logo.setImageResource(R.drawable.vydrop);
-        brand.addView(logo, ui.dp(30), ui.dp(30));
-        TextView name = ui.text("Vydrop", 21, ui.ink, true);
-        name.setPaddingRelative(ui.dp(5), 0, 0, 0);
-        ui.flex(brand, name);
-        Button check = new Button(this, null, android.R.attr.borderlessButtonStyle);
-        check.setAllCaps(false);
-        check.setTextSize(14);
-        check.setTextColor(ui.accent);
-        check.setMinHeight(ui.dp(48));
-        check.setMaxWidth(ui.dp((int) (getResources().getConfiguration().screenWidthDp * 0.49)));
-        check.setPadding(ui.dp(4), 0, ui.dp(4), 0);
-        check.setSingleLine(false);
+        logo.setImageResource(R.drawable.wordmark);
+        logo.setContentDescription(getString(R.string.share_target));
+        brand.addView(logo, ui.dp(104), ui.dp(34));
+        ui.flex(brand, new Space(this));
+        ImageButton check = ui.iconButton(R.drawable.ic_update, R.string.check_updates, null);
+        check.setTooltipText(getString(R.string.check_updates));
+        check.setBackground(ui.ripple(ui.page, 0, 24));
         brand.addView(check);
         updates = new AppUpdates(this, check);
         workspace.addView(brand);
@@ -192,6 +195,7 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         if (rail) root.addView(workspace, new LinearLayout.LayoutParams(0, -1, 1));
         else {
             root.addView(workspace, new LinearLayout.LayoutParams(-1, 0, 1));
+            ui.separate(root);
             root.addView(navigation, -1, -2);
         }
         if (Build.VERSION.SDK_INT >= 30) {
@@ -227,13 +231,12 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
             if (i == QUEUE && active > 0) title += " (" + active + ")";
             Button button = ui.button(title, () -> select(destination));
             int color = i == tab ? ui.accent : ui.muted;
-            button.setTextSize(13);
+            button.setTextSize(12);
             button.setTextColor(color);
             button.setSelected(i == tab);
-            button.setCompoundDrawablesRelativeWithIntrinsicBounds(null, ui.icon(ICONS[i], color), null, null);
-            button.setCompoundDrawablePadding(ui.dp(4));
-            button.setPadding(ui.dp(2), ui.dp(8), ui.dp(2), ui.dp(8));
-            if (i == tab) button.setBackground(ui.ripple(ui.selection));
+            button.setCompoundDrawablesRelativeWithIntrinsicBounds(null, ui.navigationIcon(ICONS[i], i == tab), null, null);
+            button.setCompoundDrawablePadding(ui.dp(3));
+            button.setPadding(ui.dp(2), ui.dp(4), ui.dp(2), ui.dp(6));
             if (rail) ui.add(navigation, button, 8);
             else ui.flex(navigation, button);
         }
@@ -241,6 +244,7 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
 
     private void buildAdd() {
         addPage = new ScrollView(this);
+        addPage.setScrollBarStyle(View.SCROLLBARS_OUTSIDE_OVERLAY);
         LinearLayout page = ui.column();
         page.setPadding(0, 0, 0, ui.dp(20));
         addPage.addView(page);
@@ -248,7 +252,7 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         page.addView(ui.heading(R.string.add_download));
         TextView link = ui.text(getString(R.string.link), 14, ui.ink, true);
         link.setLabelFor(android.R.id.input);
-        ui.add(page, link, 20);
+        ui.add(page, link, 16);
         input = ui.input(R.string.hint);
         input.setId(android.R.id.input);
         input.setInputType(InputType.TYPE_CLASS_TEXT | InputType.TYPE_TEXT_VARIATION_URI);
@@ -258,9 +262,20 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
             startDownload(input.getText(), option, null);
             return true;
         });
+        input.setTextDirection(View.TEXT_DIRECTION_LTR);
+        input.setGravity(Gravity.START | Gravity.CENTER_VERTICAL);
+        if (!ui.largeText()) {
+            input.setCompoundDrawablesRelativeWithIntrinsicBounds(ui.icon(R.drawable.ic_link, ui.muted), null, null, null);
+            input.setCompoundDrawablePadding(ui.dp(8));
+        }
         LinearLayout field = ui.field(input);
         Button paste = ui.button(getString(R.string.paste), this::paste);
-        ImageButton clear = ui.iconButton(R.drawable.ic_clear, R.string.clear, () -> input.setText(""));
+        paste.setBackground(ui.ripple(ui.selection));
+        ImageButton clear = ui.iconButton(R.drawable.ic_clear, R.string.clear, () -> {
+            input.setText("");
+            input.setError(null);
+            input.requestFocus();
+        });
         clear.setVisibility(View.GONE);
         field.addView(paste);
         field.addView(clear);
@@ -274,7 +289,14 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         choices = ui.column();
         ui.add(page, choices, 20);
         buildOptions();
-        ui.add(page, ui.primary(R.string.download, () -> startDownload(input.getText(), option, null)), 18);
+        LinearLayout destination = ui.row();
+        destination.addView(ui.image(R.drawable.ic_folder, ui.muted), ui.dp(20), ui.dp(20));
+        TextView path = ui.text(getString(R.string.destination), 13, ui.muted, false);
+        path.setPaddingRelative(ui.dp(8), 0, 0, 0);
+        path.setContentDescription(getString(R.string.saved_to, path.getText()));
+        destination.addView(path);
+        ui.add(page, destination, 20);
+        ui.add(page, ui.primary(R.string.download, () -> startDownload(input.getText(), option, null)), 12);
         summary = ui.column();
         ui.add(page, summary, 16);
         recent = ui.column();
@@ -307,19 +329,14 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         for (int i = 0; i < 2; i++) {
             boolean sound = i == 1;
             boolean selected = sound == audio;
-            Button b = ui.button(getString(sound ? R.string.audio : R.string.video), () -> {
+            Button b = ui.choice(getString(sound ? R.string.audio : R.string.video), selected,
+                    sound ? R.drawable.ic_audio : R.drawable.ic_video, () -> {
                 if (selected) return;
                 option = DownloadOption.from(prefs.getString(sound ? "audio" : "video",
                         sound ? DownloadOption.M4A.name() : DownloadOption.QUICK.name()));
                 remember();
                 buildOptions();
             });
-            int color = selected ? ui.accent : ui.muted;
-            b.setSelected(selected);
-            b.setTextColor(color);
-            b.setBackground(ui.ripple(selected ? ui.selection : ui.surface));
-            b.setCompoundDrawablesRelativeWithIntrinsicBounds(ui.icon(sound ? R.drawable.ic_audio : R.drawable.ic_video, color), null, null, null);
-            b.setCompoundDrawablePadding(ui.dp(6));
             if (sound) types.addView(new Space(this), ui.dp(8), 1);
             ui.flex(types, b);
         }
@@ -337,16 +354,12 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         LinearLayout row = ui.row();
         for (DownloadOption item : items) {
             String label = item.height > 0 ? item.height + "p" : getString(item.label);
-            Button button = ui.button(label, () -> {
+            Button button = ui.choice(label, item == option, 0, () -> {
                 if (option == item) return;
                 option = item;
                 remember();
                 buildOptions();
             });
-            button.setSelected(item == option);
-            button.setTextColor(item == option ? ui.accent : ui.ink);
-            button.setBackground(ui.ripple(item == option ? ui.selection : ui.surface));
-            button.setPadding(ui.dp(6), ui.dp(6), ui.dp(6), ui.dp(6));
             if (row.getChildCount() > 0) row.addView(new Space(this), ui.dp(8), 1);
             ui.flex(row, button);
         }
@@ -361,7 +374,7 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
     private void buildQueue() {
         LinearLayout page = ui.column();
         page.addView(ui.heading(R.string.queue_title));
-        queueEmpty = empty(page, R.string.empty_queue);
+        LinearLayout queueEmpty = empty(page, R.string.empty_queue, R.drawable.ic_queue);
         queueList = list(page, new BaseAdapter() {
             @Override public int getCount() { return queue.size(); }
             @Override public WorkInfo getItem(int position) { return queue.get(position); }
@@ -374,12 +387,25 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         body.addView(page);
     }
 
-    private TextView empty(LinearLayout parent, int message) {
-        TextView empty = ui.text(getString(message), 16, ui.muted, false);
-        empty.setGravity(Gravity.CENTER);
-        empty.setPadding(0, ui.dp(36), 0, ui.dp(12));
-        ui.add(parent, empty, 0);
-        return empty;
+    private LinearLayout empty(LinearLayout parent, int message, int icon) {
+        LinearLayout state = ui.column();
+        state.setGravity(Gravity.CENTER);
+        state.setPadding(0, ui.dp(8), 0, ui.dp(8));
+        if (!ui.compactHeight() && !ui.largeText()) {
+            ImageView symbol = ui.image(icon, ui.muted);
+            state.addView(symbol, ui.dp(40), ui.dp(40));
+        }
+        TextView description = ui.text(getString(message), 16, ui.muted, false);
+        description.setGravity(Gravity.CENTER);
+        ui.add(state, description, 12);
+        Button action = ui.button(getString(R.string.start_new), () -> select(ADD));
+        state.addView(action);
+        if (message == R.string.empty) {
+            libraryEmpty = description;
+            libraryAction = action;
+        }
+        parent.addView(state, new LinearLayout.LayoutParams(-1, 0, 1));
+        return state;
     }
 
     private ListView list(LinearLayout parent, BaseAdapter adapter) {
@@ -445,8 +471,14 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         TextView name = ui.text(title, 16, ui.ink, true);
         name.setMaxLines(2);
         name.setEllipsize(TextUtils.TruncateAt.END);
-        card.addView(name);
-        ui.add(card, ui.text(getString(selected.label), 14, ui.muted, false), 4);
+        LinearLayout infoRow = ui.row();
+        infoRow.addView(ui.mediaIcon(selected.audio != null), ui.dp(44), ui.dp(44));
+        LinearLayout labels = ui.column();
+        labels.setPaddingRelative(ui.dp(12), 0, 0, 0);
+        labels.addView(name);
+        ui.add(labels, ui.text(getString(selected.label), 14, ui.muted, false), 3);
+        ui.flex(infoRow, labels);
+        card.addView(infoRow);
         boolean complete = state == WorkInfo.State.SUCCEEDED;
         int color = complete ? ui.success : state == WorkInfo.State.FAILED ? ui.accent : ui.ink;
         ui.add(card, ui.text(status(info), 15, color, true), 10);
@@ -463,6 +495,8 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         if (state == WorkInfo.State.FAILED && out.getString("error") != null)
             ui.add(card, ui.text(out.getString("error"), 14, ui.muted, false), 6);
         LinearLayout actions = ui.row();
+        actions.setGravity(Gravity.END | Gravity.CENTER_VERTICAL);
+        if (ui.largeText()) actions.setOrientation(LinearLayout.VERTICAL);
         if (!state.isFinished()) {
             actions.addView(ui.button(getString(R.string.cancel), () -> sendBroadcast(CancelDownload.intent(this, info.getId()))));
         } else {
@@ -494,6 +528,7 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         clear.setVisibility(View.GONE);
         ui.add(page, field, 16);
         LinearLayout tabs = ui.row();
+        libraryFilters = tabs;
         int[] titles = {R.string.all, R.string.videos, R.string.audio};
         for (int i = 0; i < titles.length; i++) {
             int index = i;
@@ -505,7 +540,7 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         }
         highlight(tabs);
         ui.add(page, tabs, 8);
-        libraryEmpty = empty(page, R.string.empty);
+        LinearLayout emptyState = empty(page, R.string.empty, R.drawable.ic_library);
         libraryList = list(page, new BaseAdapter() {
             @Override public int getCount() { return matches.size(); }
             @Override public Integer getItem(int position) { return matches.get(position); }
@@ -515,7 +550,7 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
                 return fileRow();
             }
         });
-        libraryList.setEmptyView(libraryEmpty);
+        libraryList.setEmptyView(emptyState);
         changed(search, () -> {
             clear.setVisibility(search.length() == 0 ? View.GONE : View.VISIBLE);
             filterLibrary();
@@ -540,7 +575,17 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
             if ((filter == 0 || filter == (audio ? 2 : 1)) && savedFiles.getString(1).toLowerCase(Locale.ROOT).contains(query))
                 matches.add(savedFiles.getPosition());
         } while (savedFiles.moveToNext());
-        libraryEmpty.setText(query.isEmpty() && filter == 0 ? R.string.empty : R.string.no_results);
+        boolean filtered = !query.isEmpty() || filter != 0;
+        libraryEmpty.setText(filtered ? R.string.no_results : R.string.empty);
+        libraryAction.setText(filtered ? R.string.filter_clear : R.string.start_new);
+        libraryAction.setOnClickListener(v -> {
+            if (!filtered) { select(ADD); return; }
+            filter = 0;
+            highlight(libraryFilters);
+            search.setText("");
+            search.clearFocus();
+            getSystemService(InputMethodManager.class).hideSoftInputFromWindow(body.getWindowToken(), 0);
+        });
         ((BaseAdapter) libraryList.getAdapter()).notifyDataSetChanged();
     }
 
@@ -552,7 +597,9 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         String extension = name.substring(name.lastIndexOf('.') + 1).toUpperCase(Locale.ROOT);
         LinearLayout row = ui.row();
         row.setPadding(0, ui.dp(12), 0, ui.dp(12));
-        row.addView(ui.image(audio ? R.drawable.ic_audio : R.drawable.ic_video, ui.muted), ui.dp(28), ui.dp(28));
+        ImageView preview = ui.mediaIcon(audio);
+        thumbnails.bind(preview, uri);
+        row.addView(preview, ui.dp(68), ui.dp(56));
         LinearLayout text = ui.column();
         text.setPaddingRelative(ui.dp(12), 0, 0, 0);
         TextView title = ui.text(name, 15, ui.ink, true);
@@ -562,15 +609,23 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         ui.add(text, ui.text(extension + " · " + size, 13, ui.muted, false), 4);
         // MediaStore records when this download was added in seconds, independent of capture time.
         long added = savedFiles.getLong(4);
+        String date = "";
         if (added > 0) {
-            String date = DateUtils.formatDateTime(this, added * 1000L,
+            date = DateUtils.formatDateTime(this, added * 1000L,
                     DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR |
                     DateUtils.FORMAT_ABBREV_MONTH | DateUtils.FORMAT_SHOW_TIME);
             ui.add(text, ui.text(date, 13, ui.muted, false), 2);
         }
         ui.flex(row, text);
-        row.addView(ui.button(getString(R.string.open), () -> open(uri, false)));
-        row.addView(ui.iconButton(R.drawable.ic_share, R.string.share, () -> open(uri, true)));
+        row.setClickable(true);
+        row.setFocusable(true);
+        row.setBackground(ui.ripple(ui.page));
+        row.setOnClickListener(v -> open(uri, false));
+        row.setContentDescription(getString(R.string.open_named, name) + ", " + size
+                + (added > 0 ? ", " + date : ""));
+        ImageButton share = ui.iconButton(R.drawable.ic_share, R.string.share, () -> open(uri, true));
+        share.setContentDescription(getString(R.string.share_named, name));
+        row.addView(share);
         return row;
     }
 

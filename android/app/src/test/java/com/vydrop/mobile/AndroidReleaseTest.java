@@ -1,11 +1,14 @@
 package com.vydrop.mobile;
 
-import android.content.pm.PackageInfo;
-import android.content.pm.Signature;
-import androidx.core.content.FileProvider;
-import java.io.File;
+import android.app.Activity;
+import android.app.AlertDialog;
+import android.content.Intent;
+import android.content.pm.PackageManager;
 import java.io.IOException;
-import java.nio.file.Files;
+import java.util.Arrays;
+import org.robolectric.Robolectric;
+import org.robolectric.Shadows;
+import org.robolectric.shadows.ShadowAlertDialog;
 import org.json.JSONArray;
 import org.json.JSONObject;
 import org.junit.Test;
@@ -25,7 +28,7 @@ public class AndroidReleaseTest {
         String tag = "android-v" + version;
         for (String variant : new String[]{"universal", "arm64"}) {
             if (!includeArm && variant.equals("arm64")) continue;
-            String name = "Vydrop-Android-" + version + "-" + variant + "-test.apk";
+            String name = "Vydrop-Android-" + version + "-" + variant + ".apk";
             assets.put(new JSONObject().put("name", name).put("size", 3).put("state", "uploaded")
                     .put("digest", DIGEST).put("browser_download_url",
                             "https://github.com/ZiadHassanein/Vydrop/releases/download/" + tag + "/" + name));
@@ -40,7 +43,7 @@ public class AndroidReleaseTest {
         AndroidRelease arm = AndroidRelease.select(releases, "0.2.0", true);
         assertTrue(arm.arm64());
         assertEquals("0.10.0", arm.version);
-        assertEquals(arm.url(), AndroidRelease.from(arm.data()).url());
+        assertEquals("https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v0.10.0", arm.page());
         assertFalse(AndroidRelease.select(releases, "0.2.0", false).arm64());
         assertNull(AndroidRelease.select(releases, "0.10.0", true));
         assertNull(AndroidRelease.select(releases, "0.11.0", false));
@@ -58,37 +61,33 @@ public class AndroidReleaseTest {
         assertThrows(IOException.class, () -> AndroidRelease.select(new JSONArray(), "0.1.1", true));
     }
 
-    @Test public void verifiesFileAndLimitsInstallerAccessToUpdateDirectory() throws Exception {
-        AndroidRelease update = AndroidRelease.select(new JSONArray().put(release("0.2.0", true)), "0.1.1", true);
+    @Test public void noPackageInstallerPermissionOrUpdateProvider() throws Exception {
         var app = RuntimeEnvironment.getApplication();
-        File target = update.file(app);
-        Files.createDirectories(target.getParentFile().toPath());
-        Files.writeString(target.toPath(), "abc");
-        update.verifyBytes(target);
-        String authority = app.getPackageName() + ".updates";
-        assertEquals("content", FileProvider.getUriForFile(app, authority, target).getScheme());
-        assertThrows(IllegalArgumentException.class, () -> FileProvider.getUriForFile(app, authority, new File(app.getCacheDir(), "other.apk")));
-        Files.writeString(target.toPath(), "xyz");
-        assertThrows(SecurityException.class, () -> update.verifyBytes(target));
-        Files.writeString(target.toPath(), "a");
-        assertThrows(SecurityException.class, () -> update.verifyBytes(target));
+        var pm = app.getPackageManager();
+        var pkg = pm.getPackageInfo(app.getPackageName(), PackageManager.GET_PERMISSIONS);
+        assertFalse(Arrays.asList(pkg.requestedPermissions).contains("android.permission.REQUEST_INSTALL_PACKAGES"));
+        assertNull(pm.resolveContentProvider(app.getPackageName() + ".updates", 0));
     }
 
-    @Test public void installRequiresSameSignerPackageAndHigherVersionCode() throws Exception {
-        AndroidRelease update = AndroidRelease.select(new JSONArray().put(release("0.2.0", true)), "0.1.1", true);
-        PackageInfo current = new PackageInfo(), next = new PackageInfo();
-        current.packageName = next.packageName = "com.vydrop.mobile";
-        current.versionName = "0.1.1";
-        current.setLongVersionCode(2);
-        next.versionName = "0.2.0";
-        next.setLongVersionCode(3);
-        Signature[] signer = {new Signature("aabb")};
-        update.verifyIdentity(current, next, signer, signer);
-        assertThrows(SecurityException.class, () -> update.verifyIdentity(current, next, signer, new Signature[]{new Signature("cccc")}));
-        next.packageName = "other";
-        assertThrows(SecurityException.class, () -> update.verifyIdentity(current, next, signer, signer));
-        next.packageName = current.packageName;
-        next.setLongVersionCode(2);
-        assertThrows(SecurityException.class, () -> update.verifyIdentity(current, next, signer, signer));
+    @Test public void releaseOpensOnlyAfterConfirmationInAnExternalBrowser() throws Exception {
+        var screen = Robolectric.buildActivity(Activity.class).setup();
+        Activity activity = screen.get();
+        var update = AndroidRelease.select(new JSONArray().put(release("0.4.0", true)), "0.3.0", true);
+        AppUpdates updates = new AppUpdates(activity, new android.widget.ImageButton(activity));
+        updates.offer(update);
+        AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+        assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+        dialog.getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+        Shadows.shadowOf(activity.getMainLooper()).idle();
+        assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+        updates.offer(update);
+        ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        Shadows.shadowOf(activity.getMainLooper()).idle();
+        Intent intent = Shadows.shadowOf(activity).getNextStartedActivity();
+        assertEquals(Intent.ACTION_VIEW, intent.getAction());
+        assertTrue(intent.hasCategory(Intent.CATEGORY_BROWSABLE));
+        assertEquals("https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v0.4.0", intent.getDataString());
+        assertNull(intent.getType());
+        screen.pause().stop().destroy();
     }
 }

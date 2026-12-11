@@ -211,7 +211,8 @@ public class ShareFlowTest {
                 DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR |
                 DateUtils.FORMAT_ABBREV_MONTH | DateUtils.FORMAT_SHOW_TIME)).isShown());
         assertNotNull(findText(content, "My saved song.mp3"));
-        findText(content, activity.getString(R.string.open)).performClick();
+        View row = (View) findText(content, "My saved clip.mp4").getParent().getParent();
+        assertTrue(row.performClick());
         assertEquals(ContentUris.withAppendedId(MediaStore.Downloads.EXTERNAL_CONTENT_URI, 42),
                 Shadows.shadowOf(activity).getNextStartedActivity().getData());
         findText(content, "View all").performClick();
@@ -220,10 +221,13 @@ public class ShareFlowTest {
         assertTrue(findText(content, "Library").isShown());
         search.setText("no such song");
         assertTrue(findText(content, activity.getString(R.string.no_results)).isShown());
-        search.setText("");
+        findText(content, activity.getString(R.string.filter_clear)).performClick();
+        assertEquals("", search.getText().toString());
         assertFalse(findText(content, activity.getString(R.string.empty)).isShown());
         activity.onLoadFinished(loader, new MatrixCursor(loader.getProjection()));
         assertNull(findText(content, "My saved clip.mp4"));
+        findText(content, activity.getString(R.string.start_new)).performClick();
+        assertTrue(findText(content, activity.getString(R.string.add_download)).isShown());
         screen.pause().stop().destroy();
         cursor.close();
         catalog.close();
