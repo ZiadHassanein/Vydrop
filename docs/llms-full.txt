@@ -36,7 +36,9 @@ Source: https://github.com/ZiadHassanein/Vydrop/blob/main/README.md
 Vydrop video downloader logo
 
   [Download Vydrop v4.4.20 ZIP for Windows — App and extensions](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip)
-  [Download the Vydrop 0.1.1 test APK for Android 10 and later](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.1.1/Vydrop-Android-0.1.1-test.apk)
+  [Download Vydrop 0.2.0 for Android 10 and later — ARM64 test APK, 64 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.2.0/Vydrop-Android-0.2.0-arm64-test.apk)
+
+  [Universal Android APK (210 MB)](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.2.0/Vydrop-Android-0.2.0-universal-test.apk) · For other devices or if you’re unsure
 
   [Total GitHub release downloads](https://github.com/ZiadHassanein/Vydrop/releases)
 
@@ -59,7 +61,7 @@ Website guides: [English (US)](https://ziadhassanein.github.io/Vydrop/en-us/) ·
 
 Completed downloads now stay in Library without using a queue slot. Switching a queued link to video selects an available format and quality, and batch links start with their own subtitle settings. A stalled MP4 connection can retry automatically.
 
-The **Android 0.1.1 test APK** resumes interrupted downloads when the source supports it. Saved videos stay visible in the app after Android clears the background job history.
+The **Android 0.2.0 test release** adds video quality preferences, MP3 and M4A audio, transfer progress and a searchable library. Shared links use your last choice. Install either APK above once, then use **Check for updates** in Vydrop for future Android releases. [Android release notes](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v0.2.0)
 
 Vydrop 4.4.20 bundles companion **1.5.15** with download actions for compatible audio/music players and a draggable media button. Meeting, screen-sharing and detected live players are excluded. The companion refreshes its language on opening or returning to the browser while preserving your output choices.
 
