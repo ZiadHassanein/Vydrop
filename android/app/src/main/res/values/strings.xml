@@ -1,10 +1,78 @@
 <resources>
-<string name="share_target">Vydrop</string><string name="downloads">Downloads</string>
-<string name="hint">Paste a video link</string><string name="download">Download</string>
-<string name="empty">Share a video link to Vydrop to start downloading.</string>
-<string name="invalid">Share one http or https video link.</string><string name="queued">Queued</string>
-<string name="working">Downloading</string><string name="failed">Download failed</string>
-<string name="stopped">Cancelled</string><string name="saved">Saved in Downloads/Vydrop</string>
-<string name="cancel">Cancel</string><string name="open">Open video</string><string name="retry">Retry</string>
-<string name="channel">Video downloads</string><string name="unavailable">No player could open this file. Check Downloads/Vydrop.</string>
+    <string name="share_target">Vydrop</string>
+    <string name="updates">App updates</string>
+    <string name="check_updates">Check for updates</string>
+    <string name="checking">Checking for updates…</string>
+    <string name="current">Vydrop %1$s is up to date.</string>
+    <string name="offer">Vydrop %1$s is available on GitHub. Download the %2$s APK (%3$s)?</string>
+    <string name="universal">universal</string>
+    <string name="update_progress">Downloading update · %1$d%%</string>
+    <string name="verifying">Verifying update…</string>
+    <string name="update_error">Could not check for updates. Check your connection and try again.</string>
+    <string name="download_error">Could not download the update. Check your connection and free space.</string>
+    <string name="verification_error">The update could not be verified. Installation stopped.</string>
+    <string name="install">Install update</string>
+    <string name="allow_install">Allow Vydrop to install apps in Android settings, then return to finish the update.</string>
+    <string name="settings">Open settings</string>
+    <string name="install_error">Android could not open the installer. Try the APK from GitHub.</string>
+    <string name="later">Later</string>
+    <string name="add">Add</string>
+    <string name="add_download">Add download</string>
+    <string name="queue">Queue</string>
+    <string name="queue_title">Download queue</string>
+    <string name="library">Library</string>
+    <string name="link">Media link</string>
+    <string name="hint">Paste a video or audio link</string>
+    <string name="paste">Paste</string>
+    <string name="clear">Clear</string>
+    <string name="download">Download</string>
+    <string name="invalid">Enter one HTTP or HTTPS link.</string>
+    <string name="clipboard_empty">Copy a link first.</string>
+    <string name="save_as">Save as</string>
+    <string name="video">Video</string>
+    <string name="audio">Audio</string>
+    <string name="quality">Video quality</string>
+    <string name="format">Audio format</string>
+    <string name="quick">Quick download</string>
+    <string name="best">Best available</string>
+    <string name="full_hd">Prefer 1080p</string>
+    <string name="hd">Prefer 720p</string>
+    <string name="sd">Prefer 480p</string>
+    <string name="m4a">M4A</string>
+    <string name="mp3">MP3</string>
+    <string name="share_note">Shared links use this choice automatically.</string>
+    <string name="recent">Recently saved</string>
+    <string name="all">All</string>
+    <string name="videos">Videos</string>
+    <string name="search">Search saved files</string>
+    <string name="empty">Your saved videos and audio will appear here.</string>
+    <string name="empty_queue">No downloads in progress.</string>
+    <string name="no_results">No matches. Try another name or filter.</string>
+    <string name="queued">Waiting for a connection</string>
+    <string name="waiting">Queued</string>
+    <string name="retrying">Waiting to retry</string>
+    <string name="connecting">Connecting…</string>
+    <string name="preparing">Preparing download…</string>
+    <string name="working">Downloading</string>
+    <string name="video_track">Downloading video</string>
+    <string name="audio_track">Downloading audio</string>
+    <string name="processing">Processing media…</string>
+    <string name="saving">Saving to Downloads…</string>
+    <string name="failed">Download failed</string>
+    <string name="save_failed">Could not save the file. Check free space and try again.</string>
+    <string name="no_media">No playable file found. Check the link or try a different format.</string>
+    <string name="saved">Saved in Downloads/Vydrop</string>
+    <string name="cancel">Cancel</string>
+    <string name="open">Open</string>
+    <string name="share">Share file</string>
+    <string name="retry">Retry</string>
+    <string name="channel">Downloads</string>
+    <string name="unavailable">Could not open this file. Check Downloads/Vydrop.</string>
+    <string name="per_second">%1$s/s</string>
+    <string name="remaining">%1$s left</string>
+    <string name="cannot_queue">Could not queue the link. Try again.</string>
+    <string name="dismiss">Dismiss</string>
+    <string name="completed">Completed</string>
+    <string name="view_all">View all</string>
+    <string name="done">Done</string>
 </resources>

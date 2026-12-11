@@ -34,6 +34,8 @@ public class ShareFlowTest {
     private Application app;
     private WorkManager work;
 
+    @After public void closeDatabase() { WorkManagerTestInitHelper.closeWorkDatabase(); }
+
     @Before public void setup() {
         app = RuntimeEnvironment.getApplication();
         Configuration config = new Configuration.Builder().setExecutor(Runnable::run).build();
@@ -64,6 +66,42 @@ public class ShareFlowTest {
         screen.pause().saveInstanceState(saved).stop().destroy();
         Robolectric.buildActivity(MainActivity.class, first).create(saved).start().resume().pause().stop().destroy();
         assertEquals(2, downloads().size());
+    }
+
+    @Test public void sharedLinksRespectOutputChoicesAndAvoidDuplicateWork() throws Exception {
+        ActivityController<MainActivity> screen = Robolectric.buildActivity(MainActivity.class).setup();
+        View content = screen.get().findViewById(android.R.id.content);
+        findText(content, "Audio").performClick();
+        assertNotNull(findText(content, "Audio format"));
+        Intent intent = share("https://example.org/one");
+        screen.newIntent(intent);
+        screen.newIntent(intent);
+        assertEquals(1, downloads().size());
+        assertEquals(DownloadOption.M4A, DownloadQueue.option(downloads().get(0)));
+        assertTrue(findText(content, "Download queue").isShown());
+        findText(content, "Add").performClick();
+        findText(content, "Video").performClick();
+        screen.newIntent(intent);
+        assertEquals(2, downloads().size());
+        assertTrue(downloads().stream().anyMatch(w -> DownloadQueue.option(w) == DownloadOption.QUICK));
+        screen.pause().stop().destroy();
+    }
+
+    @Test @Config(qualifiers = "ar-w320dp-h640dp-night")
+    public void arabicDarkPhoneCanPasteAndQueue() throws Exception {
+        ActivityController<MainActivity> screen = Robolectric.buildActivity(MainActivity.class).setup();
+        MainActivity activity = screen.get();
+        View content = activity.findViewById(android.R.id.content);
+        assertEquals(View.LAYOUT_DIRECTION_RTL, activity.getResources().getConfiguration().getLayoutDirection());
+        assertEquals(0xff17191e, activity.getColor(R.color.page));
+        activity.getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("link", "فيديو https://example.org/clip"));
+        findText(content, "لصق").performClick();
+        TextView field = activity.findViewById(android.R.id.input);
+        assertEquals("https://example.org/clip", field.getText().toString());
+        findText(content, "تنزيل").performClick();
+        assertEquals(1, downloads().size());
+        assertTrue(findText(content, "قائمة التنزيل").isShown());
+        screen.pause().stop().destroy();
     }
 
     @Test public void parsesCaptionsAndRejectsUnusableShares() {
@@ -98,12 +136,13 @@ public class ShareFlowTest {
         MainActivity activity = screen.get();
         CursorLoader loader = (CursorLoader) activity.onCreateLoader(0, null);
         assertEquals(MediaStore.Downloads.EXTERNAL_CONTENT_URI, loader.getUri());
-        assertArrayEquals(new String[]{"Download/Vydrop/", "video/%"}, loader.getSelectionArgs());
+        assertArrayEquals(new String[]{"Download/Vydrop/", "video/%", "audio/%"}, loader.getSelectionArgs());
         assertTrue(loader.getSelection().contains("is_pending = 0"));
         SQLiteDatabase catalog = SQLiteDatabase.create(null);
-        catalog.execSQL("CREATE TABLE downloads (_id INTEGER PRIMARY KEY, _display_name TEXT, relative_path TEXT, is_pending INTEGER, mime_type TEXT, date_added INTEGER)");
-        catalog.execSQL("INSERT INTO downloads VALUES (42,'My saved clip.mp4','Download/Vydrop/',0,'video/mp4',10)," +
-                "(43,'Pending','Download/Vydrop/',1,'video/mp4',20),(44,'Other folder','Download/',0,'video/mp4',30)");
+        catalog.execSQL("CREATE TABLE downloads (_id INTEGER PRIMARY KEY, _display_name TEXT, relative_path TEXT, is_pending INTEGER, mime_type TEXT, date_added INTEGER, _size INTEGER)");
+        catalog.execSQL("INSERT INTO downloads VALUES (42,'My saved clip.mp4','Download/Vydrop/',0,'video/mp4',10,1400)," +
+                "(43,'Pending','Download/Vydrop/',1,'video/mp4',20,100),(44,'Other folder','Download/',0,'video/mp4',30,300)," +
+                "(45,'My saved song.mp3','Download/Vydrop/',0,'audio/mpeg',5,400)");
         ShadowContentResolver.registerProviderInternal("media", new ContentProvider() {
             @Override public boolean onCreate() { return true; }
             @Override public Cursor query(android.net.Uri uri, String[] projection, String selection, String[] args, String sort) {
@@ -115,13 +154,22 @@ public class ShareFlowTest {
             @Override public int delete(android.net.Uri uri, String s, String[] a) { throw new UnsupportedOperationException(); }
         });
         Cursor cursor = loader.loadInBackground();
-        assertEquals(1, cursor.getCount());
+        assertEquals(2, cursor.getCount());
         activity.onLoadFinished(loader, cursor);
         View content = activity.findViewById(android.R.id.content);
         assertNotNull(findText(content, "My saved clip.mp4"));
+        assertNotNull(findText(content, "My saved song.mp3"));
         findText(content, activity.getString(R.string.open)).performClick();
         assertEquals(ContentUris.withAppendedId(MediaStore.Downloads.EXTERNAL_CONTENT_URI, 42),
                 Shadows.shadowOf(activity).getNextStartedActivity().getData());
+        findText(content, "View all").performClick();
+        TextView search = activity.findViewById(android.R.id.edit);
+        search.setText("SONG");
+        assertTrue(findText(content, "Library").isShown());
+        search.setText("no such song");
+        assertTrue(findText(content, activity.getString(R.string.no_results)).isShown());
+        search.setText("");
+        assertFalse(findText(content, activity.getString(R.string.empty)).isShown());
         activity.onLoadFinished(loader, new MatrixCursor(loader.getProjection()));
         assertNull(findText(content, "My saved clip.mp4"));
         screen.pause().stop().destroy();

@@ -1,8 +1,10 @@
 # Vydrop for Android
 
-Android 10 or newer. Share a public video link from another app and choose **Vydrop** to queue it immediately. You can also paste a link in Vydrop. Finished files appear in **Downloads/Vydrop**. Tap **Open video** to play a saved file. The app follows the device language for English and Arabic.
+For Android 10 or newer, choose the **ARM64 APK (64 MB)** on a 64-bit ARM phone. Use the **universal APK (210 MB)** for other processors or if you are unsure which version to install. Both packages have the same features.
 
-The Android Sharesheet delivers text to the activity. WorkManager keeps each active link as a unique job. yt-dlp resolves the shared page on the phone and FFmpeg merges video and audio when necessary. The app writes a completed file to MediaStore after downloading it to private temporary storage. Network access is needed for downloads. Source availability and formats depend on the site.
+On **Add**, choose video quality or M4A/MP3 audio. Paste a link or share it from another app to **Vydrop**. Shared links start automatically with your last choice. Quick download prefers a combined audio and video stream. Resolution preferences depend on the source.
+
+Follow progress in **Queue**. Open, search, filter or share completed files from **Library**. Files are saved in **Downloads/Vydrop**. The app follows the device language and theme, with English and Arabic layouts.
 
 ## Build and test locally
 
@@ -11,9 +13,14 @@ Open this folder as a project in Android Studio. Install Android SDK Platform 36
 ```text
 gradlew.bat :app:assembleDebug :app:testDebugUnitTest
 python verify-download.py app/build/outputs/apk/debug/app-debug.apk
+gradlew.bat --project-cache-dir .gradle/arm64 -Parm64Only :app:assembleDebug
 ```
 
-The first command builds a debug-signed APK and runs the share-flow tests on a local JVM. The second checks all four native ABIs and uses Python, FFmpeg and FFprobe on the host to verify downloads from a local media URL and an HTML video page. On a device, share a link, select Vydrop and check that the resulting file plays from Downloads/Vydrop.
+The first command builds the universal test APK and runs the Android simulation tests. The second checks all four native ABIs and uses Python, FFmpeg and FFprobe on the host to verify video, audio, merging and interrupted transfers. The final command builds the ARM64 APK in `build/arm64/app/outputs/apk/debug/`.
+
+## App updates
+
+Tap **Check for updates** at the top of the app. Vydrop checks GitHub for Android releases and offers the ARM64 APK on compatible phones or the universal APK on other devices. After the download, tap **Install update**. Android may ask you to allow installs from Vydrop before confirming the installation.
 
 ## Engine and platform references
 

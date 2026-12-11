@@ -3,69 +3,84 @@ package com.vydrop.mobile;
 import android.app.*;
 import android.content.*;
 import android.content.pm.ServiceInfo;
-import android.net.Uri;
 import android.net.ConnectivityManager;
+import android.net.Uri;
 import android.os.Environment;
 import android.os.SystemClock;
 import android.provider.MediaStore;
-import android.webkit.MimeTypeMap;
 import androidx.work.*;
 import com.yausername.ffmpeg.FFmpeg;
 import com.yausername.youtubedl_android.YoutubeDL;
 import com.yausername.youtubedl_android.YoutubeDLRequest;
 import java.io.*;
+import java.net.SocketException;
+import java.net.SocketTimeoutException;
+import java.net.UnknownHostException;
 import java.nio.file.Files;
 import java.util.Locale;
+import java.util.concurrent.CompletableFuture;
 import kotlin.Unit;
 
 public final class VideoWorker extends Worker {
     static final String TAG = "vydrop-download";
     private static final String CHANNEL = "video-downloads";
+    private static CompletableFuture<YoutubeDL> initialization;
+    private final DirectTransfer direct = new DirectTransfer();
     private long lastProgress;
+    private String lastStage;
+    private String title;
+    private long firstByteTime;
+    private long initialOffset;
 
     public VideoWorker(Context context, WorkerParameters params) { super(context, params); }
+
+    // Unpack the bundled runtime off the UI thread while WorkManager schedules the job.
+    // No network requests are made until a download starts.
+    static synchronized CompletableFuture<YoutubeDL> prepareEngine(Context context) {
+        if (initialization == null || initialization.isCompletedExceptionally()) {
+            Context app = context.getApplicationContext();
+            initialization = CompletableFuture.supplyAsync(() -> {
+                try {
+                    YoutubeDL engine = YoutubeDL.getInstance();
+                    engine.init(app);
+                    FFmpeg.getInstance().init(app);
+                    return engine;
+                } catch (Exception failure) {
+                    throw new java.util.concurrent.CompletionException(failure);
+                }
+            });
+        }
+        return initialization;
+    }
 
     @Override public Result doWork() {
         Context context = getApplicationContext();
         String url = getInputData().getString("url");
         if (url == null || !url.equals(ShareLink.parse(url))) return Result.failure();
+        String choice = getInputData().getString("option");
+        // Already queued 0.1.1 tasks requested the highest quality.
+        DownloadOption option = choice == null ? DownloadOption.BEST : DownloadOption.from(choice);
         ConnectivityManager connectivity = context.getSystemService(ConnectivityManager.class);
         if (connectivity.getActiveNetwork() == null) return Result.retry();
         File staging = DownloadFiles.directory(context, getId());
         boolean retry = false;
         try {
-            setForegroundAsync(foreground()).get();
+            setForegroundAsync(getForegroundInfo()).get();
             ensureRunning();
             DownloadFiles.prepare(context, getId());
-            YoutubeDL engine = YoutubeDL.getInstance();
-            engine.init(context);
-            FFmpeg.getInstance().init(context);
+            File file = DownloadFiles.finished(staging, option);
+            if (file == null) file = direct.download(url, option, staging, this::directProgress);
+            if (file == null) file = extract(url, option, staging);
             ensureRunning();
-            YoutubeDLRequest request = new YoutubeDLRequest(url);
-            request.addOption("--ignore-config");
-            request.addOption("--continue");
-            request.addOption("--no-playlist");
-            request.addOption("--playlist-end", "1");
-            request.addOption("--match-filter", "!is_live");
-            request.addOption("--socket-timeout", "20");
-            request.addOption("-f", "bv[ext=mp4]+ba[ext=m4a]/b[ext=mp4]/bv+ba/b");
-            request.addOption("-o", new File(staging, "%(title).100B [%(id).32B].%(ext)s").getAbsolutePath());
-            engine.execute(request, getId().toString(), (percent, eta, line) -> {
-                long now = SystemClock.elapsedRealtime();
-                if (percent >= 0 && now - lastProgress >= 750 && !isStopped()) {
-                    lastProgress = now;
-                    setProgressAsync(new Data.Builder().putInt("percent", Math.min(99, percent.intValue())).build());
-                }
-                return Unit.INSTANCE;
-            });
-            ensureRunning();
-            File[] files = staging.listFiles(f -> f.isFile() && f.length() > 0 && !f.getName().endsWith(".part") && !f.getName().endsWith(".ytdl"));
-            if (files == null || files.length != 1) throw new IOException("No finished video was available for this link.");
-            Uri saved = publish(files[0]);
-            return Result.success(new Data.Builder().putString("uri", saved.toString()).putString("title", files[0].getName()).build());
+            report(TransferProgress.stage("saving"));
+            Uri saved = publish(file, option);
+            return Result.success(new Data.Builder().putString("uri", saved.toString())
+                    .putString("title", file.getName()).build());
         } catch (Exception failure) {
-            if (isStopped() || connectivity.getActiveNetwork() == null ||
-                    (getRunAttemptCount() < 3 && transientConnectionFailure(failure.getMessage()))) {
+            boolean refreshSource = getRunAttemptCount() == 0 && failure.getMessage() != null
+                    && failure.getMessage().contains("HTTP Error 403");
+            if (isStopped() || connectivity.getActiveNetwork() == null || refreshSource ||
+                    (getRunAttemptCount() < 3 && recoverable(failure))) {
                 retry = true;
                 return Result.retry();
             }
@@ -74,10 +89,66 @@ public final class VideoWorker extends Worker {
             String[] lines = detail.trim().split("\\R");
             detail = lines[lines.length - 1].replaceAll("https?://\\S+", "…");
             return Result.failure(new Data.Builder().putString("error", detail.substring(0, Math.min(detail.length(), 210)))
-                    .putString("url", url).build());
+                    .putString("url", url).putString("option", option.name()).build());
         } finally {
             if (!retry && !isStopped()) DownloadFiles.discard(staging);
         }
+    }
+
+    private File extract(String url, DownloadOption option, File staging) throws Exception {
+        Context context = getApplicationContext();
+        report(TransferProgress.stage("preparing"));
+        YoutubeDL engine = prepareEngine(context).get();
+        ensureRunning();
+        Files.deleteIfExists(new File(staging, DownloadFiles.RECEIPT).toPath());
+        YoutubeDLRequest request = new YoutubeDLRequest(url);
+        option.configure(request, staging, new File(context.getCacheDir(), "extractor"));
+        report(TransferProgress.stage("connecting"));
+        if (getRunAttemptCount() > 0) request.addOption("--check-formats");
+        engine.execute(request, getId().toString(), (percent, eta, line) -> {
+            Data data = TransferProgress.parse(line);
+            if (data != null) report(data);
+            return Unit.INSTANCE;
+        });
+        ensureRunning();
+        File finished = DownloadFiles.finished(staging, option);
+        if (finished == null) throw new IOException(context.getString(R.string.no_media));
+        return finished;
+    }
+
+    private void directProgress(long bytes, long total) throws InterruptedException {
+        ensureRunning();
+        long now = SystemClock.elapsedRealtime();
+        if (firstByteTime == 0) {
+            firstByteTime = now;
+            initialOffset = bytes;
+        }
+        if (now - lastProgress < 700 && lastStage != null) return;
+        long speed = (bytes - initialOffset) * 1000 / Math.max(1, now - firstByteTime);
+        report(TransferProgress.bytes("transfer", bytes, total, speed, speed > 0 ? (total - bytes) / speed : -1));
+    }
+
+    private void report(Data data) {
+        if (isStopped()) return;
+        long now = SystemClock.elapsedRealtime();
+        String stage = data.getString("stage");
+        if (stage.equals(lastStage) && now - lastProgress < 700) return;
+        lastProgress = now;
+        lastStage = stage;
+        if (data.getString("title") != null) title = data.getString("title");
+        else if (title != null) data = new Data.Builder().putAll(data).putString("title", title).build();
+        setProgressAsync(data);
+        setForegroundAsync(foreground(data));
+    }
+
+    static boolean recoverable(Throwable failure) {
+        for (Throwable cause = failure; cause != null; cause = cause.getCause()) {
+            if (cause instanceof EOFException || cause instanceof SocketException ||
+                    cause instanceof SocketTimeoutException || cause instanceof UnknownHostException ||
+                    (android.os.Build.VERSION.SDK_INT >= 31 && cause instanceof android.app.ForegroundServiceStartNotAllowedException) ||
+                    transientConnectionFailure(cause.getMessage())) return true;
+        }
+        return false;
     }
 
     static boolean transientConnectionFailure(String detail) {
@@ -85,37 +156,44 @@ public final class VideoWorker extends Worker {
         String text = detail.toLowerCase(Locale.ROOT);
         return text.contains("connection reset") || text.contains("network is unreachable") ||
                 text.contains("timed out") || text.contains("temporary failure in name resolution") ||
-                text.contains("connection aborted") || text.contains("remote end closed connection");
+                text.contains("connection aborted") || text.contains("remote end closed connection") ||
+                text.contains("connection broken") || text.contains("unable to resolve host") ||
+                text.contains("incompleteread") || text.contains("bytes read,") ||
+                text.contains("unexpected end of stream") || text.contains("failed to resolve") ||
+                text.contains("content too short") || text.contains("bytes, expected") ||
+                text.contains("not found, unable to continue") ||
+                text.matches("(?s).*http(?: error)? (429|5\\d\\d)\\b.*");
     }
 
-    private Uri publish(File video) throws IOException, InterruptedException {
-        ContentResolver resolver = getApplicationContext().getContentResolver();
-        String name = video.getName();
-        String ext = name.substring(name.lastIndexOf('.') + 1).toLowerCase(Locale.ROOT);
-        String mime = MimeTypeMap.getSingleton().getMimeTypeFromExtension(ext);
-        if (mime == null || !mime.startsWith("video/")) throw new IOException("Unsupported downloaded video type.");
+    Uri publish(File file, DownloadOption option) throws IOException, InterruptedException {
+        Context context = getApplicationContext();
+        ContentResolver resolver = context.getContentResolver();
         ContentValues values = new ContentValues();
-        values.put(MediaStore.Downloads.DISPLAY_NAME, name);
-        values.put(MediaStore.Downloads.MIME_TYPE, mime);
+        values.put(MediaStore.Downloads.DISPLAY_NAME, file.getName());
+        values.put(MediaStore.Downloads.MIME_TYPE, DownloadFiles.mediaType(file, option));
         values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Vydrop");
         values.put(MediaStore.Downloads.IS_PENDING, 1);
         Uri item = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
-        if (item == null) throw new IOException("Could not create the file in Downloads.");
+        if (item == null) throw new IOException(context.getString(R.string.save_failed));
         boolean published = false;
         try {
-            try (InputStream in = Files.newInputStream(video.toPath()); OutputStream out = resolver.openOutputStream(item)) {
-                if (out == null) throw new IOException("Could not open the new file.");
-                byte[] buffer = new byte[65536];
+            long size = file.length();
+            long written = 0;
+            try (InputStream in = Files.newInputStream(file.toPath()); OutputStream out = resolver.openOutputStream(item)) {
+                if (out == null) throw new IOException(context.getString(R.string.save_failed));
+                byte[] buffer = new byte[131072];
                 int count;
                 while ((count = in.read(buffer)) != -1) {
                     ensureRunning();
                     out.write(buffer, 0, count);
+                    written += count;
                 }
             }
+            if (written != size || size == 0) throw new EOFException(context.getString(R.string.save_failed));
             ensureRunning();
             values.clear();
             values.put(MediaStore.Downloads.IS_PENDING, 0);
-            if (resolver.update(item, values, null, null) != 1) throw new IOException("Could not finish saving the video.");
+            if (resolver.update(item, values, null, null) != 1) throw new IOException(context.getString(R.string.save_failed));
             published = true;
             return item;
         } finally {
@@ -127,14 +205,24 @@ public final class VideoWorker extends Worker {
         if (isStopped() || Thread.currentThread().isInterrupted()) throw new InterruptedException();
     }
 
-    private ForegroundInfo foreground() {
+    @Override public ForegroundInfo getForegroundInfo() {
+        return foreground(TransferProgress.stage("connecting"));
+    }
+
+    private ForegroundInfo foreground(Data data) {
         Context context = getApplicationContext();
         NotificationManager notifications = context.getSystemService(NotificationManager.class);
         notifications.createNotificationChannel(new NotificationChannel(CHANNEL, context.getString(R.string.channel), NotificationManager.IMPORTANCE_LOW));
-        PendingIntent open = PendingIntent.getActivity(context, 0, new Intent(context, MainActivity.class), PendingIntent.FLAG_IMMUTABLE);
+        Intent intent = new Intent(context, MainActivity.class).putExtra("showQueue", true);
+        PendingIntent open = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        int percent = data.getInt("percent", -1);
+        String url = getInputData().getString("url");
+        String site = url == null ? null : Uri.parse(url).getHost();
         Notification notification = new Notification.Builder(context, CHANNEL)
-                .setSmallIcon(R.drawable.vydrop).setContentTitle("Vydrop").setContentText(context.getString(R.string.working))
-                .setOngoing(true).setContentIntent(open)
+                .setSmallIcon(R.drawable.vydrop_mono).setContentTitle(title != null ? title : site == null ? "Vydrop" : site)
+                .setContentText(TransferProgress.describe(context, data))
+                .setProgress(100, Math.max(0, percent), percent < 0)
+                .setOnlyAlertOnce(true).setOngoing(true).setContentIntent(open)
                 .addAction(new Notification.Action.Builder(null, context.getString(R.string.cancel),
                         CancelDownload.notificationAction(context, getId())).build()).build();
         return new ForegroundInfo(getId().hashCode(), notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
@@ -142,6 +230,7 @@ public final class VideoWorker extends Worker {
 
     @Override public void onStopped() {
         super.onStopped();
+        direct.stop();
         YoutubeDL.getInstance().destroyProcessById(getId().toString());
     }
 }

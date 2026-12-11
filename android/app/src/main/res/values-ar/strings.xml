@@ -1,10 +1,78 @@
 <resources>
-<string name="share_target">Vydrop</string><string name="downloads">التنزيلات</string>
-<string name="hint">الصق رابط فيديو</string><string name="download">تنزيل</string>
-<string name="empty">شارك رابط فيديو مع Vydrop لبدء تنزيله.</string>
-<string name="invalid">شارك رابط فيديو واحدًا يبدأ بـ http أو https.</string><string name="queued">في الانتظار</string>
-<string name="working">جارٍ التنزيل</string><string name="failed">فشل التنزيل</string>
-<string name="stopped">أُلغي التنزيل</string><string name="saved">حُفظ في Downloads/Vydrop</string>
-<string name="cancel">إلغاء</string><string name="open">فتح الفيديو</string><string name="retry">إعادة المحاولة</string>
-<string name="channel">تنزيلات الفيديو</string><string name="unavailable">تعذّر فتح الملف. راجع مجلد Downloads/Vydrop.</string>
+    <string name="share_target">Vydrop</string>
+    <string name="updates">تحديثات التطبيق</string>
+    <string name="check_updates">البحث عن تحديثات</string>
+    <string name="checking">جارٍ البحث عن تحديثات…</string>
+    <string name="current">لديك أحدث إصدار من Vydrop (%1$s).</string>
+    <string name="offer">يتوفر إصدار Vydrop %1$s على GitHub. هل تريد تنزيل ملف APK ‏%2$s بحجم %3$s؟</string>
+    <string name="universal">الشامل</string>
+    <string name="update_progress">جارٍ تنزيل التحديث · %1$d%%</string>
+    <string name="verifying">جارٍ التحقق من التحديث…</string>
+    <string name="update_error">تعذّر البحث عن تحديثات. تحقّق من الاتصال وأعد المحاولة.</string>
+    <string name="download_error">تعذّر تنزيل التحديث. تحقّق من الاتصال والمساحة المتاحة.</string>
+    <string name="verification_error">تعذّر التحقق من التحديث. توقّف التثبيت.</string>
+    <string name="install">تثبيت التحديث</string>
+    <string name="allow_install">اسمح لـ Vydrop بتثبيت التطبيقات في إعدادات أندرويد، ثم ارجع لإكمال التحديث.</string>
+    <string name="settings">فتح الإعدادات</string>
+    <string name="install_error">تعذّر فتح أداة التثبيت. جرّب تنزيل ملف APK من GitHub.</string>
+    <string name="later">لاحقًا</string>
+    <string name="add">إضافة</string>
+    <string name="add_download">إضافة تنزيل</string>
+    <string name="queue">القائمة</string>
+    <string name="queue_title">قائمة التنزيل</string>
+    <string name="library">المكتبة</string>
+    <string name="link">رابط الوسائط</string>
+    <string name="hint">الصق رابط فيديو أو صوت</string>
+    <string name="paste">لصق</string>
+    <string name="clear">مسح</string>
+    <string name="download">تنزيل</string>
+    <string name="invalid">أدخل رابطًا واحدًا يبدأ بـ http أو https.</string>
+    <string name="clipboard_empty">انسخ الرابط أولًا.</string>
+    <string name="save_as">حفظ بصيغة</string>
+    <string name="video">فيديو</string>
+    <string name="audio">صوت</string>
+    <string name="quality">جودة الفيديو</string>
+    <string name="format">صيغة الصوت</string>
+    <string name="quick">تنزيل سريع</string>
+    <string name="best">أفضل جودة متاحة</string>
+    <string name="full_hd">تفضيل 1080p</string>
+    <string name="hd">تفضيل 720p</string>
+    <string name="sd">تفضيل 480p</string>
+    <string name="m4a">M4A</string>
+    <string name="mp3">MP3</string>
+    <string name="share_note">تُستخدم هذه الخيارات تلقائيًا مع الروابط التي تشاركها.</string>
+    <string name="recent">حُفظ مؤخرًا</string>
+    <string name="all">الكل</string>
+    <string name="videos">فيديوهات</string>
+    <string name="search">ابحث في الملفات المحفوظة</string>
+    <string name="empty">ستظهر هنا ملفات الفيديو والصوت المحفوظة.</string>
+    <string name="empty_queue">لا توجد تنزيلات جارية.</string>
+    <string name="no_results">لا توجد نتائج. جرّب اسمًا أو فلترًا آخر.</string>
+    <string name="queued">في انتظار الاتصال</string>
+    <string name="waiting">في الانتظار</string>
+    <string name="retrying">في انتظار إعادة المحاولة</string>
+    <string name="connecting">جارٍ الاتصال…</string>
+    <string name="preparing">جارٍ تجهيز التنزيل…</string>
+    <string name="working">جارٍ التنزيل</string>
+    <string name="video_track">جارٍ تنزيل الفيديو</string>
+    <string name="audio_track">جارٍ تنزيل الصوت</string>
+    <string name="processing">جارٍ تجهيز الملف…</string>
+    <string name="saving">جارٍ الحفظ في التنزيلات…</string>
+    <string name="failed">فشل التنزيل</string>
+    <string name="save_failed">تعذّر حفظ الملف. تأكّد من المساحة المتاحة وأعد المحاولة.</string>
+    <string name="no_media">لم يُعثر على ملف قابل للتشغيل. راجع الرابط أو جرّب صيغة أخرى.</string>
+    <string name="saved">حُفظ في Downloads/Vydrop</string>
+    <string name="cancel">إلغاء</string>
+    <string name="open">فتح</string>
+    <string name="share">مشاركة الملف</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="channel">التنزيلات</string>
+    <string name="unavailable">تعذّر فتح الملف. راجع مجلد Downloads/Vydrop.</string>
+    <string name="per_second">%1$s/ث</string>
+    <string name="remaining">متبقٍ %1$s</string>
+    <string name="cannot_queue">تعذّر إضافة الرابط. أعد المحاولة.</string>
+    <string name="dismiss">إخفاء</string>
+    <string name="completed">اكتمل التنزيل</string>
+    <string name="view_all">عرض الكل</string>
+    <string name="done">تم</string>
 </resources>

@@ -1,0 +1,14 @@
+<resources>
+    <color name="page">#17191E</color>
+    <color name="surface">#262A31</color>
+    <color name="ink">#F1F3F5</color>
+    <color name="muted">#B7BFCA</color>
+    <color name="accent">#F58A93</color>
+    <color name="action">#C13046</color>
+    <color name="line">#363C45</color>
+    <color name="outline">#84909F</color>
+    <color name="selection">#482830</color>
+    <color name="navigation">#1B1F27</color>
+    <color name="success">#85D1A2</color>
+    <bool name="light_bars">false</bool>
+</resources>
