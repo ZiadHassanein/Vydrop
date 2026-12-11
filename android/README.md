@@ -1,10 +1,10 @@
 # Vydrop for Android
 
-For Android 10 or newer, choose the **ARM64 APK (64 MB)** on a 64-bit ARM phone. Use the **universal APK (210 MB)** for other processors or if you are unsure which version to install. Both packages have the same features.
+Vydrop supports Android 10 or newer. The ARM64 and universal builds have the same features. A user reported a Google Play Protect block on the published 0.2.0 ARM64 test APK. Keep Play Protect enabled and avoid installing either 0.2.0 test APK pending review.
 
-On **Add**, choose video quality or M4A/MP3 audio. Paste a link or share it from another app to **Vydrop**. Shared links start automatically with your last choice. Quick download prefers a combined audio and video stream. Resolution preferences depend on the source.
+Paste a link on **Add** or share a link from another app to **Vydrop**. The link opens with your last choice selected. Choose **Video** for Quick download, Best available, 1080p, 720p or 480p. Choose **Audio** for M4A or MP3. Tap **Download** to start. Quick download prefers a combined audio and video stream. Available resolutions depend on the source.
 
-Follow progress in **Queue**. Open, search, filter or share completed files from **Library**. Files are saved in **Downloads/Vydrop**. The app follows the device language and theme, with English and Arabic layouts.
+Follow progress in **Queue**. Open, search, filter or share completed files from **Library**. Files are saved in **Downloads/Vydrop**. Library shows the local date and time the file was saved, newest first. For new MP4 videos, Vydrop also sets the movie header date to the download time so gallery apps that use this field can sort them correctly. The app follows the device language and theme, with English and Arabic layouts.
 
 ## Build and test locally
 
@@ -14,9 +14,10 @@ Open this folder as a project in Android Studio. Install Android SDK Platform 36
 gradlew.bat :app:assembleDebug :app:testDebugUnitTest
 python verify-download.py app/build/outputs/apk/debug/app-debug.apk
 gradlew.bat --project-cache-dir .gradle/arm64 -Parm64Only :app:assembleDebug
+python verify-download.py build/arm64/app/outputs/apk/debug/app-debug.apk --arm64
 ```
 
-The first command builds the universal test APK and runs the Android simulation tests. The second checks all four native ABIs and uses Python, FFmpeg and FFprobe on the host to verify video, audio, merging and interrupted transfers. The final command builds the ARM64 APK in `build/arm64/app/outputs/apk/debug/`.
+The first two commands build and check the universal test APK, including the Android simulations. The last two build and check the ARM64 APK. The media checks use Python, FFmpeg and FFprobe on the host to verify video, audio, merging, file dates and interrupted transfers.
 
 ## App updates
 

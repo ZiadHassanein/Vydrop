@@ -169,8 +169,10 @@ public final class VideoWorker extends Worker {
         Context context = getApplicationContext();
         ContentResolver resolver = context.getContentResolver();
         ContentValues values = new ContentValues();
+        String mime = DownloadFiles.mediaType(file, option);
+        if ("video/mp4".equals(mime)) Mp4Date.stamp(file, System.currentTimeMillis());
         values.put(MediaStore.Downloads.DISPLAY_NAME, file.getName());
-        values.put(MediaStore.Downloads.MIME_TYPE, DownloadFiles.mediaType(file, option));
+        values.put(MediaStore.Downloads.MIME_TYPE, mime);
         values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Vydrop");
         values.put(MediaStore.Downloads.IS_PENDING, 1);
         Uri item = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);

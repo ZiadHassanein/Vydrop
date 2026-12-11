@@ -14,6 +14,7 @@ import android.text.Editable;
 import android.text.InputType;
 import android.text.TextUtils;
 import android.text.TextWatcher;
+import android.text.format.DateUtils;
 import android.view.*;
 import android.view.inputmethod.EditorInfo;
 import android.view.inputmethod.InputMethodManager;
@@ -33,7 +34,9 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
     private SharedPreferences prefs;
     private LinearLayout navigation, recent, summary, choices;
     private FrameLayout body;
+    private ScrollView addPage;
     private EditText input, search;
+    private int inputRevision;
     private ListView queueList, libraryList;
     private TextView queueEmpty, libraryEmpty;
     private final List<WorkInfo> queue = new ArrayList<>();
@@ -108,7 +111,14 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         if (text == null && intent.getClipData() != null && intent.getClipData().getItemCount() == 1)
             text = intent.getClipData().getItemAt(0).getText();
         setIntent(new Intent(this, MainActivity.class));
-        startDownload(text, option, null);
+        // Sharing opens a draft, including when the app is already showing another tab.
+        String url = ShareLink.parse(text);
+        select(ADD);
+        getSystemService(InputMethodManager.class).hideSoftInputFromWindow(body.getWindowToken(), 0);
+        input.clearFocus();
+        input.setText(url);
+        input.setError(url == null ? getString(R.string.invalid) : null);
+        addPage.scrollTo(0, 0);
     }
 
     private void startDownload(CharSequence text, DownloadOption choice, WorkInfo previous) {
@@ -120,6 +130,7 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
             return;
         }
         warmUp(url, choice);
+        int revision = inputRevision;
         var result = DownloadQueue.enqueue(this, url, choice).getResult();
         select(QUEUE);
         result.addListener(() -> {
@@ -127,8 +138,12 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
             try {
                 result.get();
                 if (previous != null) dismiss(previous);
-                if (url.equals(ShareLink.parse(input.getText()))) input.setText("");
+                if (revision == inputRevision && url.equals(ShareLink.parse(input.getText()))) input.setText("");
             } catch (ExecutionException ex) {
+                if (revision != inputRevision) {
+                    Toast.makeText(this, R.string.cannot_queue, Toast.LENGTH_LONG).show();
+                    return;
+                }
                 select(ADD);
                 input.setText(url);
                 input.setError(getString(R.string.cannot_queue));
@@ -225,11 +240,11 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
     }
 
     private void buildAdd() {
-        ScrollView scroll = new ScrollView(this);
+        addPage = new ScrollView(this);
         LinearLayout page = ui.column();
         page.setPadding(0, 0, 0, ui.dp(20));
-        scroll.addView(page);
-        body.addView(scroll);
+        addPage.addView(page);
+        body.addView(addPage);
         page.addView(ui.heading(R.string.add_download));
         TextView link = ui.text(getString(R.string.link), 14, ui.ink, true);
         link.setLabelFor(android.R.id.input);
@@ -250,6 +265,7 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         field.addView(paste);
         field.addView(clear);
         changed(input, () -> {
+            inputRevision++;
             boolean empty = input.length() == 0;
             paste.setVisibility(empty ? View.VISIBLE : View.GONE);
             clear.setVisibility(empty ? View.GONE : View.VISIBLE);
@@ -259,7 +275,6 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         ui.add(page, choices, 20);
         buildOptions();
         ui.add(page, ui.primary(R.string.download, () -> startDownload(input.getText(), option, null)), 18);
-        ui.add(page, ui.text(getString(R.string.share_note), 13, ui.muted, false), 10);
         summary = ui.column();
         ui.add(page, summary, 16);
         recent = ui.column();
@@ -309,25 +324,33 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
             ui.flex(types, b);
         }
         ui.add(choices, types, 8);
-        String title = getString(audio ? R.string.format : R.string.quality);
-        ui.add(choices, ui.text(title, 14, ui.ink, true), 16);
-        DownloadOption[] available = audio ? DownloadOption.AUDIO : DownloadOption.VIDEOS;
-        List<String> labels = new ArrayList<>();
-        for (DownloadOption item : available) labels.add(getString(item.label));
-        Spinner picker = new Spinner(this);
-        picker.setContentDescription(title);
-        picker.setMinimumHeight(ui.dp(48));
-        picker.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_spinner_dropdown_item, labels));
-        picker.setSelection(Arrays.asList(available).indexOf(option));
-        picker.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
-            @Override public void onItemSelected(AdapterView<?> parent, View view, int position, long id) {
-                if (picker.getParent() == null || (option.audio != null) != audio) return;
-                option = available[position];
+        ui.add(choices, ui.text(getString(audio ? R.string.format : R.string.quality), 14, ui.ink, true), 16);
+        if (audio) {
+            optionRow(DownloadOption.M4A, DownloadOption.MP3);
+        } else {
+            optionRow(DownloadOption.QUICK, DownloadOption.BEST);
+            optionRow(DownloadOption.FULL_HD, DownloadOption.HD, DownloadOption.SD);
+        }
+    }
+
+    private void optionRow(DownloadOption... items) {
+        LinearLayout row = ui.row();
+        for (DownloadOption item : items) {
+            String label = item.height > 0 ? item.height + "p" : getString(item.label);
+            Button button = ui.button(label, () -> {
+                if (option == item) return;
+                option = item;
                 remember();
-            }
-            @Override public void onNothingSelected(AdapterView<?> parent) {}
-        });
-        ui.add(choices, picker, 2);
+                buildOptions();
+            });
+            button.setSelected(item == option);
+            button.setTextColor(item == option ? ui.accent : ui.ink);
+            button.setBackground(ui.ripple(item == option ? ui.selection : ui.surface));
+            button.setPadding(ui.dp(6), ui.dp(6), ui.dp(6), ui.dp(6));
+            if (row.getChildCount() > 0) row.addView(new Space(this), ui.dp(8), 1);
+            ui.flex(row, button);
+        }
+        ui.add(choices, row, 8);
     }
 
     private void remember() {
@@ -537,6 +560,14 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         title.setEllipsize(TextUtils.TruncateAt.END);
         text.addView(title);
         ui.add(text, ui.text(extension + " · " + size, 13, ui.muted, false), 4);
+        // MediaStore records when this download was added in seconds, independent of capture time.
+        long added = savedFiles.getLong(4);
+        if (added > 0) {
+            String date = DateUtils.formatDateTime(this, added * 1000L,
+                    DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR |
+                    DateUtils.FORMAT_ABBREV_MONTH | DateUtils.FORMAT_SHOW_TIME);
+            ui.add(text, ui.text(date, 13, ui.muted, false), 2);
+        }
         ui.flex(row, text);
         row.addView(ui.button(getString(R.string.open), () -> open(uri, false)));
         row.addView(ui.iconButton(R.drawable.ic_share, R.string.share, () -> open(uri, true)));
@@ -545,7 +576,7 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
 
     @Override public Loader<Cursor> onCreateLoader(int id, Bundle args) {
         String[] columns = {MediaStore.Downloads._ID, MediaStore.Downloads.DISPLAY_NAME,
-                MediaStore.Downloads.MIME_TYPE, MediaStore.Downloads.SIZE};
+                MediaStore.Downloads.MIME_TYPE, MediaStore.Downloads.SIZE, MediaStore.Downloads.DATE_ADDED};
         return new CursorLoader(this, MediaStore.Downloads.EXTERNAL_CONTENT_URI, columns,
                 "relative_path = ? AND is_pending = 0 AND (mime_type LIKE ? OR mime_type LIKE ?)",
                 new String[]{Environment.DIRECTORY_DOWNLOADS + "/Vydrop/", "video/%", "audio/%"}, "date_added DESC, _id DESC");

@@ -31,7 +31,7 @@
     <string name="save_as">حفظ بصيغة</string>
     <string name="video">فيديو</string>
     <string name="audio">صوت</string>
-    <string name="quality">جودة الفيديو</string>
+    <string name="quality">جودة الفيديو المفضلة</string>
     <string name="format">صيغة الصوت</string>
     <string name="quick">تنزيل سريع</string>
     <string name="best">أفضل جودة متاحة</string>
@@ -40,7 +40,6 @@
     <string name="sd">تفضيل 480p</string>
     <string name="m4a">M4A</string>
     <string name="mp3">MP3</string>
-    <string name="share_note">تُستخدم هذه الخيارات تلقائيًا مع الروابط التي تشاركها.</string>
     <string name="recent">حُفظ مؤخرًا</string>
     <string name="all">الكل</string>
     <string name="videos">فيديوهات</string>

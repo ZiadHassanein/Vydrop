@@ -31,7 +31,7 @@
     <string name="save_as">Save as</string>
     <string name="video">Video</string>
     <string name="audio">Audio</string>
-    <string name="quality">Video quality</string>
+    <string name="quality">Preferred video quality</string>
     <string name="format">Audio format</string>
     <string name="quick">Quick download</string>
     <string name="best">Best available</string>
@@ -40,7 +40,6 @@
     <string name="sd">Prefer 480p</string>
     <string name="m4a">M4A</string>
     <string name="mp3">MP3</string>
-    <string name="share_note">Shared links use this choice automatically.</string>
     <string name="recent">Recently saved</string>
     <string name="all">All</string>
     <string name="videos">Videos</string>

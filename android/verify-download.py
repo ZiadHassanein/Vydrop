@@ -3,6 +3,7 @@ import functools
 import hashlib
 import http.server
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -16,11 +17,19 @@ with tempfile.TemporaryDirectory() as tmp:
     root = Path(tmp)
     engine = root / "yt-dlp"
     with zipfile.ZipFile(apk) as archive:
-        engine.write_bytes(archive.read("res/raw/ytdlp"))
-        for abi in ("arm64-v8a", "armeabi-v7a", "x86", "x86_64"):
+        # Release resource optimization shortens paths. Match the bundled engine by content.
+        digest = "72dc239eb5d7706361f166198753981d5353ef2d44672d0a5034a57ce595b26d"
+        candidates = (archive.read(item) for item in archive.infolist()
+                      if item.filename.startswith("res/") and item.file_size > 1_000_000)
+        matches = [data for data in candidates if hashlib.sha256(data).hexdigest() == digest]
+        assert len(matches) == 1, "Expected exactly one verified yt-dlp resource"
+        engine.write_bytes(matches[0])
+        abis = {name.split("/")[1] for name in archive.namelist() if name.startswith("lib/")}
+        expected = {"arm64-v8a"} if "--arm64" in sys.argv else {"arm64-v8a", "armeabi-v7a", "x86", "x86_64"}
+        assert abis == expected, abis
+        for abi in abis:
             for filename in ("libpython.so", "libpython.zip.so", "libffmpeg.so", "libffmpeg.zip.so", "libqjs.so"):
                 assert archive.getinfo(f"lib/{abi}/{filename}").file_size > 0
-    assert hashlib.sha256(engine.read_bytes()).hexdigest() == "72dc239eb5d7706361f166198753981d5353ef2d44672d0a5034a57ce595b26d"
     source = root / "fixture.mp4"
     subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=red:s=96x64:r=12",
                     "-f", "lavfi", "-i", "sine=frequency=440", "-t", "1", "-c:v", "mpeg4",
@@ -30,6 +39,7 @@ with tempfile.TemporaryDirectory() as tmp:
                     "-c", "copy", "-f", "dash", "-use_template", "1", "-use_timeline", "1",
                     "split.mpd"], check=True, cwd=root)
     original = source.read_bytes()
+    os.utime(source, (946684800, 946684800))
     prefix_size = len(original) // 2
     resumed = threading.Event()
 
@@ -63,7 +73,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 folder = root / mode
                 folder.mkdir()
                 receipt = folder / "finished.json"
-                command = [sys.executable, str(engine), "--ignore-config", "--cache-dir", str(root / "cache"),
+                command = [sys.executable, str(engine), "--ignore-config", "--no-mtime", "--cache-dir", str(root / "cache"),
                            "--continue", "--no-playlist", "--playlist-end", "1", "--match-filter", "!is_live",
                            "--abort-on-unavailable-fragments", "--concurrent-fragments", "3", "--fragment-retries", "3", "--newline",
                            "--progress-delta", "0.5", "--progress-template",
@@ -71,12 +81,14 @@ with tempfile.TemporaryDirectory() as tmp:
                            "--print-to-file", "after_move:%(filepath)j", str(receipt),
                            "-o", str(folder / "%(title).100B [%(id).32B].%(ext)s"), *options,
                            f"http://127.0.0.1:{server.server_port}/{route}"]
+                started = time.time()
                 start = time.perf_counter()
                 result = subprocess.run(command, check=True, stdout=subprocess.PIPE, text=True)
                 elapsed = time.perf_counter() - start
                 assert "VYD|" in result.stdout, result.stdout
                 output = Path(json.loads(receipt.read_text(encoding="utf-8")))
                 assert output.parent == folder and output.is_file()
+                assert output.stat().st_mtime >= started - 2, "Download inherited the server date"
                 probe = subprocess.check_output(["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(output)])
                 kinds = {s["codec_type"] for s in json.loads(probe)["streams"]}
                 if mode in ("m4a", "mp3"):

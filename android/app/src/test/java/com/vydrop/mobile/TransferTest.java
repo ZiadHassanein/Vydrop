@@ -11,6 +11,7 @@ import androidx.work.testing.TestListenableWorkerBuilder;
 import com.yausername.youtubedl_android.YoutubeDLRequest;
 import java.io.*;
 import java.net.*;
+import java.nio.ByteBuffer;
 import java.nio.file.Files;
 import java.util.*;
 import java.util.concurrent.FutureTask;
@@ -148,8 +149,41 @@ public class TransferTest {
             assertTrue(args.contains("--abort-on-unavailable-fragments"));
             assertTrue(args.contains("after_move:%(filepath)j"));
             assertTrue(args.contains("--continue"));
+            assertTrue(args.contains("--no-mtime"));
             assertEquals(option.audio != null, args.contains("-x"));
             if (option.height > 0) assertTrue(args.contains("res:" + option.height + ",ext:mp4:m4a"));
+        }
+    }
+
+    @Test public void movieDateUsesDownloadTimeWithoutChangingMediaOrDuration() throws Exception {
+        File video = new File(directory, "video.mp4");
+        long now = 1_800_000_000_987L;
+        long expected = 3_882_844_800L;
+        for (int version : new int[]{0, 1}) {
+            int payload = version == 0 ? 100 : 112;
+            ByteBuffer data = ByteBuffer.allocate(16 + 16 + 8 + payload);
+            data.putInt(16).putInt(0x6d646174).putLong(789L); // mdat
+            data.putInt(1).putInt(0x6d6f6f76).putLong(24 + payload); // extended moov
+            data.putInt(8 + payload).putInt(0x6d766864).putInt(version << 24); // mvhd
+            int start = data.position();
+            int end = start + (version == 0 ? 8 : 16);
+            data.putInt(end, 1000);
+            Files.write(video.toPath(), data.array());
+            Mp4Date.stamp(video, now);
+            if (version == 0) data.putInt((int) expected).putInt((int) expected);
+            else data.putLong(expected).putLong(expected);
+            assertArrayEquals(data.array(), Files.readAllBytes(video.toPath()));
+        }
+    }
+
+    @Test public void unknownOrTruncatedMovieHeadersAreLeftAlone() throws Exception {
+        File video = new File(directory, "broken.mp4");
+        for (int size : new int[]{-1, 1, 7, 8, 20, 115, 160}) {
+            ByteBuffer data = ByteBuffer.allocate(128);
+            data.putInt(size).putInt(0x6d6f6f76).putInt(108).putInt(0x6d766864);
+            Files.write(video.toPath(), data.array());
+            Mp4Date.stamp(video, System.currentTimeMillis());
+            assertArrayEquals(data.array(), Files.readAllBytes(video.toPath()));
         }
     }
 
@@ -157,6 +191,7 @@ public class TransferTest {
         File original = new File(directory, "sample.mp4");
         File output = new File(directory, "published.mp4");
         Files.write(original.toPath(), new byte[]{1, 2, 3, 4, 5});
+        assertTrue(original.setLastModified(946684800000L));
         Uri item = ContentUris.withAppendedId(MediaStore.Downloads.EXTERNAL_CONTENT_URI, 85);
         class Store extends ContentProvider {
             boolean reject, deleted;
@@ -189,7 +224,9 @@ public class TransferTest {
         provider.attachInfo(app, providerInfo);
         ShadowContentResolver.registerProviderInternal("media", provider);
         VideoWorker worker = TestListenableWorkerBuilder.from(app, VideoWorker.class).build();
+        long started = System.currentTimeMillis();
         assertEquals(item, worker.publish(original, DownloadOption.QUICK));
+        assertTrue(output.lastModified() >= started - 2000);
         assertArrayEquals(Files.readAllBytes(original.toPath()), Files.readAllBytes(output.toPath()));
         assertFalse(provider.deleted);
         provider.reject = true;

@@ -17,8 +17,6 @@ enum DownloadOption {
     final int label;
     final int height;
     final String audio;
-    static final DownloadOption[] VIDEOS = {QUICK, BEST, FULL_HD, HD, SD};
-    static final DownloadOption[] AUDIO = {M4A, MP3};
 
     DownloadOption(int label, int height, String audio) {
         this.label = label;
@@ -40,6 +38,7 @@ enum DownloadOption {
         request.addOption("--ignore-config");
         request.addOption("--cache-dir", cache.getAbsolutePath());
         request.addOption("--continue");
+        request.addOption("--no-mtime");
         request.addOption("--no-playlist");
         request.addOption("--playlist-end", "1");
         request.addOption("--match-filter", "!is_live");

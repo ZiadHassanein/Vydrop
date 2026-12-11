@@ -9,6 +9,7 @@ import android.database.Cursor;
 import android.database.sqlite.SQLiteDatabase;
 import android.net.ConnectivityManager;
 import android.provider.MediaStore;
+import android.text.format.DateUtils;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -50,40 +51,88 @@ public class ShareFlowTest {
         return work.getWorkInfosByTag(VideoWorker.TAG).get();
     }
 
-    @Test public void sharesheetQueuesOnceAndAcceptsAnotherLinkWhileOpen() throws Exception {
+    @Test public void sharesheetOpensVideoChoicesAndWaitsForConfirmation() throws Exception {
         Intent first = share("Watch this video\nhttps://example.org/clip?x=1&y=2");
         assertTrue(app.getPackageManager().queryIntentActivities(first, PackageManager.MATCH_DEFAULT_ONLY)
                 .stream().anyMatch(r -> r.activityInfo.name.equals(MainActivity.class.getName())));
         ActivityController<MainActivity> screen = Robolectric.buildActivity(MainActivity.class, first).setup();
-        assertEquals(1, downloads().size());
-        screen.newIntent(first);
-        assertEquals(1, downloads().size());
-        screen.newIntent(share("not a link"));
-        assertEquals(1, downloads().size());
-        screen.newIntent(share("https://example.org/second"));
-        assertEquals(2, downloads().size());
+        View content = screen.get().findViewById(android.R.id.content);
+        TextView field = screen.get().findViewById(android.R.id.input);
+        assertEquals("https://example.org/clip?x=1&y=2", field.getText().toString());
+        assertTrue(findText(content, "Video").isSelected());
+        for (String label : List.of("Audio", "Quick download", "Best available", "1080p", "720p", "480p"))
+            assertTrue(label, findText(content, label).isShown());
+        findText(content, "720p").performClick();
+        assertTrue(findText(content, "720p").isSelected());
+        assertTrue(downloads().isEmpty());
         Bundle saved = new Bundle();
         screen.pause().saveInstanceState(saved).stop().destroy();
-        Robolectric.buildActivity(MainActivity.class, first).create(saved).start().resume().pause().stop().destroy();
-        assertEquals(2, downloads().size());
+        screen = Robolectric.buildActivity(MainActivity.class, first).create(saved).start()
+                .restoreInstanceState(saved).resume().visible();
+        content = screen.get().findViewById(android.R.id.content);
+        field = screen.get().findViewById(android.R.id.input);
+        assertEquals("https://example.org/clip?x=1&y=2", field.getText().toString());
+        assertTrue(findText(content, "720p").isSelected());
+        assertTrue(downloads().isEmpty());
+        findText(content, "Download").performClick();
+        assertEquals(1, downloads().size());
+        assertEquals(DownloadOption.HD, DownloadQueue.option(downloads().get(0)));
+        assertTrue(findText(content, "Download queue").isShown());
+        screen.pause().stop().destroy();
     }
 
-    @Test public void sharedLinksRespectOutputChoicesAndAvoidDuplicateWork() throws Exception {
+    @Test public void newShareFromLibraryOrQueueAllowsAudioAndAvoidsDuplicateWork() throws Exception {
         ActivityController<MainActivity> screen = Robolectric.buildActivity(MainActivity.class).setup();
         View content = screen.get().findViewById(android.R.id.content);
-        findText(content, "Audio").performClick();
-        assertNotNull(findText(content, "Audio format"));
+        findText(content, "Library").performClick();
         Intent intent = share("https://example.org/one");
         screen.newIntent(intent);
-        screen.newIntent(intent);
+        assertTrue(findText(content, "Audio").isShown());
+        findText(content, "Audio").performClick();
+        assertTrue(findText(content, "M4A").isSelected());
+        findText(content, "MP3").performClick();
+        assertTrue(findText(content, "MP3").isSelected());
+        assertNull(findText(content, "720p"));
+        assertTrue(downloads().isEmpty());
+        findText(content, "Download").performClick();
         assertEquals(1, downloads().size());
-        assertEquals(DownloadOption.M4A, DownloadQueue.option(downloads().get(0)));
-        assertTrue(findText(content, "Download queue").isShown());
-        findText(content, "Add").performClick();
-        findText(content, "Video").performClick();
+        assertEquals(DownloadOption.MP3, DownloadQueue.option(downloads().get(0)));
         screen.newIntent(intent);
+        assertTrue(findText(content, "MP3").isSelected());
+        assertTrue(findText(content, "Download").isShown());
+        findText(content, "Download").performClick();
+        assertEquals(1, downloads().size());
+        screen.newIntent(intent);
+        findText(content, "Video").performClick();
+        assertEquals(1, downloads().size());
+        findText(content, "Download").performClick();
         assertEquals(2, downloads().size());
         assertTrue(downloads().stream().anyMatch(w -> DownloadQueue.option(w) == DownloadOption.QUICK));
+        screen.pause().stop().destroy();
+    }
+
+    @Test @Config(qualifiers = "ar-w320dp-h640dp-night")
+    public void secondShareReplacesDraftAndInvalidShareCannotQueueAnOldLink() throws Exception {
+        ActivityController<MainActivity> screen = Robolectric.buildActivity(MainActivity.class,
+                share("https://example.org/first")).setup();
+        View content = screen.get().findViewById(android.R.id.content);
+        TextView field = screen.get().findViewById(android.R.id.input);
+        assertTrue(findText(content, "فيديو").isShown());
+        screen.newIntent(share("not a link"));
+        assertEquals("", field.getText().toString());
+        assertNotNull(field.getError());
+        Intent second = new Intent(Intent.ACTION_SEND).setType("text/plain");
+        second.setClipData(ClipData.newPlainText("link", "فيديو https://second.example.org/clip"));
+        screen.newIntent(second);
+        assertNull(field.getError());
+        assertEquals("https://second.example.org/clip", field.getText().toString());
+        findText(content, "صوت").performClick();
+        assertTrue(findText(content, "M4A").isSelected());
+        assertTrue(downloads().isEmpty());
+        findText(content, "تنزيل").performClick();
+        assertEquals(1, downloads().size());
+        assertEquals(DownloadOption.M4A, DownloadQueue.option(downloads().get(0)));
+        assertEquals("second.example.org", DownloadQueue.tag(downloads().get(0), "site="));
         screen.pause().stop().destroy();
     }
 
@@ -140,7 +189,7 @@ public class ShareFlowTest {
         assertTrue(loader.getSelection().contains("is_pending = 0"));
         SQLiteDatabase catalog = SQLiteDatabase.create(null);
         catalog.execSQL("CREATE TABLE downloads (_id INTEGER PRIMARY KEY, _display_name TEXT, relative_path TEXT, is_pending INTEGER, mime_type TEXT, date_added INTEGER, _size INTEGER)");
-        catalog.execSQL("INSERT INTO downloads VALUES (42,'My saved clip.mp4','Download/Vydrop/',0,'video/mp4',10,1400)," +
+        catalog.execSQL("INSERT INTO downloads VALUES (42,'My saved clip.mp4','Download/Vydrop/',0,'video/mp4',1725000000,1400)," +
                 "(43,'Pending','Download/Vydrop/',1,'video/mp4',20,100),(44,'Other folder','Download/',0,'video/mp4',30,300)," +
                 "(45,'My saved song.mp3','Download/Vydrop/',0,'audio/mpeg',5,400)");
         ShadowContentResolver.registerProviderInternal("media", new ContentProvider() {
@@ -158,6 +207,9 @@ public class ShareFlowTest {
         activity.onLoadFinished(loader, cursor);
         View content = activity.findViewById(android.R.id.content);
         assertNotNull(findText(content, "My saved clip.mp4"));
+        assertTrue(findText(content, DateUtils.formatDateTime(activity, 1725000000000L,
+                DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR |
+                DateUtils.FORMAT_ABBREV_MONTH | DateUtils.FORMAT_SHOW_TIME)).isShown());
         assertNotNull(findText(content, "My saved song.mp3"));
         findText(content, activity.getString(R.string.open)).performClick();
         assertEquals(ContentUris.withAppendedId(MediaStore.Downloads.EXTERNAL_CONTENT_URI, 42),
