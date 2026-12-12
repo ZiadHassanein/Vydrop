@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="72" viewBox="0 0 320 72" role="img" aria-labelledby="title desc">
-  <title id="title">Download Vydrop for Android · ARM64 · 62.3 MB</title>
-  <desc id="desc">Vydrop 0.3.1 prerelease APK for 64-bit ARM devices running Android 10 or later</desc>
+  <title id="title">Download Vydrop for Android · ARM64 · 62.2 MB</title>
+  <desc id="desc">Vydrop 0.3.2 prerelease APK for 64-bit ARM devices running Android 10 or later</desc>
   <rect width="320" height="72" rx="10" fill="#BA263A"/>
   <g fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
     <path d="M37 19v22m-8-8 8 8 8-8M25 45v8h24v-8"/>
   </g>
-  <text x="64" y="43" fill="#FFFFFF" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" textLength="231" lengthAdjust="spacingAndGlyphs">Android ARM64 · 62.3 MB</text>
+  <text x="64" y="43" fill="#FFFFFF" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" textLength="231" lengthAdjust="spacingAndGlyphs">Android ARM64 · 62.2 MB</text>
 </svg>

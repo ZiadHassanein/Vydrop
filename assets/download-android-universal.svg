@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="320" height="72" viewBox="0 0 320 72" role="img" aria-labelledby="title desc">
-  <title id="title">Download Vydrop for Android · Universal · 207.7 MB</title>
-  <desc id="desc">Vydrop 0.3.1 prerelease APK for ARM and x86 devices running Android 10 or later</desc>
+  <title id="title">Download Vydrop for Android · Universal · 207.6 MB</title>
+  <desc id="desc">Vydrop 0.3.2 prerelease APK for ARM and x86 devices running Android 10 or later</desc>
   <rect x="1" y="1" width="318" height="70" rx="10" fill="#FFF3F5" stroke="#BA263A" stroke-width="2"/>
   <g fill="none" stroke="#A61D31" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
     <path d="M37 19v22m-8-8 8 8 8-8M25 45v8h24v-8"/>
   </g>
-  <text x="64" y="43" fill="#A61D31" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" textLength="231" lengthAdjust="spacingAndGlyphs">Universal APK · 207.7 MB</text>
+  <text x="64" y="43" fill="#A61D31" font-family="Segoe UI,Arial,sans-serif" font-size="20" font-weight="700" textLength="231" lengthAdjust="spacingAndGlyphs">Universal APK · 207.6 MB</text>
 </svg>

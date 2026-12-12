@@ -2,15 +2,15 @@
 
 <p align="center">
   <a href="https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip"><img src="assets/download-windows.svg" width="210" alt="Download Vydrop v4.4.20 ZIP for Windows — App and extensions"></a>
-  <a href="https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.1/Vydrop-Android-0.3.1-arm64.apk"><img src="assets/download-android.svg" width="210" alt="Download Vydrop 0.3.1 for Android 10 and later — ARM64 APK, 62.3 MB"></a>
-  <a href="https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.1/Vydrop-Android-0.3.1-universal.apk"><img src="assets/download-android-universal.svg" width="210" alt="Download Vydrop 0.3.1 for Android 10 and later — Universal APK, 207.7 MB"></a>
+  <a href="https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.2/Vydrop-Android-0.3.2-arm64.apk"><img src="assets/download-android.svg" width="210" alt="Download Vydrop 0.3.2 for Android 10 and later — ARM64 APK, 62.2 MB"></a>
+  <a href="https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.2/Vydrop-Android-0.3.2-universal.apk"><img src="assets/download-android-universal.svg" width="210" alt="Download Vydrop 0.3.2 for Android 10 and later — Universal APK, 207.6 MB"></a>
   <br>
-  <a href="https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v0.3.1">Android 0.3.1 prerelease</a> · Android 10 or later · Choose ARM64 for 64-bit ARM phones or Universal if unsure.
+  <a href="https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v0.3.2">Android 0.3.2 prerelease</a> · Android 10 or later · Choose ARM64 for 64-bit ARM phones or Universal if unsure.
   <br><br>
   <a href="https://github.com/ZiadHassanein/Vydrop/releases"><img src="https://img.shields.io/github/downloads/ZiadHassanein/Vydrop/total?label=release%20downloads&amp;color=CB2D42" alt="Total GitHub release downloads"></a>
 </p>
 
-> **Android testing notice** — A user reported a Play Protect block on the earlier 0.2.0 ARM64 build. We haven’t verified 0.3.1 on a physical device. Keep Play Protect enabled and stop if it blocks installation.
+> **Android testing notice** — A user reported a Play Protect block on the earlier 0.2.0 ARM64 build. We haven’t verified 0.3.2 on a physical device. Keep Play Protect enabled and stop if it blocks installation.
 
 <a id="theme-previews"></a>
 
@@ -35,7 +35,7 @@ Website guides: [English (US)](docs/en-us/index.md) · [Français](docs/fr/index
 
 Completed downloads now stay in Library without using a queue slot. Switching a queued link to video selects an available format and quality, and batch links start with their own subtitle settings. A stalled MP4 connection can retry automatically.
 
-The **[Android 0.3.1 prerelease](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v0.3.1)** starts preparing downloads while you choose a format. **Best available** prefers H.264 video and AAC audio for playback in Gallery. The update button now checks a backup source if the GitHub API fails and offers **Retry** after 12 seconds. If the update check in 0.3.0 stalls, download the matching APK above and open it to update through Android.
+The **[Android 0.3.2 prerelease](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v0.3.2)** shows the video thumbnail in **Queue** and in the Android notification while the download runs. When the site provides no poster, Vydrop tries to show a frame from the partially downloaded video. To update from 0.3.1, tap the circular arrows in the app or download the matching APK above and open it in Android.
 
 Vydrop 4.4.20 bundles companion **1.5.15** with download actions for compatible audio/music players and a draggable media button. Meeting, screen-sharing and detected live players are excluded. The companion refreshes its language on opening or returning to the browser while preserving your output choices.
 
