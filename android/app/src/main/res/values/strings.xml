@@ -4,11 +4,11 @@
     <string name="check_updates">Check for updates</string>
     <string name="checking">Checking for updates…</string>
     <string name="current">Vydrop %1$s is up to date.</string>
-    <string name="offer">Vydrop %1$s is available on GitHub. Choose the %2$s APK (%3$s) for this device.</string>
-    <string name="view_release">View on GitHub</string>
+    <string name="offer">Vydrop %1$s is available.\n\n%2$s APK · %3$s\n\nDownload opens GitHub in your browser. Open the downloaded APK to confirm the update in Android.</string>
+    <string name="view_release">GitHub</string>
     <string name="browser_error">Could not open the release page. Check your browser.</string>
     <string name="universal">universal</string>
-    <string name="update_error">Could not check for updates. Check your connection and try again.</string>
+    <string name="update_error">Couldn’t check GitHub for updates. Try again or view the releases on GitHub.</string>
     <string name="later">Later</string>
     <string name="add">Add</string>
     <string name="add_download">Add download</string>

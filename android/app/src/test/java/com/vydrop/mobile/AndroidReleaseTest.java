@@ -6,6 +6,9 @@ import android.content.Intent;
 import android.content.pm.PackageManager;
 import java.io.IOException;
 import java.util.Arrays;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.robolectric.Robolectric;
 import org.robolectric.Shadows;
 import org.robolectric.shadows.ShadowAlertDialog;
@@ -69,6 +72,88 @@ public class AndroidReleaseTest {
         assertNull(pm.resolveContentProvider(app.getPackageName() + ".updates", 0));
     }
 
+    @Test public void apiFailureUsesTheRepositoryMirrorWithTheSameValidation() throws Exception {
+        JSONArray mirror = new JSONArray().put(release("0.3.1", true));
+        AtomicInteger attempts = new AtomicInteger();
+        AndroidRelease.Feed feed = url -> {
+            attempts.incrementAndGet();
+            if (url.startsWith("https://api.github.com/")) throw new IOException("HTTP 403");
+            assertEquals("https://raw.githubusercontent.com/ZiadHassanein/Vydrop/main/android-release.json", url);
+            return mirror;
+        };
+        assertTrue(AndroidRelease.check(feed, "0.3.0", true).arm64());
+        assertEquals(2, attempts.get());
+        assertFalse(AndroidRelease.check(feed, "0.3.0", false).arm64());
+        assertNull(AndroidRelease.check(feed, "0.3.1", true));
+        mirror.getJSONObject(0).getJSONArray("assets").getJSONObject(0)
+                .put("browser_download_url", "https://example.org/universal.apk");
+        assertThrows(IOException.class, () -> AndroidRelease.check(feed, "0.3.0", false));
+        assertThrows(IOException.class, () -> AndroidRelease.check(url -> {
+            throw new IOException("Offline");
+        }, "0.3.0", true));
+        assertNull(AndroidRelease.check(url -> {
+            assertTrue(url.startsWith("https://api.github.com/"));
+            return mirror;
+        }, "0.3.1", true));
+    }
+
+    @Test public void checkingTimesOutAndRetryShowsAnExplicitResult() {
+        var screen = Robolectric.buildActivity(Activity.class).setup();
+        Activity activity = screen.get();
+        var button = new android.widget.ImageButton(activity);
+        var stalled = new CompletableFuture<AndroidRelease>();
+        AtomicInteger attempts = new AtomicInteger();
+        AppUpdates updates = new AppUpdates(activity, button, () ->
+                attempts.getAndIncrement() == 0 ? stalled : CompletableFuture.completedFuture(null));
+        updates.start();
+        assertTrue(button.performClick());
+        var loop = Shadows.shadowOf(activity.getMainLooper());
+        AlertDialog progress = ShadowAlertDialog.getLatestAlertDialog();
+        assertTrue(Shadows.shadowOf(progress).getMessage().toString().contains(activity.getString(R.string.checking)));
+        loop.idleFor(12, TimeUnit.SECONDS);
+        assertTrue(stalled.isCompletedExceptionally());
+        AlertDialog failed = ShadowAlertDialog.getLatestAlertDialog();
+        assertEquals(activity.getString(R.string.update_error), Shadows.shadowOf(failed).getMessage().toString());
+        failed.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        loop.idle();
+        AlertDialog current = ShadowAlertDialog.getLatestAlertDialog();
+        assertEquals(activity.getString(R.string.current, BuildConfig.VERSION_NAME),
+                Shadows.shadowOf(current).getMessage().toString());
+        assertTrue(current.isShowing());
+        assertEquals(2, attempts.get());
+        assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+        current.getButton(AlertDialog.BUTTON_NEUTRAL).performClick();
+        loop.idle();
+        assertEquals(AndroidRelease.RELEASES, Shadows.shadowOf(activity).getNextStartedActivity().getDataString());
+        updates.stop();
+        screen.pause().stop().destroy();
+    }
+
+    @Test public void cancelledOrBackgroundedCheckNeverOpensAnUpdate() throws Exception {
+        var screen = Robolectric.buildActivity(Activity.class).setup();
+        Activity activity = screen.get();
+        var button = new android.widget.ImageButton(activity);
+        var pending = new CompletableFuture<AndroidRelease>();
+        var next = new CompletableFuture<AndroidRelease>();
+        AppUpdates updates = new AppUpdates(activity, button, () -> pending.isDone() ? next : pending);
+        updates.start();
+        button.performClick();
+        AlertDialog progress = ShadowAlertDialog.getLatestAlertDialog();
+        progress.getButton(AlertDialog.BUTTON_NEGATIVE).performClick();
+        var loop = Shadows.shadowOf(activity.getMainLooper());
+        loop.idle();
+        assertTrue(pending.isCancelled());
+        button.performClick();
+        AlertDialog second = ShadowAlertDialog.getLatestAlertDialog();
+        updates.stop();
+        next.complete(AndroidRelease.select(new JSONArray().put(release("0.4.0", true)), "0.3.1", true));
+        loop.idleFor(13, TimeUnit.SECONDS);
+        assertSame(second, ShadowAlertDialog.getLatestAlertDialog());
+        assertFalse(second.isShowing());
+        assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+        screen.pause().stop().destroy();
+    }
+
     @Test public void releaseOpensOnlyAfterConfirmationInAnExternalBrowser() throws Exception {
         var screen = Robolectric.buildActivity(Activity.class).setup();
         Activity activity = screen.get();
@@ -81,13 +166,31 @@ public class AndroidReleaseTest {
         Shadows.shadowOf(activity.getMainLooper()).idle();
         assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
         updates.offer(update);
-        ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+        ShadowAlertDialog.getLatestAlertDialog().getButton(AlertDialog.BUTTON_NEUTRAL).performClick();
         Shadows.shadowOf(activity.getMainLooper()).idle();
         Intent intent = Shadows.shadowOf(activity).getNextStartedActivity();
         assertEquals(Intent.ACTION_VIEW, intent.getAction());
         assertTrue(intent.hasCategory(Intent.CATEGORY_BROWSABLE));
         assertEquals("https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v0.4.0", intent.getDataString());
         assertNull(intent.getType());
+        for (boolean arm : new boolean[]{true, false}) {
+            var result = AndroidRelease.select(new JSONArray().put(release("0.4.0", true)), "0.3.1", arm);
+            var button = new android.widget.ImageButton(activity);
+            var check = new AppUpdates(activity, button, () -> CompletableFuture.completedFuture(result));
+            check.start();
+            button.performClick();
+            Shadows.shadowOf(activity.getMainLooper()).idle();
+            AlertDialog offered = ShadowAlertDialog.getLatestAlertDialog();
+            assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+            assertEquals(activity.getString(R.string.download), offered.getButton(AlertDialog.BUTTON_POSITIVE).getText());
+            offered.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+            Shadows.shadowOf(activity.getMainLooper()).idle();
+            Intent download = Shadows.shadowOf(activity).getNextStartedActivity();
+            assertEquals(Intent.ACTION_VIEW, download.getAction());
+            assertEquals("https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.4.0/"
+                    + "Vydrop-Android-0.4.0-" + (arm ? "arm64" : "universal") + ".apk", download.getDataString());
+            check.stop();
+        }
         screen.pause().stop().destroy();
     }
 }

@@ -27,7 +27,9 @@ The first two commands build and check the universal test APK, including the And
 
 ## App updates
 
-In version 0.3.0, tap the circular arrows at the top of the app to check GitHub for Android updates. Vydrop recommends the smaller ARM64 APK on compatible phones and the universal APK on other devices. Confirm to open the official GitHub release page in your browser. Vydrop no longer downloads or installs APKs itself. Keep Play Protect enabled. If Android blocks an installation, stop and report the exact warning and version.
+Tap the circular arrows at the top of the app. Version 0.3.1 checks GitHub releases and falls back to the repository’s `android-release.json` if the API is unavailable. The dialog gives you a retry option after 12 seconds. Choose **Download** to open the matching ARM64 or universal APK in your browser, or **GitHub** to read the release notes. Open the downloaded APK to confirm the update in Android. Vydrop never requests package installation privileges.
+
+Version 0.3.0 opens the GitHub release page instead. If that check fails, use the [official download buttons](https://github.com/ZiadHassanein/Vydrop#readme). Keep Play Protect enabled and stop if it blocks installation.
 
 Release builds now use a dedicated release key with the previous test certificate recorded in the signing history. The 0.2.0 test updater only recognizes the old filenames and certificate. An upgrade from that build has not been verified on a physical device.
 

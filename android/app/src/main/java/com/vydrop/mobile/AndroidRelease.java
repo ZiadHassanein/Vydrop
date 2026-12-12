@@ -12,7 +12,9 @@ import java.util.regex.Pattern;
 
 final class AndroidRelease {
     private static final String REPO = "ZiadHassanein/Vydrop";
-    private static final String API = "https://api.github.com/repos/" + REPO + "/releases?per_page=50";
+    static final String RELEASES = "https://github.com/" + REPO + "/releases";
+    private static final String API = "https://api.github.com/repos/" + REPO + "/releases?per_page=20";
+    private static final String BACKUP = "https://raw.githubusercontent.com/" + REPO + "/main/android-release.json";
     private static final Pattern VERSION = Pattern.compile("[0-9]{1,8}\\.[0-9]{1,8}\\.[0-9]{1,8}");
     final String version, name, digest;
     final long size;
@@ -25,38 +27,53 @@ final class AndroidRelease {
     }
 
     String url() {
-        return "https://github.com/" + REPO + "/releases/download/android-v" + version + "/" + name;
+        return RELEASES + "/download/android-v" + version + "/" + name;
     }
 
     String page() {
-        return "https://github.com/" + REPO + "/releases/tag/android-v" + version;
+        return RELEASES + "/tag/android-v" + version;
     }
 
-    static AndroidRelease check() throws Exception {
-        HttpURLConnection connection = connect();
-        try (InputStream in = connection.getInputStream(); ByteArrayOutputStream bytes = new ByteArrayOutputStream()) {
-            byte[] buffer = new byte[16384];
-            int count;
-            while ((count = in.read(buffer)) != -1) {
-                if (bytes.size() + count > 4 * 1024 * 1024) throw new IOException("Release list too large");
-                bytes.write(buffer, 0, count);
-            }
-            JSONArray releases = new JSONArray(bytes.toString(StandardCharsets.UTF_8.name()));
-            return select(releases, BuildConfig.VERSION_NAME, Arrays.asList(Build.SUPPORTED_ABIS).contains("arm64-v8a"));
-        } finally {
-            connection.disconnect();
+    interface Feed {
+        JSONArray get(String url) throws IOException, JSONException;
+    }
+
+    static AndroidRelease check() throws IOException, JSONException {
+        return check(AndroidRelease::read, BuildConfig.VERSION_NAME, Arrays.asList(Build.SUPPORTED_ABIS).contains("arm64-v8a"));
+    }
+
+    static AndroidRelease check(Feed feed, String current, boolean arm64) throws IOException, JSONException {
+        try {
+            return select(feed.get(API), current, arm64);
+        } catch (IOException | JSONException unavailable) {
+            // The public releases API can be unavailable on a shared or rate-limited network.
+            // The repository mirror has the same schema and must pass the same asset checks.
+            return select(feed.get(BACKUP), current, arm64);
         }
     }
 
-    private static HttpURLConnection connect() throws IOException {
-        HttpURLConnection connection = (HttpURLConnection) new URL(API).openConnection();
+    private static JSONArray read(String url) throws IOException, JSONException {
+        HttpURLConnection connection = (HttpURLConnection) new URL(url).openConnection();
         connection.setUseCaches(false);
         connection.setInstanceFollowRedirects(false);
-        connection.setConnectTimeout(15000);
-        connection.setReadTimeout(30000);
+        connection.setConnectTimeout(3500);
+        connection.setReadTimeout(4000);
         connection.setRequestProperty("User-Agent", "Vydrop-Android");
-        connection.setRequestProperty("Accept-Encoding", "identity");
-        return connection;
+        try {
+            if (connection.getResponseCode() != HttpURLConnection.HTTP_OK)
+                throw new IOException("GitHub returned HTTP " + connection.getResponseCode());
+            try (InputStream in = connection.getInputStream(); ByteArrayOutputStream bytes = new ByteArrayOutputStream()) {
+                byte[] buffer = new byte[16384];
+                int count;
+                while ((count = in.read(buffer)) != -1) {
+                    if (bytes.size() + count > 4 * 1024 * 1024) throw new IOException("Release list too large");
+                    bytes.write(buffer, 0, count);
+                }
+                return new JSONArray(bytes.toString(StandardCharsets.UTF_8.name()));
+            }
+        } finally {
+            connection.disconnect();
+        }
     }
 
     static int compare(String left, String right) {

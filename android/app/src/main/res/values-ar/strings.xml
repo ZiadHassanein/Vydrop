@@ -4,11 +4,11 @@
     <string name="check_updates">البحث عن تحديثات</string>
     <string name="checking">جارٍ البحث عن تحديثات…</string>
     <string name="current">لديك أحدث إصدار من Vydrop (%1$s).</string>
-    <string name="offer">يتوفر الإصدار %1$s على GitHub. اختر ملف %2$s بحجم %3$s لهذا الجهاز.</string>
-    <string name="view_release">عرض الإصدار على GitHub</string>
+    <string name="offer">يتوفر الإصدار %1$s من Vydrop.\n\nملف APK %2$s · %3$s\n\nاضغط على «تنزيل» لفتح رابط GitHub في المتصفح، ثم افتح الملف بعد تنزيله لتأكيد التحديث في أندرويد.</string>
+    <string name="view_release">GitHub</string>
     <string name="browser_error">تعذّر فتح صفحة الإصدار. تحقّق من المتصفح.</string>
     <string name="universal">الشامل</string>
-    <string name="update_error">تعذّر البحث عن تحديثات. تحقّق من الاتصال وأعد المحاولة.</string>
+    <string name="update_error">تعذّر البحث عن تحديثات على GitHub. أعد المحاولة أو اعرض الإصدارات على GitHub.</string>
     <string name="later">لاحقًا</string>
     <string name="add">إضافة</string>
     <string name="add_download">إضافة تنزيل</string>
