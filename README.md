@@ -2,12 +2,15 @@
 
 <p align="center">
   <a href="https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip"><img src="assets/download-windows.svg" width="210" alt="Download Vydrop v4.4.20 ZIP for Windows — App and extensions"></a>
-  <a href="https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.2.0/Vydrop-Android-0.2.0-arm64-test.apk"><img src="assets/download-android.svg" width="210" alt="Download Vydrop 0.2.0 for Android 10 and later — ARM64 test APK, 64 MB"></a>
+  <a href="https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.0/Vydrop-Android-0.3.0-arm64.apk"><img src="assets/download-android.svg" width="210" alt="Download Vydrop 0.3.0 for Android 10 and later — ARM64 APK, 62.3 MB"></a>
+  <a href="https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.0/Vydrop-Android-0.3.0-universal.apk"><img src="assets/download-android-universal.svg" width="210" alt="Download Vydrop 0.3.0 for Android 10 and later — Universal APK, 207.6 MB"></a>
   <br>
-  <a href="https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.2.0/Vydrop-Android-0.2.0-universal-test.apk">Universal Android APK (210 MB)</a> · For other devices or if you’re unsure
+  <a href="https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v0.3.0">Android 0.3.0 prerelease</a> · Android 10 or later · Choose ARM64 for 64-bit ARM phones or Universal if unsure.
   <br><br>
   <a href="https://github.com/ZiadHassanein/Vydrop/releases"><img src="https://img.shields.io/github/downloads/ZiadHassanein/Vydrop/total?label=release%20downloads&amp;color=CB2D42" alt="Total GitHub release downloads"></a>
 </p>
+
+> **Android testing notice** — A user reported a Play Protect block on the previous 0.2.0 ARM64 build. We haven’t verified 0.3.0 on a physical device. Keep Play Protect enabled and stop if it blocks installation.
 
 <a id="theme-previews"></a>
 
@@ -32,7 +35,7 @@ Website guides: [English (US)](docs/en-us/index.md) · [Français](docs/fr/index
 
 Completed downloads now stay in Library without using a queue slot. Switching a queued link to video selects an available format and quality, and batch links start with their own subtitle settings. A stalled MP4 connection can retry automatically.
 
-The **Android 0.2.0 test release** adds video quality preferences, MP3 and M4A audio, transfer progress and a searchable library. Shared links use your last choice. Install either APK above once, then use **Check for updates** in Vydrop for future Android releases. [Android release notes](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v0.2.0)
+The **[Android 0.3.0 prerelease](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v0.3.0)** opens shared links in Add download so you can choose video quality or MP3 or M4A audio before downloading. The redesigned Library shows local previews and download dates. Update checks open GitHub after you confirm. Vydrop no longer requests permission to install apps.
 
 Vydrop 4.4.20 bundles companion **1.5.15** with download actions for compatible audio/music players and a draggable media button. Meeting, screen-sharing and detected live players are excluded. The companion refreshes its language on opening or returning to the browser while preserving your output choices.
 
