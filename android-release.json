@@ -1,0 +1,23 @@
+[
+  {
+    "tag_name": "android-v0.3.1",
+    "draft": false,
+    "prerelease": true,
+    "assets": [
+      {
+        "name": "Vydrop-Android-0.3.1-arm64.apk",
+        "size": 62279945,
+        "digest": "sha256:4ce764c9e30679d76a3310cb13361d44285cc27f5834cbd73938c5c0ac15ab2d",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.1/Vydrop-Android-0.3.1-arm64.apk"
+      },
+      {
+        "name": "Vydrop-Android-0.3.1-universal.apk",
+        "size": 207652353,
+        "digest": "sha256:b06867fc3554fcec65b3d17da21d26c03391293e98695dda1e2d3030a41b61f9",
+        "state": "uploaded",
+        "browser_download_url": "https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.1/Vydrop-Android-0.3.1-universal.apk"
+      }
+    ]
+  }
+]
