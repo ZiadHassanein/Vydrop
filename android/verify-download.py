@@ -35,7 +35,7 @@ with tempfile.TemporaryDirectory() as tmp:
     subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=red:s=96x64:r=12",
                     "-f", "lavfi", "-i", "sine=frequency=440", "-t", "1", "-c:v", "mpeg4",
                     "-c:a", "aac", str(source)], check=True)
-    (root / "post.html").write_text('<title>Share fixture</title><video controls src="fixture.mp4"></video>')
+    (root / "post.html").write_text('<title>Share fixture</title><video controls poster="https://example.org/cover.jpg" src="fixture.mp4"></video>')
     subprocess.run(["ffmpeg", "-v", "error", "-i", str(source), "-map", "0:v", "-map", "0:a",
                     "-c", "copy", "-f", "dash", "-use_template", "1", "-use_timeline", "1",
                     "split.mpd"], check=True, cwd=root)
@@ -82,6 +82,7 @@ with tempfile.TemporaryDirectory() as tmp:
                            "--extractor-args", "youtube:player_skip=initial_data",
                            "--continue", "--no-playlist", "--playlist-end", "1", "--match-filter", "!is_live",
                            "--abort-on-unavailable-fragments", "--concurrent-fragments", "3", "--fragment-retries", "3", "--newline",
+                           "--print", "before_dl:VYD_IMAGE|%(thumbnail)j", "--no-quiet", "--no-simulate",
                            "--progress-delta", "0.5", "--progress-template",
                            "download:VYD|%(progress.downloaded_bytes)s|%(progress.total_bytes,progress.total_bytes_estimate)s|%(progress.speed)s|%(progress.eta)s|%(info.vcodec)s|%(info.acodec)s|%(info.title).120s",
                            "--print-to-file", "after_move:%(filepath)j", str(receipt),
@@ -106,6 +107,10 @@ with tempfile.TemporaryDirectory() as tmp:
                     media_request = next(when for path, when in requests if path == "/fixture.mp4")
                     print(f"{mode} time to first video request: {media_request - start:.2f}s")
                 assert "VYD|" in stdout, stdout
+                if route == "post.html":
+                    marker = 'VYD_IMAGE|"https://example.org/cover.jpg"'
+                    assert stdout.count(marker) == 1 and stdout.index(marker) < stdout.index("VYD|"), stdout
+                    print(f"Verified artwork metadata before transfer for {mode}")
                 output = Path(json.loads(receipt.read_text(encoding="utf-8")))
                 assert output.parent == folder and output.is_file()
                 assert output.stat().st_mtime >= started - 2, "Download inherited the server date"

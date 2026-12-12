@@ -8,7 +8,9 @@ Paste a link on **Add** or share a link from another app to **Vydrop**. The link
 
 While you choose a format, Vydrop can start the local media engine without sending it your link. The engine contacts the source only after you confirm. Queue shows when Vydrop is finding formats, waiting for the source or preparing a file for Gallery. A direct link to a single MP4 or WebM file uses the original file even when you select a resolution.
 
-Use the bottom navigation on phones or the side rail on wider screens. Follow progress in **Queue**. Search or filter **Library**, tap a file to open it, or tap its share icon. When Android can provide a local preview, the library displays it beside the file name. Vydrop follows the device language and theme, with English and Arabic layouts.
+Follow progress in **Queue**. Vydrop loads the video’s poster in the background and shows it beside the title and in the download notification. If a poster is unavailable, Vydrop tries to read a frame from the partially downloaded video. The media icon stays visible when neither source is ready. Previews stay in memory and are never saved as separate pictures in Gallery.
+
+Use the bottom navigation on phones or the side rail on wider screens. Search or filter **Library**, tap a file to open it, or tap its share icon. When Android can provide a local preview, the library displays it beside the file name. Vydrop follows the device language and theme, with English and Arabic layouts.
 
 Files are saved in **Downloads/Vydrop**. Library shows the local date and time the file was saved, newest first. For new MP4 videos, Vydrop also sets the movie header date to the download time so gallery apps that use this field can sort them correctly.
 

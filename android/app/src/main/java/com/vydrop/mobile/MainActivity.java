@@ -472,7 +472,15 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         name.setMaxLines(2);
         name.setEllipsize(TextUtils.TruncateAt.END);
         LinearLayout infoRow = ui.row();
-        infoRow.addView(ui.mediaIcon(selected.audio != null), ui.dp(44), ui.dp(44));
+        ImageView preview = ui.mediaIcon(selected.audio != null);
+        android.graphics.Bitmap image = DownloadPreview.get(info.getId());
+        if (image != null) {
+            MediaThumbnails.show(preview, image);
+        } else if (state == WorkInfo.State.SUCCEEDED && out.getString("uri") != null) {
+            thumbnails.bind(preview, Uri.parse(out.getString("uri")));
+        }
+        int width = ui.largeText() || getResources().getConfiguration().screenWidthDp < 360 ? 80 : 104;
+        infoRow.addView(preview, ui.dp(width), ui.dp(width * 9 / 16));
         LinearLayout labels = ui.column();
         labels.setPaddingRelative(ui.dp(12), 0, 0, 0);
         labels.addView(name);

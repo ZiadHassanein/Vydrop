@@ -150,6 +150,9 @@ public class TransferTest {
             List<String> args = request.buildCommand();
             assertTrue(args.contains("--abort-on-unavailable-fragments"));
             assertTrue(args.contains("after_move:%(filepath)j"));
+            assertTrue(args.contains("before_dl:VYD_IMAGE|%(thumbnail)j"));
+            assertTrue(args.contains("--no-quiet"));
+            assertTrue(args.contains("--no-simulate"));
             assertTrue(args.contains("--continue"));
             assertTrue(args.contains("--no-mtime"));
             assertEquals("1", args.get(args.indexOf("--extractor-retries") + 1));

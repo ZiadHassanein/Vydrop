@@ -28,13 +28,18 @@ public final class VideoWorker extends Worker {
     private final DirectTransfer direct = new DirectTransfer();
     private final ExtractorWarmup warmup = new ExtractorWarmup();
     private final GalleryVideo gallery = new GalleryVideo();
+    private final DownloadPreview preview;
+    private Data latest;
     private long lastProgress;
     private String lastStage;
     private String title;
     private long firstByteTime;
     private long initialOffset;
 
-    public VideoWorker(Context context, WorkerParameters params) { super(context, params); }
+    public VideoWorker(Context context, WorkerParameters params) {
+        super(context, params);
+        preview = new DownloadPreview(getId(), this::previewReady);
+    }
 
     // Unpack the bundled runtime off the UI thread while WorkManager schedules the job.
     // No network requests are made until a download starts.
@@ -97,6 +102,7 @@ public final class VideoWorker extends Worker {
             return Result.failure(new Data.Builder().putString("error", detail.substring(0, Math.min(detail.length(), 210)))
                     .putString("url", url).putString("option", option.name()).build());
         } finally {
+            closePreview();
             if (!retry && !isStopped()) DownloadFiles.discard(staging);
         }
     }
@@ -124,6 +130,10 @@ public final class VideoWorker extends Worker {
     }
 
     private void extractorProgress(String line) {
+        if (line.startsWith(DownloadPreview.PREFIX)) {
+            preview.metadata(line);
+            return;
+        }
         Data data = TransferProgress.parse(line);
         if (data != null) report(data);
     }
@@ -140,7 +150,7 @@ public final class VideoWorker extends Worker {
         report(TransferProgress.bytes("transfer", bytes, total, speed, speed > 0 ? (total - bytes) / speed : -1));
     }
 
-    private void report(Data data) {
+    private synchronized void report(Data data) {
         if (isStopped()) return;
         long now = SystemClock.elapsedRealtime();
         String stage = data.getString("stage");
@@ -149,6 +159,26 @@ public final class VideoWorker extends Worker {
         lastStage = stage;
         if (data.getString("title") != null) title = data.getString("title");
         else if (title != null) data = new Data.Builder().putAll(data).putString("title", title).build();
+        if (("transfer".equals(stage) || "video".equals(stage)) && DownloadPreview.get(getId()) == null) {
+            preview.frame(DownloadFiles.directory(getApplicationContext(), getId()), data.getLong("bytes", 0));
+        }
+        update(data);
+    }
+
+    private synchronized void previewReady() {
+        if (latest != null && !isStopped()) update(latest);
+    }
+
+    private synchronized void closePreview() {
+        latest = null;
+        preview.close();
+    }
+
+    private void update(Data data) {
+        // WorkManager suppresses identical progress. Signal the row even if the byte count is unchanged.
+        if (DownloadPreview.get(getId()) != null)
+            data = new Data.Builder().putAll(data).putBoolean("preview", true).build();
+        latest = data;
         setProgressAsync(data);
         setForegroundAsync(foreground(data));
     }
@@ -233,6 +263,7 @@ public final class VideoWorker extends Worker {
         String url = getInputData().getString("url");
         String site = url == null ? null : Uri.parse(url).getHost();
         Notification notification = new Notification.Builder(context, CHANNEL)
+                .setLargeIcon(DownloadPreview.get(getId()))
                 .setSmallIcon(R.drawable.vydrop_mono).setContentTitle(title != null ? title : site == null ? "Vydrop" : site)
                 .setContentText(TransferProgress.describe(context, data))
                 .setProgress(100, Math.max(0, percent), percent < 0)
@@ -244,6 +275,7 @@ public final class VideoWorker extends Worker {
 
     @Override public void onStopped() {
         super.onStopped();
+        closePreview();
         direct.stop();
         warmup.stop();
         gallery.stop();

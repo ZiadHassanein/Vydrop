@@ -20,14 +20,20 @@ final class MediaThumbnails {
         @Override protected int sizeOf(Uri key, Bitmap value) { return value.getAllocationByteCount(); }
     };
 
-    void bind(ImageView target, Uri uri) {
+    static void show(ImageView target, Bitmap bitmap) {
         target.setClipToOutline(true);
+        target.setScaleType(ImageView.ScaleType.CENTER_CROP);
+        target.setPadding(0, 0, 0, 0);
+        target.setImageBitmap(bitmap);
+    }
+
+    void bind(ImageView target, Uri uri) {
         target.addOnAttachStateChangeListener(new View.OnAttachStateChangeListener() {
             private CancellationSignal request;
 
             @Override public void onViewAttachedToWindow(View view) {
                 Bitmap cached = cache.get(uri);
-                if (cached != null) { show(cached); return; }
+                if (cached != null) { show(target, cached); return; }
                 if (executor.isShutdown()) return;
                 ContentResolver resolver = view.getContext().getContentResolver();
                 CancellationSignal signal = request = new CancellationSignal();
@@ -37,17 +43,11 @@ final class MediaThumbnails {
                         Bitmap result = resolver.loadThumbnail(uri, new Size(192, 144), signal);
                         if (result == null || signal.isCanceled()) return;
                         cache.put(uri, result);
-                        view.post(() -> { if (!signal.isCanceled()) show(result); });
+                        view.post(() -> { if (!signal.isCanceled()) show(target, result); });
                     } catch (IOException | SecurityException | IllegalArgumentException | OperationCanceledException ignored) {
                         // Keep the type icon when a provider can't supply artwork.
                     }
                 });
-            }
-
-            private void show(Bitmap bitmap) {
-                target.setScaleType(ImageView.ScaleType.CENTER_CROP);
-                target.setPadding(0, 0, 0, 0);
-                target.setImageBitmap(bitmap);
             }
 
             @Override public void onViewDetachedFromWindow(View view) {

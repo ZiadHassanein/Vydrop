@@ -52,6 +52,10 @@ enum DownloadOption {
         request.addOption("--abort-on-unavailable-fragments");
         request.addOption("--concurrent-fragments", "3");
         request.addOption("--newline");
+        // Reuse the extractor's metadata before the first byte, without a second page lookup.
+        request.addOption("--print", "before_dl:" + DownloadPreview.PREFIX + "%(thumbnail)j");
+        request.addOption("--no-quiet");
+        request.addOption("--no-simulate");
         request.addOption("--progress-delta", "0.5");
         request.addOption("--progress-template", "download:VYD|%(progress.downloaded_bytes)s|"
                 + "%(progress.total_bytes,progress.total_bytes_estimate)s|%(progress.speed)s|%(progress.eta)s|"
