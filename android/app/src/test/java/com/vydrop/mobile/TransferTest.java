@@ -3,6 +3,8 @@ package com.vydrop.mobile;
 import android.app.Application;
 import android.content.*;
 import android.database.Cursor;
+import android.media.MediaFormat;
+import android.media.MediaCodecInfo;
 import android.net.Uri;
 import android.os.ParcelFileDescriptor;
 import android.provider.MediaStore;
@@ -150,9 +152,54 @@ public class TransferTest {
             assertTrue(args.contains("after_move:%(filepath)j"));
             assertTrue(args.contains("--continue"));
             assertTrue(args.contains("--no-mtime"));
+            assertEquals("1", args.get(args.indexOf("--extractor-retries") + 1));
+            assertFalse(args.contains("--check-formats"));
             assertEquals(option.audio != null, args.contains("-x"));
+            if (option == DownloadOption.BEST) {
+                assertTrue(args.contains("--format-sort-force"));
+                assertTrue(args.contains("bv*[vcodec~='^(avc|h264)'][height>=720]+ba[ext=m4a]"
+                        + "/bv*+ba[ext=m4a]/bv*+ba/b/bv"));
+                assertEquals("res:1080,vcodec:h264,acodec:aac,ext:mp4:m4a", args.get(args.indexOf("-S") + 1));
+            }
             if (option.height > 0) assertTrue(args.contains("res:" + option.height + ",ext:mp4:m4a"));
         }
+    }
+
+    @Test public void bestPrefersCompatibleVideoAndFallsBackForUnsupportedStreams() {
+        assertFalse(GalleryVideo.compatibleVideo(null, 1080));
+        MediaFormat f = MediaFormat.createVideoFormat("video/avc", 1920, 1080);
+        f.setFloat(MediaFormat.KEY_FRAME_RATE, 29.97f);
+        assertTrue(GalleryVideo.compatibleVideo(f, 1080));
+        f.setInteger(MediaFormat.KEY_PROFILE, MediaCodecInfo.CodecProfileLevel.AVCProfileHigh10);
+        assertFalse(GalleryVideo.compatibleVideo(f, 1080));
+        assertFalse(GalleryVideo.compatibleVideo(MediaFormat.createVideoFormat("video/av01", 720, 1280), 1080));
+        assertFalse(GalleryVideo.compatibleVideo(MediaFormat.createVideoFormat("video/x-vnd.on2.vp9", 1280, 720), 1080));
+        MediaFormat uhd = MediaFormat.createVideoFormat("video/avc", 2160, 3840);
+        assertFalse(GalleryVideo.compatibleVideo(uhd, 1080));
+        assertTrue(GalleryVideo.compatibleVideo(uhd, 2160));
+        uhd.setInteger(MediaFormat.KEY_FRAME_RATE, 60);
+        assertFalse(GalleryVideo.compatibleVideo(uhd, 2160));
+        File source = new File(directory, "test.webm");
+        File result = new File(directory, "test.mp4");
+        List<String> args = GalleryVideo.arguments(source, result, false, true);
+        assertTrue(args.containsAll(List.of("libx264", "yuv420p", "0:V:0")));
+        assertEquals("copy", args.get(args.indexOf("-c:a") + 1));
+        args = GalleryVideo.arguments(source, result, true, false);
+        assertEquals("copy", args.get(args.indexOf("-c:v") + 1));
+        assertEquals("aac", args.get(args.indexOf("-c:a") + 1));
+    }
+
+    @Test public void startupStagesAndDirectLinksAreIndependentOfQualityPreference() {
+        for (DownloadOption option : DownloadOption.values()) {
+            assertEquals(option.audio == null, DirectTransfer.supports("https://example.org/clip.mp4?q=1", option));
+            assertFalse(DirectTransfer.supports("https://example.org/video?id=clip.mp4", option));
+        }
+        assertEquals("finding", TransferProgress.parse("[generic] Extracting URL: https://example.org").getString("stage"));
+        assertEquals("starting", TransferProgress.parse("[info] clip: Downloading 1 format(s): 137+140").getString("stage"));
+        assertEquals("source_wait", TransferProgress.parse("[download] Sleeping 5 seconds ...").getString("stage"));
+        assertNull(TransferProgress.parse("unrelated message"));
+        String link = "https://example.org/a'b?x=1&b=2#part";
+        assertEquals("'https://example.org/a'\"'\"'b?x=1&b=2#part'\n", ExtractorWarmup.options(List.of(link)));
     }
 
     @Test public void movieDateUsesDownloadTimeWithoutChangingMediaOrDuration() throws Exception {

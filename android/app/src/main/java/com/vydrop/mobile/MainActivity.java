@@ -284,6 +284,8 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
             boolean empty = input.length() == 0;
             paste.setVisibility(empty ? View.VISIBLE : View.GONE);
             clear.setVisibility(empty ? View.GONE : View.VISIBLE);
+            String url = ShareLink.parse(input.getText());
+            if (url != null) warmUp(url, option);
         });
         ui.add(page, field, 8);
         choices = ui.column();
@@ -313,12 +315,10 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         String url = ShareLink.parse(text);
         input.setText(url == null ? text : url);
         input.setSelection(input.length());
-        if (url != null) warmUp(url, option);
     }
 
     private void warmUp(String url, DownloadOption choice) {
-        if (!DirectTransfer.supports(url, choice) && new java.io.File(getApplicationInfo().nativeLibraryDir, "libpython.so").isFile())
-            VideoWorker.prepareEngine(this);
+        if (!DirectTransfer.supports(url, choice)) ExtractorWarmup.start(this);
     }
 
     private void buildOptions() {

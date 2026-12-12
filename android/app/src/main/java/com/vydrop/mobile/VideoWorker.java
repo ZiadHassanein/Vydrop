@@ -26,6 +26,8 @@ public final class VideoWorker extends Worker {
     private static final String CHANNEL = "video-downloads";
     private static CompletableFuture<YoutubeDL> initialization;
     private final DirectTransfer direct = new DirectTransfer();
+    private final ExtractorWarmup warmup = new ExtractorWarmup();
+    private final GalleryVideo gallery = new GalleryVideo();
     private long lastProgress;
     private String lastStage;
     private String title;
@@ -72,6 +74,10 @@ public final class VideoWorker extends Worker {
             if (file == null) file = direct.download(url, option, staging, this::directProgress);
             if (file == null) file = extract(url, option, staging);
             ensureRunning();
+            if (option == DownloadOption.BEST) {
+                file = gallery.prepare(context, file, () -> report(TransferProgress.stage("converting")));
+                ensureRunning();
+            }
             report(TransferProgress.stage("saving"));
             Uri saved = publish(file, option);
             return Result.success(new Data.Builder().putString("uri", saved.toString())
@@ -103,17 +109,23 @@ public final class VideoWorker extends Worker {
         Files.deleteIfExists(new File(staging, DownloadFiles.RECEIPT).toPath());
         YoutubeDLRequest request = new YoutubeDLRequest(url);
         option.configure(request, staging, new File(context.getCacheDir(), "extractor"));
-        report(TransferProgress.stage("connecting"));
-        if (getRunAttemptCount() > 0) request.addOption("--check-formats");
-        engine.execute(request, getId().toString(), (percent, eta, line) -> {
-            Data data = TransferProgress.parse(line);
-            if (data != null) report(data);
-            return Unit.INSTANCE;
-        });
+        report(TransferProgress.stage("finding"));
+        if (!warmup.execute(request.buildCommand(), this::extractorProgress)) {
+            ensureRunning();
+            engine.execute(request, getId().toString(), (percent, eta, line) -> {
+                extractorProgress(line);
+                return Unit.INSTANCE;
+            });
+        }
         ensureRunning();
         File finished = DownloadFiles.finished(staging, option);
         if (finished == null) throw new IOException(context.getString(R.string.no_media));
         return finished;
+    }
+
+    private void extractorProgress(String line) {
+        Data data = TransferProgress.parse(line);
+        if (data != null) report(data);
     }
 
     private void directProgress(long bytes, long total) throws InterruptedException {
@@ -123,7 +135,7 @@ public final class VideoWorker extends Worker {
             firstByteTime = now;
             initialOffset = bytes;
         }
-        if (now - lastProgress < 700 && lastStage != null) return;
+        if (now - lastProgress < 700 && "transfer".equals(lastStage)) return;
         long speed = (bytes - initialOffset) * 1000 / Math.max(1, now - firstByteTime);
         report(TransferProgress.bytes("transfer", bytes, total, speed, speed > 0 ? (total - bytes) / speed : -1));
     }
@@ -233,6 +245,8 @@ public final class VideoWorker extends Worker {
     @Override public void onStopped() {
         super.onStopped();
         direct.stop();
+        warmup.stop();
+        gallery.stop();
         YoutubeDL.getInstance().destroyProcessById(getId().toString());
     }
 }

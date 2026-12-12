@@ -52,6 +52,11 @@
     <string name="retrying">في انتظار إعادة المحاولة</string>
     <string name="connecting">جارٍ الاتصال…</string>
     <string name="preparing">جارٍ تجهيز التنزيل…</string>
+    <string name="finding">جارٍ البحث عن الصيغ المتاحة…</string>
+    <string name="source_wait">في انتظار بدء التنزيل من المصدر…</string>
+    <string name="starting">جارٍ بدء التنزيل…</string>
+    <string name="converting">جارٍ تجهيز الفيديو للتشغيل في المعرض…</string>
+    <string name="incompatible">تعذّر تجهيز فيديو MP4 قابل للتشغيل. تحقّق من المساحة المتاحة أو جرّب جودة 1080p.</string>
     <string name="working">جارٍ التنزيل</string>
     <string name="video_track">جارٍ تنزيل الفيديو</string>
     <string name="audio_track">جارٍ تنزيل الصوت</string>

@@ -20,6 +20,13 @@ final class TransferProgress {
     }
 
     static Data parse(String line) {
+        if (line.startsWith("[download] Sleeping ")) return stage("source_wait");
+        if (line.startsWith("[info]") && line.contains("Downloading ") && line.contains("format"))
+            return stage("starting");
+        if (line.startsWith("[") && !line.startsWith("[download]") && (line.contains("Extracting URL:")
+                || line.contains("Downloading webpage") || line.contains("player API JSON")
+                || line.contains("Downloading MPD manifest") || line.contains("Downloading m3u8")))
+            return stage("finding");
         if (line.startsWith("[Merger]") || line.startsWith("[ExtractAudio]") || line.startsWith("[Fixup"))
             return stage("processing");
         if (!line.startsWith("VYD|")) return null;
@@ -40,6 +47,10 @@ final class TransferProgress {
         String stage = data.getString("stage");
         int text = switch (stage == null ? "connecting" : stage) {
             case "preparing" -> R.string.preparing;
+            case "finding" -> R.string.finding;
+            case "source_wait" -> R.string.source_wait;
+            case "starting" -> R.string.starting;
+            case "converting" -> R.string.converting;
             case "video" -> R.string.video_track;
             case "audio" -> R.string.audio_track;
             case "transfer" -> R.string.working;

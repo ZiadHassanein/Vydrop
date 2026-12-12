@@ -4,6 +4,10 @@ Vydrop supports Android 10 or newer. The ARM64 and universal builds have the sam
 
 Paste a link on **Add** or share a link from another app to **Vydrop**. The link opens with your last choice selected. Choose **Video** for Quick download, Best available, 1080p, 720p or 480p. Choose **Audio** for M4A or MP3. Tap **Download** to start. Quick download prefers a combined audio and video stream. Available resolutions depend on the source.
 
+**Best available** targets playback in the phone’s Gallery. It prefers H.264 and AAC at the selected resolution, up to Full HD or up to 4K on devices that report hardware support. When needed, Vydrop converts the video to H.264 MP4 at up to 1080p and 30 fps. Conversion takes extra time and temporary storage. Download an older incompatible file again to apply this change.
+
+While you choose a format, Vydrop can start the local media engine without sending it your link. The engine contacts the source only after you confirm. Queue shows when Vydrop is finding formats, waiting for the source or preparing a file for Gallery. A direct link to a single MP4 or WebM file uses the original file even when you select a resolution.
+
 Use the bottom navigation on phones or the side rail on wider screens. Follow progress in **Queue**. Search or filter **Library**, tap a file to open it, or tap its share icon. When Android can provide a local preview, the library displays it beside the file name. Vydrop follows the device language and theme, with English and Arabic layouts.
 
 Files are saved in **Downloads/Vydrop**. Library shows the local date and time the file was saved, newest first. For new MP4 videos, Vydrop also sets the movie header date to the download time so gallery apps that use this field can sort them correctly.
@@ -19,7 +23,7 @@ gradlew.bat --project-cache-dir .gradle/arm64 -Parm64Only :app:assembleDebug
 python verify-download.py build/arm64/app/outputs/apk/debug/app-debug.apk --arm64
 ```
 
-The first two commands build and check the universal test APK, including the Android simulations. The last two build and check the ARM64 APK. The media checks use Python, FFmpeg and FFprobe on the host to verify video, audio, merging, file dates and interrupted transfers.
+The first two commands build and check the universal test APK, including the Android simulations. The last two build and check the ARM64 APK. The media checks use Python, FFmpeg and FFprobe on the host to verify video, audio, merging, file dates, format selection, visible frames and interrupted transfers. FFmpeg needs the libx264, libvpx-vp9 and libaom-av1 encoders for the test fixtures.
 
 ## App updates
 

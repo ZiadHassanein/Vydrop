@@ -52,6 +52,11 @@
     <string name="retrying">Waiting to retry</string>
     <string name="connecting">Connecting…</string>
     <string name="preparing">Preparing download…</string>
+    <string name="finding">Finding available formats…</string>
+    <string name="source_wait">Waiting for the source to start the download…</string>
+    <string name="starting">Starting download…</string>
+    <string name="converting">Preparing video for Gallery…</string>
+    <string name="incompatible">Could not prepare a playable MP4. Check free space or try 1080p.</string>
     <string name="working">Downloading</string>
     <string name="video_track">Downloading video</string>
     <string name="audio_track">Downloading audio</string>

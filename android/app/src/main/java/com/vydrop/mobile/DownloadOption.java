@@ -31,7 +31,8 @@ enum DownloadOption {
 
     boolean acceptsDirect(String ext) {
         if (audio != null) return audio.equals(ext);
-        return height == 0 && ("mp4".equals(ext) || "webm".equals(ext));
+        // A direct file has a single rendition even when a resolution was requested.
+        return "mp4".equals(ext) || "webm".equals(ext);
     }
 
     void configure(YoutubeDLRequest request, File staging, File cache) {
@@ -42,7 +43,10 @@ enum DownloadOption {
         request.addOption("--no-playlist");
         request.addOption("--playlist-end", "1");
         request.addOption("--match-filter", "!is_live");
-        request.addOption("--socket-timeout", "15");
+        request.addOption("--no-plugin-dirs");
+        request.addOption("--socket-timeout", "10");
+        request.addOption("--extractor-retries", "1");
+        request.addOption("--extractor-args", "youtube:player_skip=initial_data");
         request.addOption("--retries", "3");
         request.addOption("--fragment-retries", "3");
         request.addOption("--abort-on-unavailable-fragments");
@@ -65,6 +69,12 @@ enum DownloadOption {
         if (this == QUICK) {
             // A combined stream needs one request and no merge on most sites.
             request.addOption("-f", "b[ext=mp4]/b/bv[ext=mp4]+ba[ext=m4a]/bv+ba/bv");
+        } else if (this == BEST) {
+            // Avoid a large UHD transfer and a full transcode when a native AVC stream exists.
+            request.addOption("-f", "bv*[vcodec~='^(avc|h264)'][height>=720]+ba[ext=m4a]"
+                    + "/bv*+ba[ext=m4a]/bv*+ba/b/bv");
+            request.addOption("--format-sort-force");
+            request.addOption("-S", "res:" + GalleryVideo.maxResolution() + ",vcodec:h264,acodec:aac,ext:mp4:m4a");
         } else {
             request.addOption("-f", "bv*+ba/b/bv");
             if (height > 0) request.addOption("-S", String.format(Locale.ROOT, "res:%d,ext:mp4:m4a", height));

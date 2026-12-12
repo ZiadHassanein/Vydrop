@@ -5,6 +5,7 @@ import http.server
 import json
 import os
 from pathlib import Path
+import shlex
 import subprocess
 import sys
 import tempfile
@@ -42,9 +43,11 @@ with tempfile.TemporaryDirectory() as tmp:
     os.utime(source, (946684800, 946684800))
     prefix_size = len(original) // 2
     resumed = threading.Event()
+    requests = []
 
     class MediaHandler(http.server.SimpleHTTPRequestHandler):
         def do_GET(self):
+            requests.append((self.path, time.perf_counter()))
             if self.path == "/fixture.mp4" and self.headers.get("Range") == f"bytes={prefix_size}-":
                 self.send_response(206)
                 self.send_header("Content-Type", "video/mp4")
@@ -66,6 +69,7 @@ with tempfile.TemporaryDirectory() as tmp:
                 ("quick", "fixture.mp4", ["-f", quick]),
                 ("page", "post.html", ["-f", quick]),
                 ("hd", "post.html", ["-f", "bv*+ba/b/bv", "-S", "res:720,ext:mp4:m4a"]),
+                ("preloaded", "post.html", ["-f", "bv*+ba/b/bv", "-S", "res:720,ext:mp4:m4a"]),
                 ("split", "split.mpd", ["-f", quick]),
                 ("m4a", "post.html", ["-f", "ba[ext=m4a]/ba/b", "-x", "--audio-format", "m4a"]),
                 ("mp3", "post.html", ["-f", "ba[ext=mp3]/ba/b", "-x", "--audio-format", "mp3"]),
@@ -74,6 +78,8 @@ with tempfile.TemporaryDirectory() as tmp:
                 folder.mkdir()
                 receipt = folder / "finished.json"
                 command = [sys.executable, str(engine), "--ignore-config", "--no-mtime", "--cache-dir", str(root / "cache"),
+                           "--no-plugin-dirs", "--extractor-retries", "1", "--socket-timeout", "10",
+                           "--extractor-args", "youtube:player_skip=initial_data",
                            "--continue", "--no-playlist", "--playlist-end", "1", "--match-filter", "!is_live",
                            "--abort-on-unavailable-fragments", "--concurrent-fragments", "3", "--fragment-retries", "3", "--newline",
                            "--progress-delta", "0.5", "--progress-template",
@@ -82,10 +88,24 @@ with tempfile.TemporaryDirectory() as tmp:
                            "-o", str(folder / "%(title).100B [%(id).32B].%(ext)s"), *options,
                            f"http://127.0.0.1:{server.server_port}/{route}"]
                 started = time.time()
+                requests.clear()
                 start = time.perf_counter()
-                result = subprocess.run(command, check=True, stdout=subprocess.PIPE, text=True)
+                if mode == "preloaded":
+                    process = subprocess.Popen([sys.executable, str(engine), "--ignore-config", "--no-plugin-dirs",
+                                                "--config-locations", "-"], text=True, stdin=subprocess.PIPE,
+                                               stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+                    assert "Reading options from STDIN" in process.stdout.readline()
+                    assert not requests, "Preloading must not contact a media source"
+                    start = time.perf_counter()
+                    stdout = process.communicate(shlex.join(command[2:]), timeout=40)[0]
+                    assert process.returncode == 0, stdout
+                else:
+                    stdout = subprocess.run(command, check=True, stdout=subprocess.PIPE, text=True).stdout
                 elapsed = time.perf_counter() - start
-                assert "VYD|" in result.stdout, result.stdout
+                if mode in ("hd", "preloaded"):
+                    media_request = next(when for path, when in requests if path == "/fixture.mp4")
+                    print(f"{mode} time to first video request: {media_request - start:.2f}s")
+                assert "VYD|" in stdout, stdout
                 output = Path(json.loads(receipt.read_text(encoding="utf-8")))
                 assert output.parent == folder and output.is_file()
                 assert output.stat().st_mtime >= started - 2, "Download inherited the server date"
@@ -94,10 +114,60 @@ with tempfile.TemporaryDirectory() as tmp:
                 if mode in ("m4a", "mp3"):
                     assert kinds == {"audio"} and output.suffix == "." + mode
                 elif mode == "split":
-                    assert kinds == {"audio", "video"} and "[Merger]" in result.stdout
+                    assert kinds == {"audio", "video"} and "[Merger]" in stdout
                 else:
                     assert output.read_bytes() == original and kinds == {"audio", "video"}
                 print(f"Verified {mode} from {route} in {elapsed:.2f}s")
+            # Same-resolution H.264 and VP9 renditions plus a higher-resolution AV1 track.
+            # A source can use MP4 for all three, so checking only the container misses this bug.
+            formats = []
+            for codec, size, name in [("libx264", "96x64", "avc1.4d401f"),
+                                       ("libvpx-vp9", "96x64", "vp09.00.10.08"),
+                                       ("libaom-av1", "128x72", "av01.0.05M.08")]:
+                path = root / f"{codec}.mp4"
+                subprocess.run(["ffmpeg", "-v", "error", "-i", str(source), "-s", size, "-c:v", codec,
+                                "-threads", "2", "-c:a", "copy", str(path)], check=True)
+                w, h = map(int, size.split("x"))
+                formats.append(dict(format_id=codec, vcodec=name, acodec="mp4a.40.2", width=w, height=h,
+                                    ext="mp4", url=f"http://127.0.0.1:{server.server_port}/{path.name}"))
+            info = root / "formats.json"
+            info.write_text(json.dumps(dict(id="clip", title="Local choices", formats=formats,
+                                            extractor="generic", webpage_url=formats[0]["url"])))
+            choices = [sys.executable, str(engine), "--ignore-config", "--no-plugin-dirs",
+                       "--load-info-json", str(info), "--print", "format_id"]
+            old = subprocess.check_output([*choices, "-f", "bv*+ba/b/bv"], text=True).strip()
+            # Scale the device's resolution limit down to the tiny test renditions.
+            best = ["-f", "bv*[vcodec~='^(avc|h264)'][height>=720]+ba[ext=m4a]/bv*+ba[ext=m4a]/bv*+ba/b/bv", "--format-sort-force",
+                    "-S", "res:64,vcodec:h264,acodec:aac,ext:mp4:m4a"]
+            selected = subprocess.check_output([*choices, *best], text=True).strip()
+            assert old == "libaom-av1" and selected == "libx264", (old, selected)
+            print(f"Best on limited hardware: {old} -> {selected}")
+            info.write_text(json.dumps(dict(id="clip", title="Audio and video tracks", extractor="generic",
+                    webpage_url=formats[0]["url"], formats=[
+                        dict(formats[0], acodec="none", width=1920, height=1080),
+                        dict(formats[1], acodec="none", width=3840, height=2160),
+                        dict(format_id="opus", vcodec="none", acodec="opus", ext="webm", url=formats[0]["url"]),
+                        dict(format_id="aac", vcodec="none", acodec="mp4a.40.2", ext="m4a", url=formats[1]["url"])])))
+            uhd = [*best[:-1], best[-1].replace("res:64", "res:2160")]
+            split = subprocess.check_output([*choices, *uhd], text=True).strip()
+            assert split == "libx264+aac", split
+            print("Best selects H.264 video and AAC audio when offered separate streams")
+            fallback = root / "converted.mp4"
+            subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-protocol_whitelist", "file",
+                            "-threads", "2", "-i", str(root / "libaom-av1.mp4"), "-map", "0:V:0", "-map", "0:a:0?",
+                            "-map_metadata", "-1", "-c:v", "libx264", "-threads", "2", "-preset", "veryfast",
+                            "-crf", "20", "-profile:v", "main", "-pix_fmt", "yuv420p", "-fpsmax", "30",
+                            "-vf", "scale='min(iw,if(gte(iw,ih),1920,1080))':'min(ih,if(gte(iw,ih),1080,1920))'"
+                                   ":force_original_aspect_ratio=decrease:force_divisible_by=2",
+                            "-c:a", "copy", "-movflags", "+faststart", str(fallback)], check=True)
+            for video in (root / f"{selected}.mp4", fallback):
+                tracks = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-show_streams",
+                                                             "-of", "json", str(video)]))["streams"]
+                assert {track["codec_name"] for track in tracks} == {"h264", "aac"}
+                rgb = subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(video), "-frames:v", "1",
+                                               "-vf", "scale=1:1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])
+                assert len(rgb) == 3 and rgb[0] > 200 and max(rgb[1:]) < 40, rgb
+                print(f"Verified visible red frame and H.264/AAC in {video.name}")
             output = root / "interrupted.mp4"
             output.with_suffix(".mp4.part").write_bytes(original[:prefix_size])
             subprocess.run([sys.executable, str(engine), "--ignore-config", "--continue", "-o", str(output),
