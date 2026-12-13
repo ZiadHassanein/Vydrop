@@ -66,10 +66,11 @@ internal static partial class Program
     // Transfer feedback now belongs to the manager; the editor closes after Start.
     private static async Task CheckMotion(MainWindow window, MainViewModel model, FakeProvider provider, string captures)
     {
-        var brand = window.HeaderContent.BrandButton;
-        var arrowOffset = window.HeaderContent.LogoArrowOffset;
-        bool IsSettled() => !window.HeaderContent.BrandInitial.HasAnimatedProperties && !window.HeaderContent.BrandArrow.HasAnimatedProperties && !arrowOffset.HasAnimatedProperties &&
-            window.HeaderContent.BrandInitial.RenderTransform.Value.IsIdentity && window.HeaderContent.BrandArrow.RenderTransform.Value.IsIdentity;
+        var header = window.HeaderContent;
+        var brand = header.BrandButton;
+        var markOffset = header.BrandMarkOffset;
+        bool IsSettled() => !markOffset.HasAnimatedProperties && header.BrandMark.RenderTransform.Value.IsIdentity &&
+            !header.BrandFold.HasAnimatedProperties && !header.BrandRibbon.HasAnimatedProperties;
         var transition = window.ThemeTransition;
         bool previousDark = model.IsDark;
         async Task Until(Func<bool> ready, string label)
@@ -82,16 +83,18 @@ internal static partial class Program
             MotionPreferences.SetTestOverride(true);
             model.CloseAddDownloadCommand.Execute(null);
             ((System.Windows.Automation.Provider.IInvokeProvider)new System.Windows.Automation.Peers.ButtonAutomationPeer(brand).GetPattern(System.Windows.Automation.Peers.PatternInterface.Invoke)).Invoke();
-            await Until(() => arrowOffset.Y > 12, "Clicking the logo plays a downward arrow gesture");
+            await Until(() => markOffset.Y < -4, "Clicking the logo lifts the folded V");
             Check(brand.Command == null && brand.ToolTip == null && !ToolTipService.GetIsEnabled(brand) && !model.AddDownloadVisible && model.LibraryVisible && provider.DownloadCalls == 0,
                 "Logo activation never opens Add download, shows a tooltip, changes page or starts a download");
-            Check(window.HeaderContent.BrandInitial.RenderTransform.Value.IsIdentity && window.HeaderContent.BrandLetters.RenderTransform.Value.IsIdentity && brand.FindName("LogoLight") == null,
-                "Only the white arrow moves while the V and lettering stay still");
-            await Until(IsSettled, "The arrow returns to its exact resting position and releases its animation clocks");
+            Check(header.BrandFold.Parent == header.BrandMark && header.BrandRibbon.Parent == header.BrandMark &&
+                header.BrandFold.RenderTransform.Value.IsIdentity && header.BrandRibbon.RenderTransform.Value.IsIdentity &&
+                header.BrandLetters.Parent != header.BrandMark && header.BrandLetters.RenderTransform.Value.IsIdentity,
+                "Both layers of the V move together while the lettering stays still");
+            await Until(IsSettled, "The V returns to its resting position and releases its animation clock");
             brand.RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, Environment.TickCount) { RoutedEvent = Mouse.MouseEnterEvent });
-            await Until(() => arrowOffset.Y > 12, "Hovering plays the same arrow gesture without navigation");
+            await Until(() => markOffset.Y < -4, "Hovering lifts the V without navigation");
             brand.RaiseEvent(new MouseEventArgs(Mouse.PrimaryDevice, Environment.TickCount) { RoutedEvent = Mouse.MouseEnterEvent });
-            Check(arrowOffset.Y > 10, "Repeated hover does not stack or restart the animation");
+            Check(markOffset.Y < -4, "Repeated hover does not stack or restart the animation");
             MotionPreferences.SetTestOverride(false);
             Check(IsSettled(), "Reduced motion restores the logo immediately even halfway through its animation");
             await Task.Delay(450);

@@ -15,6 +15,28 @@ test('The video action ignores XML sitemaps, feeds and other non-HTML viewers', 
   }
 });
 
+test('The toolbar, picker, popup and both themes use the same folded ribbon and lettering', () => {
+  const read = file => fs.readFileSync(path.join(root, file), 'utf8');
+  const icon = read('assets/brand-mark.svg');
+  const ribbon = [...icon.matchAll(/<path\b[^>]*\bd="([^"]+)"/g)].map(match => match[1]);
+  assert.equal(ribbon.length, 2);
+  const colors = [...icon.matchAll(/stop-color="(#[A-Fa-f0-9]{6})"/g)].map(match => match[1]).slice(2);
+  const letters = Object.values(JSON.parse(read('assets/brand/wordmark.geometry.json')).letters).join(' ');
+  for (const file of ['assets/brand-logo-light.svg', 'assets/brand-logo-dark.svg', 'browser/common/popup.html',
+    'browser/common/video-overlay.js', 'browser/common/quality-picker.js']) {
+    const text = read(file);
+    for (const part of [...ribbon, ...colors]) assert.ok(text.includes(part), file + ' should use the current ribbon');
+    if (!file.endsWith('.js')) assert.ok(text.includes(letters), file + ' should use the full wordmark');
+  }
+  const ico = fs.readFileSync(path.join(root, 'assets/app.ico'));
+  for (const size of [16, 48, 128]) {
+    const png = fs.readFileSync(path.join(root, 'assets/browser-icon-' + size + '.png'));
+    assert.equal(png.readUInt32BE(16), size);
+    assert.equal(png.readUInt32BE(20), size);
+    assert.ok(ico.includes(png), 'Windows should embed the same ' + size + 'px icon');
+  }
+});
+
 test('Shared logo SVG paths use browser syntax rather than WPF fill prefixes', () => {
   for (const file of ['assets/brand-logo-light.svg', 'assets/brand-logo-dark.svg', 'browser/common/popup.html']) {
     const markup = fs.readFileSync(path.join(root, file), 'utf8');
@@ -133,7 +155,13 @@ if (process.env.VIFREE_BROWSER_PACKAGE) test('packaged companions retain identit
   for (const browser of ['chromium', 'firefox']) {
     const folder = path.join(process.env.VIFREE_BROWSER_PACKAGE, browser), manifest = JSON.parse(fs.readFileSync(path.join(folder, 'manifest.json'), 'utf8'));
     const preview = process.env.VIFREE_BROWSER_CHANNEL !== 'stable';
-    assert.equal(manifest.version, '1.5.15'); assert.equal(manifest.name, preview ? 'Vydrop Preview' : 'Vydrop');
+    assert.equal(manifest.version, '1.5.16'); assert.equal(manifest.name, preview ? 'Vydrop Preview' : 'Vydrop');
+    for (const size of [16, 48, 128]) {
+      assert.deepEqual(fs.readFileSync(path.join(folder, manifest.icons[size])),
+        fs.readFileSync(path.join(root, 'assets/browser-icon-' + size + '.png')));
+    }
+    assert.deepEqual(fs.readFileSync(path.join(folder, 'brand-logo-dark.svg')), fs.readFileSync(path.join(root, 'assets/brand-logo-dark.svg')));
+    assert.deepEqual(fs.readFileSync(path.join(folder, 'popup.html')), fs.readFileSync(path.join(root, 'browser/common/popup.html')));
     assert.deepEqual([...manifest.permissions].sort(), ['alarms', 'activeTab', 'clipboardWrite', 'contextMenus', 'nativeMessaging', 'scripting'].sort());
     assert.equal(manifest.host_permissions, undefined);
     assert.equal(manifest.optional_permissions, undefined); assert.equal(manifest.optional_host_permissions, undefined);

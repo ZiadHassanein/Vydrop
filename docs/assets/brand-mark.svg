@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64" role="img" aria-label="Vydrop download logo"><path fill="#E63D4D" fill-rule="evenodd" d="M4,8.016L21.625,8.016 27.873,18.056 27.873,27.426 21.179,27.426 32,39.474 42.821,27.426 36.127,27.426 36.127,18.056 42.375,8.016 60,8.016 60,11.586 32,55.984 4,11.586Z"/><path fill="#FFFFFF" d="M27.873,18.056L27.873,27.426 21.179,27.426 32,39.474 42.821,27.426 36.127,27.426 36.127,18.056Z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1024" height="1024" role="img" aria-label="Vydrop">
+  <defs>
+    <linearGradient id="surface" x1="-25%" y1="-25%" x2="125%" y2="125%">
+      <stop stop-color="#2B3240"/><stop offset="1" stop-color="#0C1117"/>
+    </linearGradient>
+    <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="200" y1="250" x2="441" y2="638">
+      <stop stop-color="#F84B5A"/><stop offset=".5" stop-color="#D32640"/><stop offset="1" stop-color="#760722"/>
+    </linearGradient>
+    <linearGradient id="ribbon" gradientUnits="userSpaceOnUse" x1="822" y1="190" x2="375" y2="762">
+      <stop stop-color="#FF7378"/><stop offset=".5" stop-color="#FF505F"/><stop offset="1" stop-color="#E63D4D"/>
+    </linearGradient>
+  </defs>
+  <rect width="1000" height="1000" rx="232" fill="url(#surface)"/>
+  <g transform="translate(42.5 42.5) scale(.915)">
+    <path fill="url(#fold)" d="M111,310 C103,291 167,245 239,245 C302,245 347,264 370,308 C387,339 439,447 470,521 L497,596 L354,727 L297,657 C216,489 146,347 111,310 Z"/>
+    <path fill="url(#ribbon)" d="M297,657 C329,693 374,693 406,651 C430,620 448,572 470,521 C519,415 556,319 629,254 C708,183 827,165 906,214 C819,281 754,439 632,683 C587,774 536,810 470,810 C393,810 342,762 312,697 L297,657 Z"/>
+  </g>
+</svg>

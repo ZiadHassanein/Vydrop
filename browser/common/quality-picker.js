@@ -1,4 +1,27 @@
 (() => {
+  function makeBrandMark() {
+    function svgNode(name, attributes) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+      for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+      return node;
+    }
+    // Trim the transparent margins so the ribbon stays legible at toolbar sizes.
+    const svg = svgNode("svg", { viewBox: "84 170 846 662", width: 24, height: 24, "aria-hidden": "true" });
+    const defs = svgNode("defs", {});
+    svg.append(defs);
+    function layer(id, direction, colors, d) {
+      const gradient = svgNode("linearGradient", { id, gradientUnits: "userSpaceOnUse", ...direction });
+      colors.forEach((color, index) => gradient.append(svgNode("stop", { offset: index / 2, "stop-color": color })));
+      defs.append(gradient);
+      svg.append(svgNode("path", { d, fill: `url(#${id}) ${colors[1]}` }));
+    }
+    layer("vydrop-picker-fold", { x1: 200, y1: 250, x2: 441, y2: 638 }, ["#F84B5A", "#D32640", "#760722"],
+      "M111,310 C103,291 167,245 239,245 C302,245 347,264 370,308 C387,339 439,447 470,521 L497,596 L354,727 L297,657 C216,489 146,347 111,310 Z");
+    layer("vydrop-picker-ribbon", { x1: 822, y1: 190, x2: 375, y2: 762 }, ["#FF7378", "#FF505F", "#E63D4D"],
+      "M297,657 C329,693 374,693 406,651 C430,620 448,572 470,521 C519,415 556,319 629,254 C708,183 827,165 906,214 C819,281 754,439 632,683 C587,774 536,810 470,810 C393,810 342,762 312,697 L297,657 Z");
+    return svg;
+  }
+
   let active;
   globalThis.VydropQualityPicker = {
     open({ anchor, arabic = false, inspect, send, embedded = false, onClose, onResult, onInspectionFailure, preview, playlistAvailable = false, audioOnly = false }) {
@@ -34,7 +57,7 @@ label{display:block;font-weight:650;margin:0 0 9px}.formats,.choices{display:gri
 @media(max-width:420px){.body{padding:18px}.top{padding:12px 18px}.identity{grid-template-columns:100px minmax(0,1fr);gap:12px}.identity img{width:100px}.title{font-size:17px}.formats button,.choices button{padding:11px}.top-status{font-size:11px}}
 @media(prefers-color-scheme:dark){.panel{--page:#261e2a;--ink:#faf3f7;--muted:#ccbac7;--field:#2b242f;--border:#795c70;--divider:#443448;--accent:#f17b96;--selected:#442638}}
 .top{padding:9px 16px;min-height:50px}.wordmark{width:112px;height:30px}.body{padding:14px 16px}.identity{grid-template-columns:88px minmax(0,1fr);gap:12px;margin-bottom:12px}.identity img{width:88px;height:54px;aspect-ratio:auto}.title{font-size:16px;line-height:1.35}.source{font-size:11px;margin-top:4px}.tabs{margin-bottom:13px;padding:2px}.tabs button{min-height:33px;padding:5px;font-size:13px}.formats,.choices{gap:6px;margin-bottom:13px}.formats{grid-template-columns:repeat(3,minmax(0,1fr))}.formats[data-count="1"]{grid-template-columns:1fr}.formats[data-count="2"]{grid-template-columns:repeat(2,minmax(0,1fr))}.choices{grid-template-columns:repeat(auto-fit,minmax(60px,1fr))}.choices.audio{grid-template-columns:1fr}.formats button,.choices button{min-height:35px;padding:6px;gap:6px;font-size:13px;justify-content:center}.formats button::before,.choices button::before{width:14px;height:14px}.formats button[aria-checked=true]::before,.choices button[aria-checked=true]::before{border-width:4px}.choices small{display:none}label{font-size:12px;margin-bottom:6px}.summary{padding-top:10px}.selection{font-size:13px}.muted{font-size:11px}.launch{min-height:42px;margin-top:12px}.hint{margin-top:7px}.status{font-size:12px;margin-bottom:10px}.top-status{font-size:11px}
-@media(forced-colors:active){.panel{--page:Canvas;--ink:CanvasText;--muted:CanvasText;--field:Canvas;--border:ButtonText;--divider:ButtonText;--accent:Highlight;--selected:Canvas;border:1px solid ButtonText}.top{background:Canvas;color:CanvasText}.top-status{color:CanvasText}.launch{forced-color-adjust:none;background:Highlight;color:HighlightText;clip-path:none}.formats button[aria-checked=true],.choices button[aria-checked=true]{outline:2px solid Highlight}.wordmark{background:#3b1b2c}}
+@media(forced-colors:active){.panel{--page:Canvas;--ink:CanvasText;--muted:CanvasText;--field:Canvas;--border:ButtonText;--divider:ButtonText;--accent:Highlight;--selected:Canvas;border:1px solid ButtonText}.top{background:Canvas;color:CanvasText}.top-status{color:CanvasText}.launch{forced-color-adjust:none;background:Highlight;color:HighlightText;clip-path:none}.formats button[aria-checked=true],.choices button[aria-checked=true]{outline:2px solid Highlight}.wordmark{forced-color-adjust:none;background:#3b1b2c}.top>svg path{fill:CanvasText}}
       `;
       shadow.append(style);
       function el(tag, className, value) { const node = document.createElement(tag); if (className) node.className = className; if (value) node.textContent = value; return node; }
@@ -43,12 +66,13 @@ label{display:block;font-weight:650;margin:0 0 9px}.formats,.choices{display:gri
       function radioGroup(node, label) { node.setAttribute("role", "radiogroup"); node.setAttribute("aria-label", label); node.addEventListener("keydown", event => { if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"].includes(event.key)) return; const items = [...node.children], index = items.indexOf(shadow.activeElement); if (index < 0) return; const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1 : (index + (event.key === "ArrowDown" || event.key === (arabic ? "ArrowLeft" : "ArrowRight") ? 1 : -1) + items.length) % items.length; items[next].click(); items[next].focus(); event.preventDefault(); }); }
       function selectRadio(group, selected) { for (const node of group.children) { node.setAttribute("aria-checked", String(node === selected)); node.tabIndex = node === selected ? 0 : -1; } }
       const panel = el("section", "panel"); panel.dir = arabic ? "rtl" : "ltr"; panel.setAttribute("role", "dialog"); panel.setAttribute("aria-label", t.heading);
-      const logo = document.createElementNS("http://www.w3.org/2000/svg", "svg"); logo.setAttribute("viewBox", "0 0 64 64"); logo.setAttribute("width", "24"); logo.setAttribute("height", "24"); logo.setAttribute("aria-hidden", "true");
-      const logoPath = document.createElementNS(logo.namespaceURI, "path"); logoPath.setAttribute("d", "M4,8.016L21.625,8.016 27.873,18.056 27.873,27.426 21.179,27.426 32,39.474 42.821,27.426 36.127,27.426 36.127,18.056 42.375,8.016 60,8.016 60,11.586 32,55.984 4,11.586Z"); logoPath.setAttribute("fill", "#ff7797");
-      const logoArrow = document.createElementNS(logo.namespaceURI, "path"); logoArrow.setAttribute("d", "M27.873,18.056 L36.127,18.056 36.127,27.426 42.821,27.426 32,39.474 21.179,27.426 27.873,27.426Z"); logoArrow.setAttribute("fill", "white"); logo.append(logoPath, logoArrow);
       const wordmarkUrl = globalThis.ViFreeConnection?.api?.runtime?.getURL?.("brand-logo-dark.svg");
-      const wordmark = wordmarkUrl ? el("img", "wordmark") : logo;
-      if (wordmarkUrl) { wordmark.src = wordmarkUrl; wordmark.alt = "Vydrop"; wordmark.addEventListener("error", () => wordmark.replaceWith(logo), { once: true }); }
+      const wordmark = wordmarkUrl ? el("img", "wordmark") : makeBrandMark();
+      if (wordmarkUrl) {
+        wordmark.addEventListener("error", () => wordmark.replaceWith(makeBrandMark()), { once: true });
+        wordmark.alt = "Vydrop";
+        wordmark.src = wordmarkUrl;
+      }
       const topStatus = el("span", "top-status"), closeButton = button("", "close", close); closeButton.append(icon("M6 6L18 18M18 6L6 18")); closeButton.setAttribute("aria-label", t.close); const top = el("div", "top"); top.append(wordmark, topStatus, closeButton);
       const body = el("div", "body"), title = el("h2", "title"), status = el("p", "status", t.loading); status.setAttribute("role", "status");
       const scopePicker = el("div", playlistAvailable ? "tabs" : "hidden"); radioGroup(scopePicker, t.scope);

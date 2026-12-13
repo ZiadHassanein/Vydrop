@@ -4,6 +4,19 @@ All notable user-facing changes are recorded here. Use the versioned release lin
 
 ## [Unreleased]
 
+## [4.4.21] - 2026-12-13
+
+### Changed
+
+- The Windows app and browser companion 1.5.16 share the red ribbon V from Android, a charcoal icon background and rounded Vydrop lettering. The ZIP includes the extensions for Chrome, Edge and Firefox. Their permissions and IDs stay the same.
+- Choose **Email** or **GitHub** under **Contact us** in the Windows footer to pick a contact.
+
+### Fixed
+
+- Vydrop stops a download when a required media fragment is unavailable so a file with missing frames cannot appear complete.
+- A damaged recovery record from an interrupted browser extension update no longer blocks normal startup. Vydrop keeps the record intact.
+- If a link would make the saved queue too large, Vydrop shows an error beside the link and keeps it available for editing.
+
 ## [4.4.20] - 2026-12-06
 
 ### Fixed
@@ -321,6 +334,7 @@ All notable user-facing changes are recorded here. Use the versioned release lin
 - Builds run the recommended .NET analyzers and code-style rules with warnings treated as errors; sources use file-scoped namespaces and an explicit line-ending policy.
 
 [Unreleased]: https://github.com/ZiadHassanein/Vydrop/tree/main
+[4.4.21]: https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.21
 [4.4.20]: https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.20
 [4.3.0]: https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.3.0
 [4.2.5]: https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.2.5

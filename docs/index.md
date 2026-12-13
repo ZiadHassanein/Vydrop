@@ -17,14 +17,14 @@ last_reviewed: 2026-12-13
 The [open-source project](https://github.com/ZiadHassanein/Vydrop) uses yt-dlp for sites including YouTube, TikTok, Facebook and Vimeo. Available formats depend on the source. Only save media you have permission to download.
 
 <div class="download-block">
-  <a class="download" href="https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip">
+  <a class="download" href="https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip">
     <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4v17m-7-7 7 7 7-7M5 23v5h22v-5"/></svg>
-    <span class="download-copy"><span class="download-title">Download for Windows</span><span class="download-meta">Windows 10/11 x64 · v4.4.20 · ZIP</span></span>
+    <span class="download-copy"><span class="download-title">Download for Windows</span><span class="download-meta">Windows 10/11 x64 · v4.4.21 · ZIP</span></span>
   </a>
   <a class="download-count" href="https://github.com/ZiadHassanein/Vydrop/releases"><img src="https://img.shields.io/github/downloads/ZiadHassanein/Vydrop/total?label=release%20downloads&amp;color=CB2D42" alt="Total GitHub release downloads" height="20"></a>
 </div>
 
-Extract the complete ZIP before opening **Vydrop.exe**. Keep the **Browser** folder for the optional Chromium and Firefox companion 1.5.15. [Windows installation and updates](download.md#windows)
+Extract the complete ZIP before opening **Vydrop.exe**. Keep the **Browser** folder for the optional Chromium and Firefox companion 1.5.16. [Windows installation and updates](download.md#windows)
 
 ## Android 10 and later
 
@@ -38,11 +38,11 @@ This prerelease still needs physical-device testing. Keep Play Protect enabled a
 
 {% include facts.md %}
 
-<figure><picture><source media="(prefers-color-scheme: dark)" srcset="images/screenshots/vydrop-dark-en-manager.png"><img src="images/screenshots/vydrop-light-en-manager.png" width="1280" height="761" alt="Windows Library with search, completed media and details of the selected file"></picture><figcaption>Vydrop 4.4.20 for Windows, rendered with sample downloads.</figcaption></figure>
+<figure><picture><source media="(prefers-color-scheme: dark)" srcset="images/screenshots/vydrop-dark-en-manager.png"><img src="images/screenshots/vydrop-light-en-manager.png" width="1280" height="761" alt="Windows Library with search, completed media and details of the selected file"></picture><figcaption>Vydrop for Windows, rendered with sample downloads.</figcaption></figure>
 
 **Library** contains completed video and audio files. **Queue** contains waiting, downloading, paused and failed jobs, with its own search, status filters and start/pause controls. Starting a download opens Queue and selects the transfer; completed files appear in Library. **Add download**, Settings and History use the same workspace.
 
-<figure><picture><source media="(prefers-color-scheme: dark)" srcset="images/screenshots/vydrop-dark-en-queue.png"><img src="images/screenshots/vydrop-light-en-queue.png" width="1280" height="761" loading="lazy" alt="Windows Queue with status filters and transfer details"></picture><figcaption>Sample downloads in the Windows 4.4.20 Queue. Use the status filters to find unfinished work.</figcaption></figure>
+<figure><picture><source media="(prefers-color-scheme: dark)" srcset="images/screenshots/vydrop-dark-en-queue.png"><img src="images/screenshots/vydrop-light-en-queue.png" width="1280" height="761" loading="lazy" alt="Windows Queue with status filters and transfer details"></picture><figcaption>Sample downloads in the Windows Queue. Use the status filters to find unfinished work.</figcaption></figure>
 
 Each link in **Add to queue** automatically loads its available output formats and qualities. Choose Video or Audio independently for each link; there is no separate format-check button.
 

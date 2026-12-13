@@ -1,12 +1,14 @@
 # Vydrop browser companion
 
-## Companion 1.5.15
+## Companion 1.5.16
+
+Version 1.5.16 uses the red ribbon V and rounded Vydrop lettering from the Windows 4.4.21 app. Chrome, Edge and Firefox keep their existing permissions and extension IDs.
 
 The companion follows the app language preference in English and Arabic while preserving open format and quality choices. Explicit download actions refresh the native connection and improve foreground handoff; passive checks stay passive.
 
 **If Reload still shows an old extension version:** Chrome is reading its previously selected folder. In Vydrop, open **Settings → Browser integration → Chrome/Edge → Set up**, choose **Load unpacked** in that browser, and select the **copied folder** once. New setup uses `%LocalAppData%\YouTubeDownloader\BrowserCompanion\Current\chromium`; Firefox uses `Current\firefox\manifest.json`. This folder stays fixed across app moves and updates. Loading the old ZIP’s folder again will keep that old copy. The bundled `Browser` folder remains included, but the app-managed folder is recommended for ongoing updates.
 
-Companion **1.5.15** reports its loaded version separately for Chrome, Edge and Firefox when an explicit browser action checks the app connection. Setup shows a reported old version or an unconfirmed version honestly; it does not treat files on disk as proof of what the browser loaded. Older hosts retain their original health-message format.
+Companion **1.5.16** reports its loaded version separately for Chrome, Edge and Firefox when an explicit browser action checks the app connection. Setup shows a reported old version or an unconfirmed version honestly; it does not treat files on disk as proof of what the browser loaded. Older hosts retain their original health-message format.
 
 Successful updates remove retired media-discovery scripts and clean completed updater staging after the updater helper exits. Settings, queue, history, partial downloads and saved videos retain their existing locations. Unfinished recovery and running updater helpers are kept.
 
@@ -31,7 +33,7 @@ Recorded audio players also show **Download by Vydrop**, including native contro
 
 The on-video button can be dragged anywhere within the browser viewport; dropping it does not start a download. Its chosen position stays put while the player is visible and remains on screen after resizing. With the button focused, use Shift + Arrow keys to move it or Shift + Home to reset its corner. Known meeting pages (including Google Meet, Teams, Zoom and Webex), screen-share MediaStreams and detected live broadcasts do not show the action. Recorded videos still show it before playback and while paused.
 
-Optional Chrome/Edge and Firefox companions are included in the app ZIP under `Browser`. Normal app downloads need no extension. Companion 1.5.15 places **Download by Vydrop** inside the visible video's top-right corner, including before playback and while paused. On a YouTube video opened in a playlist, choose This video or Whole playlist. Choose Video or Audio, format and quality, then explicitly press Download to start it in the saved app folder. The toolbar popup provides the same choices. Whole-playlist downloads require the updated desktop app; an older host shows an update message instead of silently downloading only the current video. Single-video sending remains compatible with older hosts.
+Optional Chrome/Edge and Firefox companions are included in the app ZIP under `Browser`. Normal app downloads need no extension. Companion 1.5.16 places **Download by Vydrop** inside the visible video's top-right corner, including before playback and while paused. On a YouTube video opened in a playlist, choose This video or Whole playlist. Choose Video or Audio, format and quality, then explicitly press Download to start it in the saved app folder. The toolbar popup provides the same choices. Whole-playlist downloads require the updated desktop app; an older host shows an update message instead of silently downloading only the current video. Single-video sending remains compatible with older hosts.
 
 **New to the extension? Follow the illustrated [Chrome](https://ziadhassanein.github.io/Vydrop/browser-extension-setup.html#chrome), [Edge](https://ziadhassanein.github.io/Vydrop/browser-extension-setup.html#edge) or [Firefox](https://ziadhassanein.github.io/Vydrop/browser-extension-setup.html#firefox) guide**, with English and Arabic instructions. The regular **Vydrop** companion connects to the regular app. A separately built **Vydrop Preview** companion uses the preview channel.
 

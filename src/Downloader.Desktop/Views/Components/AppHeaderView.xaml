@@ -48,9 +48,10 @@
     <Grid x:Name="BrandArtwork" Width="128" Height="38">
      <Viewbox x:Name="BrandWordmark" Width="128" Height="38" Stretch="Uniform" VerticalAlignment="Center" FlowDirection="LeftToRight" AutomationProperties.Name="Vydrop">
       <Canvas Width="966" Height="284">
-       <Canvas x:Name="BrandMark" Width="251" Height="269" IsHitTestVisible="False">
-        <Path x:Name="BrandInitial" Data="{StaticResource BrandInitialGeometry}" Fill="{StaticResource BrandFill}"/>
-        <Path x:Name="BrandArrow" Data="{StaticResource BrandArrowGeometry}" Fill="White"><Path.RenderTransform><TranslateTransform x:Name="LogoArrowOffset"/></Path.RenderTransform></Path>
+       <Canvas x:Name="BrandMark" Width="254" Height="245" IsHitTestVisible="False">
+        <Canvas.RenderTransform><TranslateTransform x:Name="BrandMarkOffset"/></Canvas.RenderTransform>
+        <Path x:Name="BrandFold" Data="{StaticResource BrandFoldGeometry}" Fill="{StaticResource BrandFoldBrush}"/>
+        <Path x:Name="BrandRibbon" Data="{StaticResource BrandRibbonGeometry}" Fill="{StaticResource BrandRibbonBrush}"/>
        </Canvas>
        <Path x:Name="BrandLetters" Data="{StaticResource BrandLettersGeometry}" Fill="{DynamicResource NavigationInk}"/>
       </Canvas>

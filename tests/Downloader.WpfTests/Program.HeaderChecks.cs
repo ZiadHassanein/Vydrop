@@ -27,6 +27,9 @@ internal static partial class Program
                 var actions = HeaderBounds(header.HeaderActions);
                 Check(bounds.Left >= 0 && bounds.Right <= header.ActualWidth && !bounds.IntersectsWith(actions) && brand.FlowDirection == FlowDirection.LeftToRight,
                     $"The complete logo fits the header without mirroring or overlapping its actions: {language}/{dark}/{width}");
+                Check(header.BrandFold.Fill is LinearGradientBrush && header.BrandRibbon.Fill is LinearGradientBrush &&
+                    ReferenceEquals(header.BrandLetters.Fill, header.FindResource("NavigationInk")),
+                    "The folded V retains both gradients and the lettering uses the current navigation color");
                 var languageButton = HeaderBounds(header.LanguageButton);
                 var themeButton = HeaderBounds(header.ThemeButton);
                 bool arabic = language == "ar";
@@ -112,22 +115,29 @@ internal static partial class Program
             }
             finally { release.SetResult(); await active; model.Queue.Remove(job.Id); }
             Check(model.ToggleLanguageCommand.CanExecute(null) && language.IsEnabled, "The language action remains available after the operation ends");
-        using var iconStream = Application.GetResourceStream(new Uri("pack://application:,,,/Vydrop;component/Assets/app.ico")).Stream;
-        var frames = new IconBitmapDecoder(iconStream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames;
-        Check(frames.Select(frame => frame.PixelWidth).SequenceEqual(new[] { 16, 24, 32, 48, 64, 128, 256 }),
-            "The app icon contains seven native sizes instead of a stretched small bitmap");
-        using var logoStream = typeof(Program).Assembly.GetManifestResourceStream("Vydrop.Tests.HeaderLogo");
-        var logo = new FormatConvertedBitmap(BitmapFrame.Create(logoStream), PixelFormats.Bgra32, null, 0);
-        byte[] pixels = new byte[logo.PixelWidth * logo.PixelHeight * 4];
-        logo.CopyPixels(pixels, logo.PixelWidth * 4, 0);
-        int armPixel = (128 * 512 + 128) * 4;
-        int arrowPixel = (256 * 512 + 256) * 4;
-        int pointPixel = (384 * 512 + 256) * 4;
-        Check(logo.PixelWidth == 512 && pixels[3] == 0 &&
-            pixels[arrowPixel] == 255 && pixels[arrowPixel + 1] == 255 && pixels[arrowPixel + 2] == 255 && pixels[arrowPixel + 3] == 255 &&
-            pixels[pointPixel + 3] == 255 && pixels[pointPixel] == 0x4D && pixels[pointPixel + 1] == 0x3D && pixels[pointPixel + 2] == 0xE6 &&
-            pixels[armPixel + 3] == 255 && pixels[armPixel] == 0x4D && pixels[armPixel + 1] == 0x3D && pixels[armPixel + 2] == 0xE6,
-            "The V-only icon retains transparent edges, a solid white download arrow and its red lower point");
+            using var iconStream = Application.GetResourceStream(new Uri("pack://application:,,,/Vydrop;component/Assets/app.ico")).Stream;
+            var frames = new IconBitmapDecoder(iconStream, BitmapCreateOptions.PreservePixelFormat, BitmapCacheOption.OnLoad).Frames;
+            Check(frames.Select(frame => frame.PixelWidth).SequenceEqual(new[] { 16, 24, 32, 48, 64, 128, 256 }),
+                "The app icon contains seven native sizes instead of a stretched small bitmap");
+            using var logoStream = typeof(Program).Assembly.GetManifestResourceStream("Vydrop.Tests.HeaderLogo");
+            var logo = new FormatConvertedBitmap(BitmapFrame.Create(logoStream), PixelFormats.Bgra32, null, 0);
+            Check(logo.PixelWidth == 512 && logo.PixelHeight == 512, "The icon reference is 512 pixels square");
+            byte[] pixels = new byte[logo.PixelWidth * logo.PixelHeight * 4];
+            logo.CopyPixels(pixels, logo.PixelWidth * 4, 0);
+            Color Pixel(int x, int y)
+            {
+                int i = (y * logo.PixelWidth + x) * 4;
+                return Color.FromArgb(pixels[i + 3], pixels[i + 2], pixels[i + 1], pixels[i]);
+            }
+            Check(Pixel(0, 0).A == 0 && Pixel(511, 0).A == 0 && Pixel(0, 511).A == 0 && Pixel(511, 511).A == 0 &&
+                Pixel(256, 130) is { A: 255, R: < 50, G: < 55, B: < 70 },
+                "The icon has transparent corners and a charcoal surface between the arms of the V");
+            var fold = Pixel(158, 200);
+            var shadow = Pixel(188, 268);
+            var ribbon = Pixel(345, 180);
+            Check(fold is { A: 255, R: > 190, G: < 80, B: < 110 } && shadow.R > 140 && shadow.R < fold.R &&
+                ribbon is { A: 255, R: > 240, G: < 130, B: < 140 } && Pixel(248, 349) is { A: 255, R: > 210, G: < 85, B: < 100 },
+                "The red fold darkens toward the center and the brighter ribbon curves around the base");
             foreach (string key in new[] { "LanguagesIcon", "LibraryIcon", "VideoIcon" })
             {
                 var bounds = ((Geometry)Application.Current.Resources[key]).Bounds;

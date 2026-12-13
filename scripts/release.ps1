@@ -70,13 +70,11 @@ $releaseNotes
 - Public media from YouTube, TikTok, Facebook, Vimeo and other yt-dlp-supported sites, plus compatible direct media links. Private, sign-in-only and DRM content is unsupported.
 - Per-link queue output choices with automatic available-format discovery, playlist selection and available SRT/VTT subtitles.
 - English/Arabic and light/dark themes.
-- Browser companion 1.5.15 inside Browser: selected Reddit master playlists with verified audio, LinkedIn feed-to-public-embed lookup, explicit video/playlist scope, Dailymotion main-video routing and detected-ad filtering, video and audio actions, draggable placement, meeting/live exclusion, immediate language refresh, in-player format/quality choices, a two-action popup and silent failed in-video lookups. Existing companion/native-host identities and version-1 single-video fallback remain compatible.
+- The included companion lets you choose video or audio, format and quality from a supported player in Chrome, Edge or Firefox.
 - Automatic daily verified yt-dlp/Deno checks and one compatible update-and-retry.
 - Settings keeps video errors in the download screen; manual app updates use this repository.
 
 **Upgrading:** use Settings → Check for updates → Install to update the app and both companion folders together. If Reload keeps an old version, use Settings → Browser integration → Set up and load its copied fixed folder once. Future app updates refresh that folder automatically; refresh open video tabs afterward. Completed update staging and retired extension scripts are removed after success while settings, history, queue and saved media are preserved. Alternatively, close Vydrop and extract the complete new ZIP into its permanent folder. Stable settings, queue, history and verified media tools retain their compatible storage location; preview state stays separate. If the app moved, open it once to repair the connection automatically. Versions through 4.2.1 require one manual desktop download after the repository rename.
-
-This version removes Download later and queue reorder arrows. Retired schedule times are cleared without removing queued jobs, history or downloaded files.
 
 The app is not Authenticode-signed. GitHub's asset digests and these SHA-256 values identify the published files:
 

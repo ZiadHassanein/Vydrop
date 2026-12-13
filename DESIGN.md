@@ -122,7 +122,7 @@ components:
 
 **Creative North Star: "The Personal Media Library"**
 
-Vydrop frames download management as a personal media library: graphite navigation, clean off-white or charcoal work surfaces, and restrained red actions. Media identity leads through thumbnails and readable titles; controls and measured transfer state stay close to the selected item. The approved Vydrop V/download-arrow and wordmark anchor the identity.
+Vydrop frames download management as a personal media library with graphite navigation, off-white or charcoal work surfaces and restrained red actions. Thumbnails and readable titles identify each item. Controls and transfer status stay close to the selection. A folded red ribbon forms the V in the Vydrop wordmark. The app icon pairs this V with a rounded charcoal square.
 
 The native Windows interface uses tonal separation, fine borders, restrained corners and chamfered navigation and actions. The browser companion repeats the palette and action silhouette in a compact chooser with segmented media types and visible format and quality radio cards. Clarity, accessible states and honest runtime metadata define the visual character.
 
@@ -212,7 +212,7 @@ Native hover layers fade in over 130ms and out over 100ms with cubic ease-out. N
 
 Button visuals compress to .975 over 80ms on press and return over 140–150ms on release or invocation. The chamfered primary action has a restrained white hover layer. Media-detail reveals use 180ms and a 4-DIP vertical settle; theme change retains its 260ms circular reveal. Completed, interrupted and hidden animations release their clocks and transforms. Windows client-area animation settings and high contrast disable spatial/decorative motion and retain immediate, legible state feedback.
 
-The header emblem plays a single coordinated 540ms horizontal-axis flip of the V and download arrow on hover or activation, with a 4-degree perspective hint and restrained back-face shading. The letters, layout and hit area stay still. A neutral, narrow 420ms highlight follows only after the emblem settles; its overlay opacity is capped at .32. Repeated hover/clicks do not stack or restart a running sequence. Pointer exit lets an in-flight turn finish; hidden, unloaded, disabled or reduced-motion states immediately restore the exact resting logo and cancel late highlights. The existing Download button shine keeps its own timing and palette.
+On hover or activation, both layers of the folded V rise just under 2 DIPs over 160 ms and settle back over 240 ms. The letters, layout and hit area stay still. Further input during the animation has no effect. Moving the pointer away lets the movement finish. Hiding, unloading or disabling the button immediately restores the resting logo, as does enabling reduced motion. The Download button shine keeps its own timing and palette.
 
 The header uses a fixed-width language button with the destination language in its own bundled font, the pinned Lucide Languages icon, and a localized action name. Click, Enter or Space switches directly between English and Arabic through the existing saved-language command; preserve its busy-operation guard. No language popup or chevron remains. Library uses the stacked-gallery symbol and video uses the clapperboard from the same pinned Lucide source; the theme symbol shares the 1.7-DIP outline weight.
 
@@ -319,7 +319,7 @@ Keep the manager shell, neutral workspace and restrained Vydrop red actions. The
 
 ## Native icon and color refinement
 
-Use the selected Lucide 0.577.0 system icons as native WPF geometry, with the shared LineIcon rounded 1.7-DIP stroke. The approved Vydrop wordmark and brand arrow remain separate and unchanged. Navigation, form, History, menus and the theme switch share these geometries; keep the existing resource keys to preserve older view bindings. The pinned upstream commit and ISC / Feather MIT licenses are in THIRD-PARTY-NOTICES.txt. No icon package or network lookup runs in the app.
+Use the selected Lucide 0.577.0 system icons as native WPF geometry, with the shared LineIcon rounded 1.7-DIP stroke. The Vydrop wordmark uses separate vector paths for the red fold, the front ribbon and the theme-aware lettering. Navigation, form, History, menus and the theme switch share the Lucide geometries. Keep the existing resource keys to preserve older view bindings. The pinned upstream commit and ISC / Feather MIT licenses are in THIRD-PARTY-NOTICES.txt. No icon package or network lookup runs in the app.
 
 Reserve cherry for actions, active downloads and selection. Paused or interrupted work uses Warning amber; completion uses Success green; unavailable files and failures use Error. Row and inspector progress inherit the same state brush as their status label and symbol. History's unavailable icon also uses Error alongside its existing struck title and explicit missing-file label. MediaAudio and MediaVideo use the same neutral icon color; their distinct shapes and labels identify the media type. Each state retains visible copy and a meaningful icon.
 

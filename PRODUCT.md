@@ -47,7 +47,7 @@ Explicit browser Download, Open in Vydrop and queue actions request the desktop 
 
 ## Brand Commitments
 
-Retain the Vydrop name, approved red V/download-arrow wordmark and recognizable red brand accents. The reference images establish a download-manager workflow and an on-video quality menu; they do not authorize copying another product's branding or visual assets.
+Retain the Vydrop name, folded red ribbon V and recognizable red brand accents. The reference images establish a download-manager workflow and an on-video quality menu. They do not authorize copying another product's branding or visual assets.
 
 The user selected the right-hand details-panel layout (concept A), but rejected the reference-like visual treatment. Keep that information layout while developing an original Vydrop style. Prioritize media identity, recognizable graphite navigation with restrained Vydrop red actions and clear, deliberately designed controls over a conventional dense file table. The old mockups are layout references, not approved visual designs.
 
@@ -93,7 +93,7 @@ Retry/resume retains the saved percentage through metadata checks and connection
 
 Language switching is a direct English/Arabic button showing the destination language, with keyboard activation and the existing busy-operation guard. Native tab handoffs, selected-navigation feedback, button hover and press responses use short, interruptible motion with stationary hit areas. Respect Windows reduced-motion and high-contrast settings; transfer updates do not replay page entrances. Keep the approved graphite/red identity, bundled fonts and pinned Lucide icon family.
 
-The desktop opens in a compact 1000 × 740 frame, constrained to the monitor work area. In compact mode, each download row has a small Details icon alongside its file actions; it opens that specific job in the center workspace, with Back and keyboard focus restoration. Wide windows retain the side inspector. Keep toolbar labels on one line in both languages, protect the title and status from overlap, and match the theme glyph to the language control ink. The logo is an animation-only control: hovering or clicking plays a short downward white-arrow gesture while the V and lettering remain still. It never opens Add download, shows a tooltip, or triggers a transfer.
+The desktop opens in a compact 1000 × 740 frame, constrained to the monitor work area. In compact mode, each download row has a small Details icon alongside its file actions. It opens that specific job in the center workspace, with Back and keyboard focus restoration. Wide windows retain the side inspector. Keep toolbar labels on one line in both languages, protect the title and status from overlap, and match the theme glyph to the language control ink. Hovering over or activating the logo briefly lifts the folded red V while the lettering stays still. The logo never opens Add download, shows a tooltip or triggers a transfer.
 
 Use compact 44-pixel navigation buttons with 18-pixel icons and 13-pixel labels. Keep all five actions beside the logo in one row; show labels whenever the measured central space fits, and localized icon tooltips otherwise. Navigation buttons have no background or outline. Hover colors the icon red; selection retains the red icon and label. Keep the keyboard focus underline and system high-contrast colors. Mirror the page order in Arabic, and keep the inspector breakpoint independent from navigation sizing.
 

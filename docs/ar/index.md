@@ -17,14 +17,14 @@ last_reviewed: 2026-12-13
 يستخدم [المشروع مفتوح المصدر](https://github.com/ZiadHassanein/Vydrop) أداة yt-dlp لدعم مواقع منها يوتيوب وتيك توك وفيسبوك وVimeo. تختلف الصيغ المتاحة حسب المصدر. نزّل فقط ما تملك إذنًا بحفظه.
 
 <div class="download-block">
-  <a class="download" href="https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip">
+  <a class="download" href="https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip">
     <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4v17m-7-7 7 7 7-7M5 23v5h22v-5"/></svg>
-    <span class="download-copy"><span class="download-title">تنزيل لويندوز</span><span class="download-meta"><bdi>Windows 10/11 x64 · v4.4.20 · ZIP</bdi></span></span>
+    <span class="download-copy"><span class="download-title">تنزيل لويندوز</span><span class="download-meta"><bdi>Windows 10/11 x64 · v4.4.21 · ZIP</bdi></span></span>
   </a>
   <a class="download-count" href="https://github.com/ZiadHassanein/Vydrop/releases"><img src="https://img.shields.io/github/downloads/ZiadHassanein/Vydrop/total?label=release%20downloads&amp;color=CB2D42" alt="إجمالي تنزيلات إصدارات GitHub" height="20"></a>
 </div>
 
-فكّ ضغط ملف ZIP كاملًا قبل تشغيل **Vydrop.exe**. احتفظ بمجلد **Browser** إذا أردت استخدام إضافة Chromium أو Firefox بالإصدار 1.5.15. [دليل التشغيل والتحديث لويندوز](download.md#windows)
+فكّ ضغط ملف ZIP كاملًا قبل تشغيل **Vydrop.exe**. احتفظ بمجلد **Browser** إذا أردت استخدام إضافة Chromium أو Firefox بالإصدار 1.5.16. [دليل التشغيل والتحديث لويندوز](download.md#windows)
 
 ## أندرويد 10 أو أحدث
 
@@ -38,11 +38,11 @@ last_reviewed: 2026-12-13
 
 {% include facts-ar.md %}
 
-<figure><picture><source media="(prefers-color-scheme: dark)" srcset="../images/screenshots/vydrop-dark-ar-manager.png"><img src="../images/screenshots/vydrop-light-ar-manager.png" width="1280" height="761" alt="المكتبة على ويندوز مع الملفات المكتملة والبحث وتفاصيل الملف المحدد"></picture><figcaption>واجهة Vydrop 4.4.20 على ويندوز مع أمثلة للتنزيلات.</figcaption></figure>
+<figure><picture><source media="(prefers-color-scheme: dark)" srcset="../images/screenshots/vydrop-dark-ar-manager.png"><img src="../images/screenshots/vydrop-light-ar-manager.png" width="1280" height="761" alt="المكتبة على ويندوز مع الملفات المكتملة والبحث وتفاصيل الملف المحدد"></picture><figcaption>واجهة Vydrop على ويندوز مع أمثلة للتنزيلات.</figcaption></figure>
 
 تحتوي **المكتبة** على ملفات الفيديو والصوت المكتملة. وتجمع **قائمة التنزيلات** المهام المنتظرة والجارية والمتوقفة مؤقتًا والفاشلة، مع بحث مستقل ومرشحات للحالة وأزرار البدء والإيقاف المؤقت. عند بدء تنزيل تُفتح القائمة ويُحدَّد الملف الجاري، ثم يظهر في المكتبة بعد اكتماله. تفتح **إضافة تنزيل** والإعدادات والسجل داخل مساحة العمل نفسها.
 
-<figure><picture><source media="(prefers-color-scheme: dark)" srcset="../images/screenshots/vydrop-dark-ar-queue.png"><img src="../images/screenshots/vydrop-light-ar-queue.png" width="1280" height="761" loading="lazy" alt="قائمة التنزيلات على ويندوز مع مرشحات الحالة وتفاصيل الملف"></picture><figcaption>أمثلة للتنزيلات في إصدار ويندوز 4.4.20. استخدم مرشحات الحالة للعثور على التنزيلات غير المكتملة.</figcaption></figure>
+<figure><picture><source media="(prefers-color-scheme: dark)" srcset="../images/screenshots/vydrop-dark-ar-queue.png"><img src="../images/screenshots/vydrop-light-ar-queue.png" width="1280" height="761" loading="lazy" alt="قائمة التنزيلات على ويندوز مع مرشحات الحالة وتفاصيل الملف"></picture><figcaption>أمثلة للتنزيلات في إصدار ويندوز. استخدم مرشحات الحالة للعثور على التنزيلات غير المكتملة.</figcaption></figure>
 
 في **إضافة للقائمة** تظهر الصيغ والجودة المتاحة لكل رابط تلقائياً. يمكنك اختيار الفيديو أو الصوت وإعدادات الحفظ لكل رابط على حدة، دون زر منفصل لفحص الصيغ.
 

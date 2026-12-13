@@ -117,7 +117,7 @@ internal static partial class Program
         var service = new DownloadService(provider, new EmptyStorage());
         var thumbnailLoader = new FixtureThumbnailLoader();
         var window = new MainWindow(service, new SettingsRepository(root), thumbnailLoader) { ShowActivated = !args.Contains("--motion") && !args.Contains("--manager") && !args.Contains("--workspace-flow") && !args.Contains("--brand-layout") && !args.Contains("--media-layout") };
-        if (args.Contains("--contact") && args.Contains("--offscreen"))
+        if (args.Contains("--offscreen"))
         {
             window.ShowActivated = false;
             window.ShowInTaskbar = false;

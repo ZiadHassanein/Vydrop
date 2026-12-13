@@ -1,6 +1,6 @@
 # Vydrop
 
-Vydrop (formerly ViFree and YouTube Downloader) is a free MIT-licensed Windows 10/11 x64 video and audio downloader by Ziad Hassanein. Stable version: 4.4.20. It uses yt-dlp for public media from 1,000+ supported sites, including YouTube, TikTok, Facebook, Vimeo, X/Twitter, Reddit, Dailymotion and Twitch clips, plus direct media links. Outputs include MP4, MKV, WebM, MP3, M4A, Opus, WAV and FLAC. Features include playlists, queue, available SRT/VTT captions, an optional Chrome/Edge/Firefox companion, English and Arabic, and automatic missing-tool preparation. Private, sign-in-only and DRM media are unsupported. Quality depends on the source; site support can change. No account, API key, subscription or telemetry. Local settings/history/tools use the legacy YouTubeDownloader app-data folder.
+Vydrop (formerly ViFree and YouTube Downloader) is a free MIT-licensed Windows 10/11 x64 video and audio downloader by Ziad Hassanein. Stable version: 4.4.21. It uses yt-dlp for public media from 1,000+ supported sites, including YouTube, TikTok, Facebook, Vimeo, X/Twitter, Reddit, Dailymotion and Twitch clips, plus direct media links. Outputs include MP4, MKV, WebM, MP3, M4A, Opus, WAV and FLAC. Features include playlists, queue, available SRT/VTT captions, an optional Chrome/Edge/Firefox companion, English and Arabic, and automatic missing-tool preparation. Private, sign-in-only and DRM media are unsupported. Quality depends on the source; site support can change. No account, API key, subscription or telemetry. Local settings/history/tools use the legacy YouTubeDownloader app-data folder.
 
 ## Official references
 - [Documentation home](https://ziadhassanein.github.io/Vydrop/)
@@ -25,7 +25,7 @@ The app UI is English/Arabic. Website guides additionally cover US English, Fren
 - [Spanish](https://ziadhassanein.github.io/Vydrop/es/)
 - [Arabic regional terminology](https://ziadhassanein.github.io/Vydrop/ar/arabic-regional-guide.html)
 
-The repository is now Vydrop; installed versions through 4.2.1 require one manual download after the rename; 4.4.20 uses the current update endpoint. A listed site or visible browser tab does not guarantee a downloadable public stream. These facts describe supported scope, not per-site testing or a ranking guarantee.
+The repository is now Vydrop; installed versions through 4.2.1 require one manual download after the rename; 4.4.21 uses the current update endpoint. A listed site or visible browser tab does not guarantee a downloadable public stream. These facts describe supported scope, not per-site testing or a ranking guarantee.
 
 ---
 
@@ -38,14 +38,13 @@ Vydrop video downloader logo
 <strong>Free video and audio downloads for Windows and Android</strong>
 English · [العربية](https://github.com/ZiadHassanein/Vydrop/blob/main/README.md#arabic)
 
-  [Download Vydrop v4.4.20 ZIP for Windows — App and extensions](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip)
+  [Download Vydrop v4.4.21 ZIP for Windows — App and extensions](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip)
   [Download Vydrop 1.0.0 for Android 10 and later — ARM64 APK, 62.3 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.0/Vydrop-Android-1.0.0-arm64.apk)
   [Download Vydrop 1.0.0 for Android 10 and later — Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.0/Vydrop-Android-1.0.0-universal.apk)
 
 | Platform | Download | What to choose |
 | --- | --- | --- |
-| Windows 10 or 11, x64 | [4.4.20 · Stable](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.20) | Extract the complete ZIP. It includes the app and the optional browser extension. |
-| Windows 10 or 11, x64 | [4.4.21 Preview 2 · ZIP](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21-preview.2/Vydrop-v4.4.21-preview.2-win-x64.zip) | Try [Contact us and recovery fixes](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.21-preview.2) in a separate folder. The preview has its own settings and queue. |
+| Windows 10 or 11, x64 | [4.4.21 · Stable](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.21) | Extract the complete ZIP. It includes the app and the optional browser extension. |
 | Android 10 or later | [1.0.0 · Preview](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v1.0.0) | Choose **ARM64** (62.3 MB) for 64-bit ARM phones. Choose **Universal** (207.6 MB) if unsure. Both offer the same features. |
 
 > [!IMPORTANT]
@@ -68,7 +67,7 @@ Share a link to **Vydrop** from another app or paste it on **Add**. Choose a vid
   [Queue with a thumbnail and download progress](https://ziadhassanein.github.io/Vydrop/images/screenshots/android-queue-en.png)
   [خيارات الجودة عند مشاركة رابط مع التطبيق](https://ziadhassanein.github.io/Vydrop/images/screenshots/android-share-ar.png)
 
-<sub>Windows 4.4.20 desktop renders and Android 0.3.3 simulated views use example downloads. Select an image to see it at full size.</sub>
+<sub>Windows 4.4.21 desktop renders and Android 0.3.3 simulated views use example downloads. Select an image to see it at full size.</sub>
 
 ## Getting started
 
@@ -102,11 +101,16 @@ On Windows, open **Settings → Browser integration**, choose your browser and s
 
 Chrome and Edge use `%LocalAppData%\YouTubeDownloader\BrowserCompanion\Current\chromium`. Firefox uses `firefox\manifest.json` under the same `Current` folder. Refresh the media page, then use **Download by Vydrop** to choose a format and confirm. The draggable button works on compatible video and audio players. It skips meetings and detected live streams.
 
-[Illustrated setup](https://ziadhassanein.github.io/Vydrop/browser-extension-setup.html) · [Setup video with English and Arabic captions](https://ziadhassanein.github.io/Vydrop/media/vydrop-extension-setup.mp4) · [Companion 1.5.15 permissions](https://github.com/ZiadHassanein/Vydrop/blob/main/browser/README.md)
+[Illustrated setup](https://ziadhassanein.github.io/Vydrop/browser-extension-setup.html) · [Setup video with English and Arabic captions](https://ziadhassanein.github.io/Vydrop/media/vydrop-extension-setup.mp4) · [Companion 1.5.16 permissions](https://github.com/ZiadHassanein/Vydrop/blob/main/browser/README.md)
+
+Preview the browser extension in English and Arabic
+
+  Vydrop video quality choices in English
+  خيارات جودة الفيديو في إضافة Vydrop بالعربية
 
 ## Windows features and limits
 
-**Vydrop (formerly ViFree and YouTube Downloader)** is a free, MIT-licensed video and audio downloader for Windows 10/11 x64. Version **4.4.20** uses yt-dlp for public pages from 1,000+ supported sites, including YouTube, TikTok, Facebook, Vimeo, X/Twitter, Reddit, Dailymotion and Twitch clips, plus direct MP4/MP3 links. Video outputs: MP4, MKV, WebM. Audio outputs: MP3, M4A, Opus, WAV, FLAC. It supports playlists, queues, SRT/VTT subtitles, an optional browser companion, English and Arabic. Private, sign-in-only and DRM-protected media are unsupported. Settings, history and media tools stay locally in `%LocalAppData%\YouTubeDownloader`; downloads use your chosen folder. Vydrop has no telemetry.
+**Vydrop (formerly ViFree and YouTube Downloader)** is a free, MIT-licensed video and audio downloader for Windows 10/11 x64. Version **4.4.21** uses yt-dlp for public pages from 1,000+ supported sites, including YouTube, TikTok, Facebook, Vimeo, X/Twitter, Reddit, Dailymotion and Twitch clips, plus direct MP4/MP3 links. Video outputs: MP4, MKV, WebM. Audio outputs: MP3, M4A, Opus, WAV, FLAC. It supports playlists, queues, SRT/VTT subtitles, an optional browser companion, English and Arabic. Private, sign-in-only and DRM-protected media are unsupported. Settings, history and media tools stay locally in `%LocalAppData%\YouTubeDownloader`; downloads use your chosen folder. Vydrop has no telemetry.
 
 Only download media you have permission to save. Support can change when a site changes its player or access rules.
 
@@ -150,11 +154,11 @@ Vydrop checks for verified yt-dlp and Deno updates once daily when starting a do
 
 ## Build from source
 
-**Windows.** Use the .NET 10 SDK and Node.js 20 or later on Windows. The [Windows 4.4.20 tag](https://github.com/ZiadHassanein/Vydrop/tree/v4.4.20) corresponds to the stable download. The main branch can include changes awaiting release.
+**Windows.** Use the .NET 10 SDK and Node.js 20 or later on Windows. The [Windows 4.4.21 tag](https://github.com/ZiadHassanein/Vydrop/tree/v4.4.21) corresponds to the stable download. The main branch can include changes awaiting release.
 
 ```powershell
 ./scripts/check.ps1
-./scripts/package.ps1 -Preview -Version 4.4.21-preview.2
+./scripts/package.ps1 -Version 4.4.21
 ```
 
 **Android.** Open the [Android source folder](https://github.com/ZiadHassanein/Vydrop/tree/android-v1.0.0/android) in Android Studio. Its README covers the Gradle wrapper, APK variants and local media checks.
@@ -165,7 +169,7 @@ See [LICENSE](https://github.com/ZiadHassanein/Vydrop/blob/main/LICENSE) for Vyd
 
 نزّل الفيديو أو الصوت مجانًا على ويندوز وأندرويد. احفظ فقط المحتوى المسموح لك بتنزيله. تعتمد الجودة المتاحة على المصدر.
 
-**ويندوز 10 و11 ‏(64 بت)** — [نزّل الإصدار 4.4.20](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.20)، وفك ضغط الملف كاملًا، ثم افتح **Vydrop.exe**. الصق الرابط واختر الصيغة والجودة ومجلد الحفظ. لإعداد إضافة المتصفح، افتح **الإعدادات ← الربط بالمتصفح** واختر متصفحك، ثم استخدم المسار الذي ينسخه التطبيق. [دليل الإضافة بالصور](https://ziadhassanein.github.io/Vydrop/ar/browser-extension-setup.html)
+**ويندوز 10 و11 ‏(64 بت)** — [نزّل الإصدار 4.4.21](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.21)، وفك ضغط الملف كاملًا، ثم افتح **Vydrop.exe**. الصق الرابط واختر الصيغة والجودة ومجلد الحفظ. لإعداد إضافة المتصفح، افتح **الإعدادات ← الربط بالمتصفح** واختر متصفحك، ثم استخدم المسار الذي ينسخه التطبيق. [دليل الإضافة بالصور](https://ziadhassanein.github.io/Vydrop/ar/browser-extension-setup.html)
 
 **أندرويد 10 أو أحدث** — [نزّل الإصدار التجريبي 1.0.0](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v1.0.0). اختر ARM64 لهواتف ARM بنظام 64 بت، أو Universal إذا لم تكن متأكدًا. اترك حماية Google Play مفعّلة وتوقّف إذا منعت التثبيت. شارك الرابط مع Vydrop، واختر فيديو أو صوتًا، وحدّد الجودة ثم اضغط **تنزيل**. ستجد الملف في مجلد `Downloads/Vydrop`.
 
@@ -205,7 +209,7 @@ See [LICENSE](https://github.com/ZiadHassanein/Vydrop/blob/main/LICENSE) for Vyd
 
 ## Contact us
 
-In Android 1.0.0, tap the envelope next to the update button. In Windows 4.4.21 Preview 2, open **Email** or **GitHub** in the footer and pick a destination.
+In Android 1.0.0, tap the envelope next to the update button. In Vydrop 4.4.21 for Windows, open **Email** or **GitHub** in the footer and pick a destination.
 
 | Email | GitHub |
 | --- | --- |
@@ -483,7 +487,7 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/arabic-regional-guide.html
 
 المقصود في الأمثلة جهاز Windows x64، أيا كانت التسمية المحلية:
 
-1. [نزّل حزمة Vydrop الرسمية](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip)، وفك الضغط، ثم افتح **Vydrop.exe** من المجلد المستخرج.
+1. [نزّل حزمة Vydrop الرسمية](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip)، وفك الضغط، ثم افتح **Vydrop.exe** من المجلد المستخرج.
 2. الصق رابط الفيديو نفسه. عنوان صفحة فيسبوك أو تيك توك الرئيسية لا يحدد مقطعًا بعينه. يعرض زر التنزيل حالة فحص الرابط حتى تظهر الخيارات المتاحة.
 3. اختر الفيديو أو الصوت، ثم الصيغة والجودة ومجلد الحفظ. اضغط **تنزيل** بعد المراجعة.
 4. لتنزيل عدة روابط استخدم **قائمة التنزيلات**، أو حدّد المقاطع المطلوبة من قائمة تشغيل. بعد الاكتمال تقدر تفتح مجلد الملف من النتيجة أو القائمة أو التنزيلات الأخيرة.
@@ -546,9 +550,9 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/browser-extension-setup.html
 
 ## الشرح بالصور: جهّز التطبيق
 
-تُظهر لقطات Chrome الإضافة 1.3.5. تستخدم الإضافة المرفقة 1.5.15 خطوات الإعداد نفسها؛ تأكد من ظهور الإصدار الجديد بعد تحميلها أو إعادة تحميلها.
+تُظهر لقطات Chrome الإضافة 1.3.5. تستخدم الإضافة المرفقة 1.5.16 خطوات الإعداد نفسها؛ تأكد من ظهور الإصدار الجديد بعد تحميلها أو إعادة تحميلها.
 
-نزّل [أحدث إصدار رسمي](https://github.com/ZiadHassanein/Vydrop/releases/latest) وفكّ الضغط في مجلد دائم قابل للكتابة. تتضمن حزمة **Vydrop 4.4.20** إضافة **1.5.15**. افتح **Vydrop.exe** واحتفظ بمجلد **Browser** بجانبه. الصور أمثلة لإصدارات أقدم؛ عند تحميل الإضافة استخدم المسار الثابت الذي نسخه إعداد Vydrop.
+نزّل [أحدث إصدار رسمي](https://github.com/ZiadHassanein/Vydrop/releases/latest) وفكّ الضغط في مجلد دائم قابل للكتابة. تتضمن حزمة **Vydrop 4.4.21** إضافة **1.5.16**. افتح **Vydrop.exe** واحتفظ بمجلد **Browser** بجانبه. الصور أمثلة لإصدارات أقدم؛ عند تحميل الإضافة استخدم المسار الثابت الذي نسخه إعداد Vydrop.
 
 ![مجلد Vydrop بعد فك الضغط، وفيه Browser وVydrop.exe](https://ziadhassanein.github.io/Vydrop/images/extension/screenshots/01-extracted-app.png)
 
@@ -556,7 +560,7 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/browser-extension-setup.html
 
 افتح **الإعدادات ← الربط بالمتصفح** من شريط التنقل العلوي.
 
-في Vydrop 4.4.20 افتح **الربط بالمتصفح** من الإعدادات في الشريط العلوي، واختر متصفحك، ثم اضغط **إعداد Chrome** أو **إعداد Edge** أو **إعداد Firefox**. يربط الزر التطبيق وينسخ مسار الإضافة المناسب ويفتح صفحة إعداد المتصفح. الصق المسار المنسوخ عندما يطلب المتصفح اختيار الإضافة، ثم حدّث صفحة الفيديو بعد إكمال التحميل.
+في Vydrop 4.4.21 افتح **الربط بالمتصفح** من الإعدادات في الشريط العلوي، واختر متصفحك، ثم اضغط **إعداد Chrome** أو **إعداد Edge** أو **إعداد Firefox**. يربط الزر التطبيق وينسخ مسار الإضافة المناسب ويفتح صفحة إعداد المتصفح. الصق المسار المنسوخ عندما يطلب المتصفح اختيار الإضافة، ثم حدّث صفحة الفيديو بعد إكمال التحميل.
 
 ![نافذة إعداد Vydrop الأصلية مع اختيار المتصفح وزر Set up Chrome وحالة الاتصال](https://ziadhassanein.github.io/Vydrop/images/screenshots/guided-setup-ar.png)
 
@@ -600,7 +604,7 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/browser-extension-setup.html
 
 ### تأكد من تشغيل الإضافة
 
-تأكد من ظهور بطاقة **Vydrop 1.5.15** وأن مفتاحها مفعّل. من **Details → Site access** اسمح بالوصول للمواقع المطلوبة؛ خيار **On all sites** يتيح الاكتشاف على المواقع المدعومة. يمكنك تثبيت زر الإضافة في شريط المتصفح إن رغبت.
+تأكد من ظهور بطاقة **Vydrop 1.5.16** وأن مفتاحها مفعّل. من **Details → Site access** اسمح بالوصول للمواقع المطلوبة؛ خيار **On all sites** يتيح الاكتشاف على المواقع المدعومة. يمكنك تثبيت زر الإضافة في شريط المتصفح إن رغبت.
 
 ![بطاقة إضافة Vydrop 1.3.5 ومفتاح تشغيلها مفعّل](https://ziadhassanein.github.io/Vydrop/images/extension/screenshots/06-vydrop-extension-enabled.png)
 
@@ -662,7 +666,7 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/browser-extension-setup.html
 
 اقرأ [سياسة خصوصية إضافة المتصفح (بالإنجليزية)](https://ziadhassanein.github.io/Vydrop/browser-extension-privacy.html) لمعرفة المعلومات المستخدمة، وما يُنقل إلى التطبيق المحلي، وكيف تُحفظ البيانات.
 
-تتضمن الإضافة 1.5.15 إصلاح تنزيل فيديو Reddit المحدد مع الصوت. وتتعرف على فيديو منشورات LinkedIn من الخلاصة عبر مرجع التضمين العام الخاص بالمنشور نفسه، مع مطابقة صورة الفيديو. بعد تحديث التطبيق تُعاد الإضافة تلقائيًا من الإصدار 1.5.7؛ حدّث صفحات الفيديو المفتوحة. تحتاج الإصدارات الأقدم إلى إعادة تحميل واحدة لتفعيل الميزة.
+تتضمن الإضافة 1.5.16 إصلاح تنزيل فيديو Reddit المحدد مع الصوت. وتتعرف على فيديو منشورات LinkedIn من الخلاصة عبر مرجع التضمين العام الخاص بالمنشور نفسه، مع مطابقة صورة الفيديو. بعد تحديث التطبيق تُعاد الإضافة تلقائيًا من الإصدار 1.5.7؛ حدّث صفحات الفيديو المفتوحة. تحتاج الإصدارات الأقدم إلى إعادة تحميل واحدة لتفعيل الميزة.
 
 ## تحديث الإضافة تلقائيًا
 
@@ -672,7 +676,7 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/browser-extension-setup.html
 
 **إذا بقي إصدار الإضافة قديمًا بعد إعادة التحميل:** يقرأ المتصفح المجلد الذي اخترته سابقًا. افتح في Vydrop **الربط بالمتصفح ← Chrome أو Edge ← إعداد**، ثم اختر **Load unpacked** وحدد **المجلد المنسوخ** مرة واحدة. يستخدم الإعداد الجديد المسار الثابت `%LocalAppData%\YouTubeDownloader\BrowserCompanion\Current\chromium`، ويستخدم Firefox الملف `Current\firefox\manifest.json`. لا يتغير هذا المجلد عند نقل التطبيق أو تحديثه. يظل مجلد Browser موجودًا في ZIP، لكن يُفضَّل المجلد الذي يديره التطبيق للتحديثات التالية.
 
-تُبلغ الإضافة **1.5.15** عن إصدارها المحمَّل لكل متصفح عند استخدام إجراء صريح في الإضافة. يعرض الإعداد الإصدار القديم أو يوضح أن الإصدار لم يُؤكَّد، ولا يعتبر الملفات الموجودة على القرص دليلًا على إصدار المتصفح المحمَّل.
+تُبلغ الإضافة **1.5.16** عن إصدارها المحمَّل لكل متصفح عند استخدام إجراء صريح في الإضافة. يعرض الإعداد الإصدار القديم أو يوضح أن الإصدار لم يُؤكَّد، ولا يعتبر الملفات الموجودة على القرص دليلًا على إصدار المتصفح المحمَّل.
 
 يحذف التحديث الناجح نصوص الإضافة التي لم تعد مستخدمة وملفات تجهيز التحديث المكتمل بعد انتهاء المساعد. تبقى الإعدادات وقائمة التنزيلات والسجل والتنزيلات الجزئية والفيديوهات محفوظة، وتُحتفَظ بملفات الاستعادة غير المكتملة.
 
@@ -745,13 +749,13 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/download.html
 
 ## ويندوز 10 أو 11 بمعمارية x64 · الإصدار المستقر
 
-[تنزيل Vydrop 4.4.20 — ملف ZIP الكامل](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip) · [ملاحظات الإصدار](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.20)
+[تنزيل Vydrop 4.4.21 — ملف ZIP الكامل](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip) · [ملاحظات الإصدار](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.21)
 
-لتجربة «تواصل معنا» وإصلاحات التنزيل والاسترداد، [نزّل النسخة التجريبية لويندوز 4.4.21 Preview 2](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.21-preview.2). فكّ الضغط في مجلد مستقل. لهذه النسخة إعدادات وقائمة تنزيلات منفصلة، ويظل التحديث داخل النسخة المستقرة مخصّصًا للإصدارات المستقرة.
+يحمل الإصدار 4.4.21 شعار أندرويد نفسه بشريط أحمر على شكل حرف V في ويندوز وChrome وEdge وFirefox. ويضيف قوائم «تواصل معنا» ويعالج مشكلات التنزيلات الناقصة وتشغيل التطبيق بعد انقطاع تحديث الإضافة.
 
 يحتوي ZIP على **Vydrop.exe** ومجلدَي **Browser/chromium** و**Browser/firefox**. فكّ ضغط الملف كاملًا قبل تشغيل البرنامج.
 
-تتضمن الحزمة إضافة المتصفح **1.5.15** مع إصلاحات لمشغّل Reddit وصيغ مقاطع Twitch وروابط Dailymotion. تُعاد الإضافة تلقائيًا عند التحديث من الإصدار 1.5.7 أو أحدث. حدّث صفحات الفيديو المفتوحة بعدها.
+تتضمن الحزمة إضافة المتصفح **1.5.16**. تُعاد الإضافة تلقائيًا عند التحديث من الإصدار 1.5.7 أو أحدث. حدّث صفحات الفيديو المفتوحة بعدها.
 
 ## شغّل البرنامج بعد فك الضغط
 
@@ -767,7 +771,7 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/download.html
 | المطلوب | التفاصيل |
 | --- | --- |
 | نظام التشغيل | Windows 10 أو Windows 11 بمعمارية x64 |
-| النسخة المحمولة | `Vydrop-v4.4.20-win-x64.zip`؛ فكّ المجلد كاملًا |
+| النسخة المحمولة | `Vydrop-v4.4.21-win-x64.zip`؛ فكّ المجلد كاملًا |
 | بيئة .NET | مضمّنة؛ لا تحتاج تثبيتًا منفصلًا |
 | أدوات الوسائط | تُجهّز الأدوات الناقصة عند الحاجة؛ الاستخدام الأول يحتاج اتصالًا بالإنترنت |
 | إضافة المتصفح | اختيارية لـChrome وEdge وFirefox، داخل مجلد **Browser** المرفق |
@@ -794,7 +798,7 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/download.html
 [حفظ صوت يوتيوب بصيغة MP3](https://ziadhassanein.github.io/Vydrop/ar/youtube-to-mp3-windows.html) · [تنزيل قائمة تشغيل](https://ziadhassanein.github.io/Vydrop/ar/download-youtube-playlist-windows.html) · [حفظ الترجمة](https://ziadhassanein.github.io/Vydrop/ar/youtube-subtitles-srt.html) · [عن Vydrop](https://ziadhassanein.github.io/Vydrop/ar/about.html)
 
 شاشة إضافة تنزيل على ويندوز مع رابط تجريبي وخيارات الصيغة والجودة
-اختيار الصيغة والجودة ومجلد الحفظ في Vydrop 4.4.20 على ويندوز باستخدام مثال توضيحي.
+اختيار الصيغة والجودة ومجلد الحفظ في Vydrop على ويندوز باستخدام مثال توضيحي.
 
 ## تحديث الإضافة تلقائيًا
 
@@ -804,7 +808,7 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/download.html
 
 **إذا بقي إصدار الإضافة قديمًا بعد إعادة التحميل:** يقرأ المتصفح المجلد الذي اخترته سابقًا. افتح في Vydrop **الربط بالمتصفح ← Chrome أو Edge ← إعداد**، ثم اختر **Load unpacked** وحدد **المجلد المنسوخ** مرة واحدة. يستخدم الإعداد الجديد المسار الثابت `%LocalAppData%\YouTubeDownloader\BrowserCompanion\Current\chromium`، ويستخدم Firefox الملف `Current\firefox\manifest.json`. لا يتغير هذا المجلد عند نقل التطبيق أو تحديثه. يظل مجلد Browser موجودًا في ZIP، لكن يُفضَّل المجلد الذي يديره التطبيق للتحديثات التالية.
 
-تُبلغ الإضافة **1.5.15** عن إصدارها المحمَّل لكل متصفح عند استخدام إجراء صريح في الإضافة. يعرض الإعداد الإصدار القديم أو يوضح أن الإصدار لم يُؤكَّد، ولا يعتبر الملفات الموجودة على القرص دليلًا على إصدار المتصفح المحمَّل.
+تُبلغ الإضافة **1.5.16** عن إصدارها المحمَّل لكل متصفح عند استخدام إجراء صريح في الإضافة. يعرض الإعداد الإصدار القديم أو يوضح أن الإصدار لم يُؤكَّد، ولا يعتبر الملفات الموجودة على القرص دليلًا على إصدار المتصفح المحمَّل.
 
 يحذف التحديث الناجح نصوص الإضافة التي لم تعد مستخدمة وملفات تجهيز التحديث المكتمل بعد انتهاء المساعد. تبقى الإعدادات وقائمة التنزيلات والسجل والتنزيلات الجزئية والفيديوهات محفوظة، وتُحتفَظ بملفات الاستعادة غير المكتملة.
 
@@ -818,10 +822,10 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/
 
 يستخدم [المشروع مفتوح المصدر](https://github.com/ZiadHassanein/Vydrop) أداة yt-dlp لدعم مواقع منها يوتيوب وتيك توك وفيسبوك وVimeo. تختلف الصيغ المتاحة حسب المصدر. نزّل فقط ما تملك إذنًا بحفظه.
 
-  [تنزيل لويندوز Windows 10/11 x64 · v4.4.20 · ZIP](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip)
+  [تنزيل لويندوز Windows 10/11 x64 · v4.4.21 · ZIP](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip)
   [إجمالي تنزيلات إصدارات GitHub](https://github.com/ZiadHassanein/Vydrop/releases)
 
-فكّ ضغط ملف ZIP كاملًا قبل تشغيل **Vydrop.exe**. احتفظ بمجلد **Browser** إذا أردت استخدام إضافة Chromium أو Firefox بالإصدار 1.5.15. [دليل التشغيل والتحديث لويندوز](https://ziadhassanein.github.io/Vydrop/ar/download.html#windows)
+فكّ ضغط ملف ZIP كاملًا قبل تشغيل **Vydrop.exe**. احتفظ بمجلد **Browser** إذا أردت استخدام إضافة Chromium أو Firefox بالإصدار 1.5.16. [دليل التشغيل والتحديث لويندوز](https://ziadhassanein.github.io/Vydrop/ar/download.html#windows)
 
 ## أندرويد 10 أو أحدث
 
@@ -833,17 +837,17 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/
 
 ## مزايا إصدار ويندوز
 
-**Vydrop (سابقًا ViFree وYouTube Downloader)** برنامج مجاني ومفتوح المصدر بترخيص MIT لتنزيل الفيديو والصوت على Windows 10/11 x64. الإصدار **4.4.20** يستخدم yt-dlp للصفحات العامة في أكثر من ١٠٠٠ موقع مدعوم، منها YouTube وTikTok وFacebook وVimeo وX/Twitter وReddit وDailymotion ومقاطع Twitch، إضافة إلى روابط MP4 وMP3 المباشرة. صيغ الفيديو: MP4 وMKV وWebM. صيغ الصوت: MP3 وM4A وOpus وWAV وFLAC. يدعم القوائم وقائمة التنزيلات وترجمة SRT/VTT وإضافة متصفح اختيارية والعربية والإنجليزية. لا يدعم المحتوى الخاص أو الذي يتطلب تسجيل الدخول أو المحمي بتقنية DRM. تُحفظ الإعدادات والسجل والأدوات محليًا في `%LocalAppData%\YouTubeDownloader`، والتنزيلات في المجلد الذي تختاره، دون جمع بيانات استخدام.
+**Vydrop (سابقًا ViFree وYouTube Downloader)** برنامج مجاني ومفتوح المصدر بترخيص MIT لتنزيل الفيديو والصوت على Windows 10/11 x64. الإصدار **4.4.21** يستخدم yt-dlp للصفحات العامة في أكثر من ١٠٠٠ موقع مدعوم، منها YouTube وTikTok وFacebook وVimeo وX/Twitter وReddit وDailymotion ومقاطع Twitch، إضافة إلى روابط MP4 وMP3 المباشرة. صيغ الفيديو: MP4 وMKV وWebM. صيغ الصوت: MP3 وM4A وOpus وWAV وFLAC. يدعم القوائم وقائمة التنزيلات وترجمة SRT/VTT وإضافة متصفح اختيارية والعربية والإنجليزية. لا يدعم المحتوى الخاص أو الذي يتطلب تسجيل الدخول أو المحمي بتقنية DRM. تُحفظ الإعدادات والسجل والأدوات محليًا في `%LocalAppData%\YouTubeDownloader`، والتنزيلات في المجلد الذي تختاره، دون جمع بيانات استخدام.
 
 المكتبة على ويندوز مع الملفات المكتملة والبحث وتفاصيل الملف المحدد
 
-واجهة Vydrop 4.4.20 على ويندوز مع أمثلة للتنزيلات.
+واجهة Vydrop على ويندوز مع أمثلة للتنزيلات.
 
 تحتوي **المكتبة** على ملفات الفيديو والصوت المكتملة. وتجمع **قائمة التنزيلات** المهام المنتظرة والجارية والمتوقفة مؤقتًا والفاشلة، مع بحث مستقل ومرشحات للحالة وأزرار البدء والإيقاف المؤقت. عند بدء تنزيل تُفتح القائمة ويُحدَّد الملف الجاري، ثم يظهر في المكتبة بعد اكتماله. تفتح **إضافة تنزيل** والإعدادات والسجل داخل مساحة العمل نفسها.
 
 قائمة التنزيلات على ويندوز مع مرشحات الحالة وتفاصيل الملف
 
-أمثلة للتنزيلات في إصدار ويندوز 4.4.20. استخدم مرشحات الحالة للعثور على التنزيلات غير المكتملة.
+أمثلة للتنزيلات في إصدار ويندوز. استخدم مرشحات الحالة للعثور على التنزيلات غير المكتملة.
 
 في **إضافة للقائمة** تظهر الصيغ والجودة المتاحة لكل رابط تلقائياً. يمكنك اختيار الفيديو أو الصوت وإعدادات الحفظ لكل رابط على حدة، دون زر منفصل لفحص الصيغ.
 
@@ -1187,7 +1191,7 @@ Comoros
 
 ## Start with a precise public video link
 
-Download the [official Windows package](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip), extract the ZIP and open Vydrop.exe. Paste the video's own link, wait for checking inside the Download button, then choose output, quality and destination. A Facebook or TikTok homepage does not identify a specific video.
+Download the [official Windows package](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip), extract the ZIP and open Vydrop.exe. Paste the video's own link, wait for checking inside the Download button, then choose output, quality and destination. A Facebook or TikTok homepage does not identify a specific video.
 
 The optional [Chrome, Edge and Firefox companion](https://ziadhassanein.github.io/Vydrop/browser-extension-setup.html) can resolve a detected playing video and send its link to the app. It does not import browser accounts or cookies. You review the result and start the download yourself. Player structure, site changes and public access can still prevent a particular download.
 
@@ -1207,9 +1211,9 @@ Source: https://ziadhassanein.github.io/Vydrop/browser-extension-setup.html
 
 Use the optional companion to send the video you are watching to the desktop app, then review it before downloading. Setup is free. You can also paste a link directly into the app.
 
-**Use the matching package:** [Vydrop 4.4.20 for Windows](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip) includes companion **Vydrop 1.5.15**. Open **Vydrop.exe** and use its included **Browser** folder. Open the app once to register its connection automatically, then load or reload the matching companion.
+**Use the matching package:** [Vydrop 4.4.21 for Windows](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip) includes companion **Vydrop 1.5.16**. Open **Vydrop.exe** and use its included **Browser** folder. Open the app once to register its connection automatically, then load or reload the matching companion.
 
-**Reddit and LinkedIn:** companion 1.5.15 uses the selected Reddit main video's public playlist, including audio. On newer LinkedIn feed cards it reads that card's own post menu and matches its public embed media to the selected video image. Protected or unavailable streams still cannot be downloaded.
+**Reddit and LinkedIn:** companion 1.5.16 uses the selected Reddit main video's public playlist, including audio. On newer LinkedIn feed cards it reads that card's own post menu and matches its public embed media to the selected video image. Protected or unavailable streams still cannot be downloaded.
 
 [Published downloads](https://github.com/ZiadHassanein/Vydrop/releases/latest) · [Chrome](https://ziadhassanein.github.io/Vydrop/browser-extension-setup.html#chrome) · [Edge](https://ziadhassanein.github.io/Vydrop/browser-extension-setup.html#edge) · [Firefox](https://ziadhassanein.github.io/Vydrop/browser-extension-setup.html#firefox) · [Troubleshooting](https://ziadhassanein.github.io/Vydrop/browser-extension-setup.html#troubleshooting) · [العربية](https://ziadhassanein.github.io/Vydrop/browser-extension-setup.html#arabic)
 
@@ -1247,7 +1251,7 @@ The native app setup, Chrome and video-to-app steps below use **real screenshots
 
 ## 1. Extract and keep the app folder
 
-The Chrome screenshots show companion 1.3.5. The included 1.5.15 companion uses the same setup controls; confirm the new version after loading or reloading it.
+The Chrome screenshots show companion 1.3.5. The included 1.5.16 companion uses the same setup controls; confirm the new version after loading or reloading it.
 
 Extract the app ZIP into a permanent writable folder, such as **Documents\Vydrop**. Open **Vydrop.exe** from that folder and keep **Browser** beside it. Keep the extracted files after setup.
 
@@ -1257,7 +1261,7 @@ Keep Browser beside Vydrop.exe in the extracted app folder. The drive and folder
 
 ## 2. Connect the app and choose your browser
 
-In Vydrop 4.4.20, open **Settings → Browser integration** from the top navigation, choose your browser, then select **Set up**. The app registers its connection automatically. Set up copies the fixed extension folder path and opens the browser’s setup page. Paste the copied path when the browser asks for the extension folder. After loading the companion, refresh your video page.
+In Vydrop 4.4.21, open **Settings → Browser integration** from the top navigation, choose your browser, then select **Set up**. The app registers its connection automatically. Set up copies the fixed extension folder path and opens the browser’s setup page. Paste the copied path when the browser asks for the extension folder. After loading the companion, refresh your video page.
 
 ![Native Vydrop setup window with browser selection, Set up Chrome and connection status](https://ziadhassanein.github.io/Vydrop/images/screenshots/guided-setup-en.png)
 
@@ -1303,7 +1307,7 @@ In this dialog, replace the outer app-folder path shown with the full Browser\ch
 
 ### Check that Vydrop is enabled
 
-Look for the **Vydrop 1.5.15** card and keep its switch on. In **Details → Site access**, allow your desired websites; **On all sites** enables detection across supported sites. Optionally pin the companion from Chrome's Extensions menu.
+Look for the **Vydrop 1.5.16** card and keep its switch on. In **Details → Site access**, allow your desired websites; **On all sites** enables detection across supported sites. Optionally pin the companion from Chrome's Extensions menu.
 
 ![Vydrop 1.3.5 extension card with its switch enabled](https://ziadhassanein.github.io/Vydrop/images/extension/screenshots/06-vydrop-extension-enabled.png)
 
@@ -1375,7 +1379,7 @@ The companion locates visible players and sends a public link after your click. 
 
 ## تفعيل الإضافة بالعربية
 
-الإضافة اختيارية ومجانية. شرح إعداد التطبيق وChrome وإرسال الفيديو أعلاه يستخدم لقطات حقيقية، بينما صور Edge وFirefox رسومات توضيحية. يتضمن إصدار **Vydrop 4.4.20** إضافة **Vydrop 1.5.15**. فكّ ضغط حزمة البرنامج وافتح **Vydrop.exe**. [افتح الشرح العربي الكامل بالصور](https://ziadhassanein.github.io/Vydrop/ar/browser-extension-setup.html).
+الإضافة اختيارية ومجانية. شرح إعداد التطبيق وChrome وإرسال الفيديو أعلاه يستخدم لقطات حقيقية، بينما صور Edge وFirefox رسومات توضيحية. يتضمن إصدار **Vydrop 4.4.21** إضافة **Vydrop 1.5.16**. فكّ ضغط حزمة البرنامج وافتح **Vydrop.exe**. [افتح الشرح العربي الكامل بالصور](https://ziadhassanein.github.io/Vydrop/ar/browser-extension-setup.html).
 
 1. **فك الضغط:** احتفظ بمجلد البرنامج في مكان دائم، وبمجلد **Browser** بجوار الملف التنفيذي.
 2. **افتح الربط بالمتصفح:** من الإعدادات في الشريط العلوي، اختر متصفحك ثم **إعداد**.
@@ -1395,7 +1399,7 @@ Companion **1.5.7 or later reloads automatically** after app updates, usually wi
 
 **If Reload still shows an old extension version:** Chrome is reading its previously selected folder. In Vydrop, open **Settings → Browser integration → Chrome/Edge → Set up**, choose **Load unpacked** in that browser, and select the **copied folder** once. New setup uses `%LocalAppData%\YouTubeDownloader\BrowserCompanion\Current\chromium`; Firefox uses `Current\firefox\manifest.json`. This folder stays fixed across app moves and updates. Loading the old ZIP’s folder again will keep that old copy. The bundled `Browser` folder remains included, but the app-managed folder is recommended for ongoing updates.
 
-Companion **1.5.15** reports its loaded version separately for Chrome, Edge and Firefox when an explicit browser action checks the app connection. Setup shows a reported old version or an unconfirmed version honestly; it does not treat files on disk as proof of what the browser loaded. Older hosts retain their original health-message format.
+Companion **1.5.16** reports its loaded version separately for Chrome, Edge and Firefox when an explicit browser action checks the app connection. Setup shows a reported old version or an unconfirmed version honestly; it does not treat files on disk as proof of what the browser loaded. Older hosts retain their original health-message format.
 
 Successful updates remove retired media-discovery scripts and clean completed updater staging after the updater helper exits. Settings, queue, history, partial downloads and saved videos retain their existing locations. Unfinished recovery and running updater helpers are kept.
 
@@ -1405,9 +1409,9 @@ Source: https://ziadhassanein.github.io/Vydrop/de/
 
 # Vydrop: Videos und Audio unter Windows herunterladen
 
-[Vydrop für Windows herunterladen](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip) · Windows 10/11 x64 · v4.4.20
+[Vydrop für Windows herunterladen](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip) · Windows 10/11 x64 · v4.4.21
 
-Vydrop 4.4.20 von Ziad Hassanein ist ein kostenloser, quelloffener Downloader für öffentliche Videos und Audio. Die Windows-App verwendet yt-dlp und unterstützt unter anderem YouTube, TikTok, Facebook und Vimeo, sofern ein geeigneter öffentlicher Stream verfügbar ist.
+Vydrop 4.4.21 von Ziad Hassanein ist ein kostenloser, quelloffener Downloader für öffentliche Videos und Audio. Die Windows-App verwendet yt-dlp und unterstützt unter anderem YouTube, TikTok, Facebook und Vimeo, sofern ein geeigneter öffentlicher Stream verfügbar ist.
 
 ## Die Windows-App starten
 
@@ -1435,7 +1439,7 @@ Eine höhere Bitrate erzeugt keine zusätzlichen Quelldetails. Bei unbekannten A
 
 ## Chrome, Edge und Firefox verbinden
 
-Öffnen Sie in Vydrop **Settings → Browser integration → choose your browser → Set up**. Installieren Sie anschließend die mitgelieferte Erweiterung 1.5.15:
+Öffnen Sie in Vydrop **Settings → Browser integration → choose your browser → Set up**. Installieren Sie anschließend die mitgelieferte Erweiterung 1.5.16:
 
 - **Chrome:** Öffnen Sie chrome://extensions, aktivieren Sie den Entwicklermodus und laden Sie den entpackten Ordner **Browser/chromium**.
 - **Edge:** Öffnen Sie edge://extensions und laden Sie nach Aktivierung des Entwicklermodus denselben Ordner.
@@ -1532,13 +1536,13 @@ Share a public link with **Vydrop** or paste it in **Add**. Select **Video** and
 
 ## Windows 10 or 11 · x64 stable release
 
-[Download Vydrop 4.4.20 — Complete ZIP](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip) · [Release notes](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.20)
+[Download Vydrop 4.4.21 — Complete ZIP](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip) · [Release notes](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.21)
 
-To try **Contact us** and the new download and recovery fixes, [download Windows 4.4.21 Preview 2](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.21-preview.2). Extract it into a separate folder. It has its own settings and queue. The regular in-app updater stays on the stable channel.
+Version 4.4.21 brings the red ribbon V from Android to Windows, Chrome, Edge and Firefox. It also adds **Contact us** menus and fixes problems with incomplete downloads and startup after an interrupted extension update.
 
 The ZIP contains **Vydrop.exe**, **Browser/chromium** and **Browser/firefox**. Extract the entire archive before opening the app.
 
-The complete ZIP includes companion **1.5.15** and the latest Reddit player, Twitch clip-format and Dailymotion link fixes. Companion **1.5.7 or later reloads automatically** after app updates, usually within a minute while idle. It waits for active browser actions and verifies the complete local bundle first. If upgrading from companion **1.5.6 or earlier, reload once** to activate this feature. Refresh open video tabs afterward; their playback is never interrupted by an automatic page refresh. Keep the loaded companion in the app-managed folder. Firefox temporary add-ons still need loading again after a browser restart.
+The ZIP includes browser companion **1.5.16**. Companion **1.5.7 or later reloads automatically** after app updates, usually within a minute while idle. It waits for active browser actions and verifies the complete local bundle first. If upgrading from companion **1.5.6 or earlier, reload once** to activate this feature. Refresh open video tabs afterward; their playback is never interrupted by an automatic page refresh. Keep the loaded companion in the app-managed folder. Firefox temporary add-ons still need loading again after a browser restart.
 
 ## Run the extracted app
 
@@ -1554,7 +1558,7 @@ The companion opens a format and quality menu. Confirm Download to start the cho
 | Item | What you need |
 | --- | --- |
 | Operating system | Windows 10 or Windows 11, x64 |
-| Portable app | `Vydrop-v4.4.20-win-x64.zip`; extract the complete folder |
+| Portable app | `Vydrop-v4.4.21-win-x64.zip`; extract the complete folder |
 | .NET | Included in the package; no separate runtime installation |
 | Media tools | Missing tools are prepared when needed; first use needs an internet connection |
 | Browser companion | Optional Chrome, Edge or Firefox companion, inside the app's **Browser** folder |
@@ -1581,13 +1585,13 @@ Settings and recent-file history use `%LocalAppData%\YouTubeDownloader` for comp
 [Save YouTube audio as MP3](https://ziadhassanein.github.io/Vydrop/youtube-to-mp3-windows.html) · [Download playlist entries](https://ziadhassanein.github.io/Vydrop/download-youtube-playlist-windows.html) · [Save subtitles](https://ziadhassanein.github.io/Vydrop/youtube-subtitles-srt.html) · [About Vydrop](https://ziadhassanein.github.io/Vydrop/about.html)
 
 Windows Add download screen with a sample link and format and quality controls
-Choose the output format, quality and save folder in Vydrop 4.4.20 for Windows. This example uses sample media.
+Choose the output format, quality and save folder in Vydrop for Windows. This example uses sample media.
 
 ## Fixed extension folder and update cleanup
 
 **If Reload still shows an old extension version:** Chrome is reading its previously selected folder. In Vydrop, open **Settings → Browser integration → Chrome/Edge → Set up**, choose **Load unpacked** in that browser, and select the **copied folder** once. New setup uses `%LocalAppData%\YouTubeDownloader\BrowserCompanion\Current\chromium`; Firefox uses `Current\firefox\manifest.json`. This folder stays fixed across app moves and updates. Loading the old ZIP’s folder again will keep that old copy. The bundled `Browser` folder remains included, but the app-managed folder is recommended for ongoing updates.
 
-Companion **1.5.15** reports its loaded version separately for Chrome, Edge and Firefox when an explicit browser action checks the app connection. Setup shows a reported old version or an unconfirmed version honestly; it does not treat files on disk as proof of what the browser loaded. Older hosts retain their original health-message format.
+Companion **1.5.16** reports its loaded version separately for Chrome, Edge and Firefox when an explicit browser action checks the app connection. Setup shows a reported old version or an unconfirmed version honestly; it does not treat files on disk as proof of what the browser loaded. Older hosts retain their original health-message format.
 
 Successful updates remove retired media-discovery scripts and clean completed updater staging after the updater helper exits. Settings, queue, history, partial downloads and saved videos retain their existing locations. Unfinished recovery and running updater helpers are kept.
 
@@ -1597,9 +1601,9 @@ Source: https://ziadhassanein.github.io/Vydrop/en-us/
 
 # Vydrop: a free video downloader for Windows
 
-[Download Vydrop for Windows](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip) · Windows 10/11 x64 · v4.4.20
+[Download Vydrop for Windows](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip) · Windows 10/11 x64 · v4.4.21
 
-Vydrop 4.4.20 is a free, open-source video and audio downloader by Ziad Hassanein. This guide uses US English. The desktop app runs on Windows 10 or 11, x64, and its interface supports English and Arabic. The same official download is used worldwide.
+Vydrop 4.4.21 is a free, open-source video and audio downloader by Ziad Hassanein. This guide uses US English. The desktop app runs on Windows 10 or 11, x64, and its interface supports English and Arabic. The same official download is used worldwide.
 
 ## Get the portable Windows app
 
@@ -1627,7 +1631,7 @@ A larger bitrate does not recover detail missing from the source. WAV and FLAC d
 
 ## Use Chrome, Edge or Firefox
 
-In Vydrop, open **Settings → Browser integration → choose your browser → Set up**. Then install the included companion 1.5.15:
+In Vydrop, open **Settings → Browser integration → choose your browser → Set up**. Then install the included companion 1.5.16:
 
 - **Chrome:** open chrome://extensions, enable Developer mode, then load the extracted **Browser/chromium** folder.
 - **Edge:** open edge://extensions, enable Developer mode, then load **Browser/chromium**.
@@ -1673,9 +1677,9 @@ Source: https://ziadhassanein.github.io/Vydrop/es/
 
 # Vydrop: descargar vídeos y audio en Windows
 
-[Descargar Vydrop para Windows](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip) · Windows 10/11 x64 · v4.4.20
+[Descargar Vydrop para Windows](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip) · Windows 10/11 x64 · v4.4.21
 
-Vydrop 4.4.20, de Ziad Hassanein, es un programa gratuito y de código abierto para guardar vídeos públicos y audio. Usa yt-dlp para sitios compatibles, como YouTube, TikTok, Facebook o Vimeo. La descarga depende del acceso público al vídeo y de los formatos que facilite la fuente.
+Vydrop 4.4.21, de Ziad Hassanein, es un programa gratuito y de código abierto para guardar vídeos públicos y audio. Usa yt-dlp para sitios compatibles, como YouTube, TikTok, Facebook o Vimeo. La descarga depende del acceso público al vídeo y de los formatos que facilite la fuente.
 
 ## Abrir el programa en Windows
 
@@ -1703,7 +1707,7 @@ Un bitrate mayor no recupera detalles que no existen en la fuente. El programa u
 
 ## Activar la extensión en el navegador
 
-En Vydrop, abre **Settings → Browser integration → choose your browser → Set up**. Después instala la extensión 1.5.15 incluida en la carpeta **Browser** del ZIP extraído:
+En Vydrop, abre **Settings → Browser integration → choose your browser → Set up**. Después instala la extensión 1.5.16 incluida en la carpeta **Browser** del ZIP extraído:
 
 - **Chrome:** abre chrome://extensions, activa el modo de desarrollador y carga la carpeta **Browser/chromium** sin comprimir.
 - **Edge:** abre edge://extensions, activa el modo de desarrollador y carga la misma carpeta.
@@ -1737,9 +1741,9 @@ Source: https://ziadhassanein.github.io/Vydrop/fr/
 
 # Vydrop : télécharger des vidéos et de l’audio sur Windows
 
-[Télécharger Vydrop pour Windows](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip) · Windows 10/11 x64 · v4.4.20
+[Télécharger Vydrop pour Windows](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip) · Windows 10/11 x64 · v4.4.21
 
-Vydrop 4.4.20 est un logiciel libre et gratuit de Ziad Hassanein pour enregistrer des vidéos publiques et leur audio sur Windows 10 ou 11 x64. Il prend en charge YouTube, TikTok, Facebook, Vimeo et d’autres sites compatibles avec yt-dlp. Le téléchargement dépend de l’accès au média et des formats disponibles.
+Vydrop 4.4.21 est un logiciel libre et gratuit de Ziad Hassanein pour enregistrer des vidéos publiques et leur audio sur Windows 10 ou 11 x64. Il prend en charge YouTube, TikTok, Facebook, Vimeo et d’autres sites compatibles avec yt-dlp. Le téléchargement dépend de l’accès au média et des formats disponibles.
 
 ## Installer et lancer Vydrop
 
@@ -1767,7 +1771,7 @@ Un débit élevé ne rétablit pas les détails perdus dans le son d’origine. 
 
 ## Configurer l’extension du navigateur
 
-Dans Vydrop, ouvrez **Settings → Browser integration → choose your browser → Set up**. Installez ensuite l’extension 1.5.15 incluse dans le dossier **Browser** de l’archive décompressée :
+Dans Vydrop, ouvrez **Settings → Browser integration → choose your browser → Set up**. Installez ensuite l’extension 1.5.16 incluse dans le dossier **Browser** de l’archive décompressée :
 
 - **Chrome :** ouvrez chrome://extensions, activez le mode développeur et chargez le dossier **Browser/chromium**.
 - **Edge :** ouvrez edge://extensions et chargez le même dossier après avoir activé le mode développeur.
@@ -1805,10 +1809,10 @@ Source: https://ziadhassanein.github.io/Vydrop/
 
 The [open-source project](https://github.com/ZiadHassanein/Vydrop) uses yt-dlp for sites including YouTube, TikTok, Facebook and Vimeo. Available formats depend on the source. Only save media you have permission to download.
 
-  [Download for Windows Windows 10/11 x64 · v4.4.20 · ZIP](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip)
+  [Download for Windows Windows 10/11 x64 · v4.4.21 · ZIP](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip)
   [Total GitHub release downloads](https://github.com/ZiadHassanein/Vydrop/releases)
 
-Extract the complete ZIP before opening **Vydrop.exe**. Keep the **Browser** folder for the optional Chromium and Firefox companion 1.5.15. [Windows installation and updates](https://ziadhassanein.github.io/Vydrop/download.html#windows)
+Extract the complete ZIP before opening **Vydrop.exe**. Keep the **Browser** folder for the optional Chromium and Firefox companion 1.5.16. [Windows installation and updates](https://ziadhassanein.github.io/Vydrop/download.html#windows)
 
 ## Android 10 and later
 
@@ -1820,17 +1824,17 @@ This prerelease still needs physical-device testing. Keep Play Protect enabled a
 
 ## Windows at a glance
 
-**Vydrop (formerly ViFree and YouTube Downloader)** is a free, MIT-licensed video and audio downloader for Windows 10/11 x64. Version **4.4.20** uses yt-dlp for public pages from 1,000+ supported sites, including YouTube, TikTok, Facebook, Vimeo, X/Twitter, Reddit, Dailymotion and Twitch clips, plus direct MP4/MP3 links. Video outputs: MP4, MKV, WebM. Audio outputs: MP3, M4A, Opus, WAV, FLAC. It supports playlists, queues, SRT/VTT subtitles, an optional browser companion, English and Arabic. Private, sign-in-only and DRM-protected media are unsupported. Settings, history and media tools stay locally in `%LocalAppData%\YouTubeDownloader`; downloads use your chosen folder. Vydrop has no telemetry.
+**Vydrop (formerly ViFree and YouTube Downloader)** is a free, MIT-licensed video and audio downloader for Windows 10/11 x64. Version **4.4.21** uses yt-dlp for public pages from 1,000+ supported sites, including YouTube, TikTok, Facebook, Vimeo, X/Twitter, Reddit, Dailymotion and Twitch clips, plus direct MP4/MP3 links. Video outputs: MP4, MKV, WebM. Audio outputs: MP3, M4A, Opus, WAV, FLAC. It supports playlists, queues, SRT/VTT subtitles, an optional browser companion, English and Arabic. Private, sign-in-only and DRM-protected media are unsupported. Settings, history and media tools stay locally in `%LocalAppData%\YouTubeDownloader`; downloads use your chosen folder. Vydrop has no telemetry.
 
 Windows Library with search, completed media and details of the selected file
 
-Vydrop 4.4.20 for Windows, rendered with sample downloads.
+Vydrop for Windows, rendered with sample downloads.
 
 **Library** contains completed video and audio files. **Queue** contains waiting, downloading, paused and failed jobs, with its own search, status filters and start/pause controls. Starting a download opens Queue and selects the transfer; completed files appear in Library. **Add download**, Settings and History use the same workspace.
 
 Windows Queue with status filters and transfer details
 
-Sample downloads in the Windows 4.4.20 Queue. Use the status filters to find unfinished work.
+Sample downloads in the Windows Queue. Use the status filters to find unfinished work.
 
 Each link in **Add to queue** automatically loads its available output formats and qualities. Choose Video or Audio independently for each link; there is no separate format-check button.
 

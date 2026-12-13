@@ -1,12 +1,13 @@
 """Render cursor-free, explicitly labelled SVG documentation illustrations."""
 from pathlib import Path
 from html import escape
-import re
+from xml.etree import ElementTree as ET
 
 ROOT = Path(__file__).resolve().parent.parent
 DEST = ROOT / 'docs/images/extension'
 DEST.mkdir(parents=True, exist_ok=True)
-MARK = re.findall(r'<path\b[^>]*/>', (ROOT/'assets/brand-mark.svg').read_text(encoding='utf-8'))
+ET.register_namespace('', 'http://www.w3.org/2000/svg')
+MARK = (ROOT/'assets/brand-mark.svg').read_text(encoding='utf-8')
 def text(x,y,value,size=22,fill='#272329',weight=400,anchor='start'):
     return f'<text x="{x}" y="{y}" font-size="{size}" fill="{fill}" font-weight="{weight}" text-anchor="{anchor}">{escape(value)}</text>'
 def rect(x,y,w,h,fill='#FFFFFF',stroke='#DFD7DC',radius=10):
@@ -14,7 +15,10 @@ def rect(x,y,w,h,fill='#FFFFFF',stroke='#DFD7DC',radius=10):
 def badge(x,y,n):
     return f'<circle cx="{x}" cy="{y}" r="17" fill="#BA263A"/>'+text(x,y+6,str(n),19,'#FFFFFF',600,'middle')
 def icon(x,y,size=46):
-    return f'<svg x="{x}" y="{y}" width="{size}" height="{size}" viewBox="0 0 64 64">'+''.join(MARK)+'</svg>'
+    # Embed the complete SVG so its gradients, background and transforms stay together.
+    mark = ET.fromstring(MARK)
+    mark.attrib.update(x=str(x), y=str(y), width=str(size), height=str(size))
+    return ET.tostring(mark, encoding='unicode')
 def save(path,title,description,body,width=1200,height=760):
     svg=f'<svg xmlns="http://www.w3.org/2000/svg" width="{width}" height="{height}" viewBox="0 0 {width} {height}" role="img" aria-labelledby="title desc"><title id="title">{escape(title)}</title><desc id="desc">{escape(description)}</desc><g font-family="Segoe UI,Arial,sans-serif">{body}</g></svg>\n'
     path.write_text(svg,encoding='utf-8')
@@ -47,6 +51,6 @@ body=rect(0,0,1200,760,'#F8F7F8',radius=0)+text(40,52,'Send the video you are wa
 body+=rect(40,130,1120,540,'#FFFFFF')+rect(84,252,1032,330,'#20242A','#20242A')+text(600,425,'Your playing video',34,'#F6F2F4',500,'middle')
 body+=rect(814,186,302,52,'#F1EDF0','#8E7D87')+icon(825,194,34)+text(868,219,'Download by Vydrop',20,weight=600)+badge(782,212,1)
 body+=text(84,627,'Click the tab, then review the detected link, format and save folder in the app.',22)+text(62,719,'No tab visible? Open the Vydrop toolbar popup. Click Download in the app to start saving.',21,'#655963')
-save(DEST/'04-send-video.svg','Send a playing video to Vydrop','Playback diagram showing the V-only icon beside Download by Vydrop above the right video border, with review in the desktop app before download.',body)
+save(DEST/'04-send-video.svg','Send a playing video to Vydrop','Playback diagram showing the Vydrop icon beside Download by Vydrop above the right video border, with review in the desktop app before download.',body)
 
 print('Rendered Chrome, Edge, Firefox and playback guides.')

@@ -36,7 +36,7 @@
     .action:focus-visible{outline:2px solid #ff8393;outline-offset:3px}
     .action:disabled{cursor:progress;opacity:.85}
     .action[data-state=success]{background:#3e2933;border-color:#ff8393}
-    .action svg{width:17px;height:18px;flex:none;fill:#e63d4d;direction:ltr}
+    .action svg{width:17px;height:18px;flex:none;direction:ltr}
     .action span{overflow:hidden;text-overflow:ellipsis}
     :host([data-compact=true]) .action{width:36px;min-width:36px;justify-content:center;gap:0;padding:6px 8px}
     :host([data-compact=true]) .action span{display:none}
@@ -46,7 +46,7 @@
     .status[data-compact=true]{width:1px;height:1px;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}
     ::selection{background:#3e2933;color:#f6f2f4}
     @media(prefers-reduced-motion:reduce){.action{transition:none}}
-    @media(forced-colors:active){.action,.status{background:Canvas;color:CanvasText;border-color:ButtonText}.action svg{fill:ButtonText}}
+    @media(forced-colors:active){.action,.status{background:Canvas;color:CanvasText;border-color:ButtonText}.action svg path{fill:ButtonText}}
   `;
   const button = document.createElement("button");
   button.type = "button";
@@ -56,19 +56,31 @@
   button.setAttribute("aria-description", actionHint());
   button.setAttribute("aria-keyshortcuts", "Shift+ArrowLeft Shift+ArrowRight Shift+ArrowUp Shift+ArrowDown Shift+Home");
   button.title = actionHint();
-  const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  icon.setAttribute("viewBox", "0 0 64 64");
-  icon.setAttribute("aria-hidden", "true");
-  const mark = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  mark.setAttribute("fill-rule", "evenodd");
-  mark.setAttribute("d", "M4,8.016L21.625,8.016 27.873,18.056 27.873,27.426 21.179,27.426 32,39.474 42.821,27.426 36.127,27.426 36.127,18.056 42.375,8.016 60,8.016 60,11.586 32,55.984 4,11.586Z");
-  const arrow = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  arrow.setAttribute("fill", "#FFFFFF");
-  arrow.setAttribute("d", "M27.873,18.056L27.873,27.426 21.179,27.426 32,39.474 42.821,27.426 36.127,27.426 36.127,18.056Z");
-  icon.append(mark, arrow);
+  function makeBrandMark() {
+    function svgNode(name, attributes) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", name);
+      for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value);
+      return node;
+    }
+    // Trim the transparent margins so the ribbon stays legible at toolbar sizes.
+    const svg = svgNode("svg", { viewBox: "84 170 846 662", width: 17, height: 17, "aria-hidden": "true" });
+    const defs = svgNode("defs", {});
+    svg.append(defs);
+    function layer(id, direction, colors, d) {
+      const gradient = svgNode("linearGradient", { id, gradientUnits: "userSpaceOnUse", ...direction });
+      colors.forEach((color, index) => gradient.append(svgNode("stop", { offset: index / 2, "stop-color": color })));
+      defs.append(gradient);
+      svg.append(svgNode("path", { d, fill: `url(#${id}) ${colors[1]}` }));
+    }
+    layer("vydrop-overlay-fold", { x1: 200, y1: 250, x2: 441, y2: 638 }, ["#F84B5A", "#D32640", "#760722"],
+      "M111,310 C103,291 167,245 239,245 C302,245 347,264 370,308 C387,339 439,447 470,521 L497,596 L354,727 L297,657 C216,489 146,347 111,310 Z");
+    layer("vydrop-overlay-ribbon", { x1: 822, y1: 190, x2: 375, y2: 762 }, ["#FF7378", "#FF505F", "#E63D4D"],
+      "M297,657 C329,693 374,693 406,651 C430,620 448,572 470,521 C519,415 556,319 629,254 C708,183 827,165 906,214 C819,281 754,439 632,683 C587,774 536,810 470,810 C393,810 342,762 312,697 L297,657 Z");
+    return svg;
+  }
   const label = document.createElement("span");
   label.textContent = text.open;
-  button.append(icon, label);
+  button.append(makeBrandMark(), label);
   const status = document.createElement("div");
   status.className = "status";
   status.dir = button.dir;
