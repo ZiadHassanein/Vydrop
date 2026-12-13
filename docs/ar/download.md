@@ -15,22 +15,26 @@ last_reviewed: 2026-12-13
 
 <a id="android"></a>
 
-## أندرويد 10 أو أحدث · الإصدار التجريبي 0.3.2
+## أندرويد 10 أو أحدث · الإصدار التجريبي 0.3.3
 
-**أبقِ Google Play Protect مفعّلًا.** أبلغ أحد المستخدمين عن منع تثبيت الإصدار السابق 0.2.0 بمعمارية ARM64. لم يُختبر الإصدار 0.3.2 بعد على هاتف فعلي. توقّف إذا منع النظام التثبيت.
+**تغيير اللغة** — يتبع Vydrop لغة الهاتف. ابحث عن «اللغة» في إعدادات الهاتف، واختر العربية أو الإنجليزية ثم أعد فتح التطبيق. يتغيّر بذلك إعداد اللغة للهاتف كله. لا يوجد في الإصدار 0.3.3 خيار مستقل للغة التطبيق.
 
-- [ملف ARM64 بحجم 62.2 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.2/Vydrop-Android-0.3.2-arm64.apk) للهواتف التي تعمل بنظام أندرويد بمعمارية ARM ‏64 بت.
-- [الملف الشامل بحجم 207.6 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.2/Vydrop-Android-0.3.2-universal.apk) لبقية الأجهزة المدعومة أو إذا لم تعرف معمارية جهازك. الميزات واحدة في الملفين.
+**أبقِ Google Play Protect مفعّلًا.** أبلغ أحد المستخدمين عن منع تثبيت الإصدار السابق 0.2.0 بمعمارية ARM64. لم يُختبر الإصدار 0.3.3 بعد على هاتف فعلي. توقّف إذا منع النظام التثبيت.
 
-راجع [ملاحظات الإصدار](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v0.3.2) و[بصمات الملفات SHA-256](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.2/SHA256SUMS.txt). افتح ملف APK بعد تنزيله وراجع رسالة التثبيت في أندرويد. للتحديث من الإصدار 0.3.1 اضغط أيقونة السهمين الدائريين في التطبيق واختر **تنزيل**، ثم افتح الملف بعد اكتمال التنزيل في المتصفح.
+- [ملف ARM64 بحجم 62.3 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.3/Vydrop-Android-0.3.3-arm64.apk) للهواتف التي تعمل بنظام أندرويد بمعمارية ARM ‏64 بت.
+- [الملف الشامل بحجم 207.6 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.3/Vydrop-Android-0.3.3-universal.apk) لبقية الأجهزة المدعومة أو إذا لم تعرف معمارية جهازك. الميزات واحدة في الملفين.
 
-شارك رابطًا عامًا مع **Vydrop** أو الصقه في تبويب **إضافة**. اختر **فيديو** وحدّد الجودة المفضلة، أو اختر **صوت** وحدّد MP3 أو M4A، ثم اضغط **تنزيل**. ستجد الملف في **المكتبة** أو مجلد `Downloads/Vydrop`. قد يظهر العنوان والصورة المصغّرة في الإشعارات. [الكود المصدري ودليل بناء تطبيق أندرويد](https://github.com/ZiadHassanein/Vydrop/tree/android-v0.3.2/android)
+راجع [ملاحظات الإصدار](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v0.3.3) و[بصمات الملفات SHA-256](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.3/SHA256SUMS.txt). افتح ملف APK بعد تنزيله وراجع رسالة التثبيت في أندرويد. للتحديث من الإصدار 0.3.2 اضغط أيقونة السهمين الدائريين في التطبيق واختر **تنزيل**، ثم افتح الملف بعد اكتمال التنزيل في المتصفح.
+
+شارك رابطًا عامًا مع **Vydrop** أو الصقه في تبويب **إضافة**. اختر **فيديو** وحدّد الجودة المفضلة، أو اختر **صوت** وحدّد MP3 أو M4A، ثم اضغط **تنزيل**. ستجد الملف في **المكتبة** أو مجلد `Downloads/Vydrop`. قد يظهر العنوان والصورة المصغّرة في الإشعارات. [الكود المصدري ودليل بناء تطبيق أندرويد](https://github.com/ZiadHassanein/Vydrop/tree/android-v0.3.3/android)
 
 <a id="windows"></a>
 
 ## ويندوز 10 أو 11 بمعمارية x64 · الإصدار المستقر
 
 [تنزيل Vydrop 4.4.20 — ملف ZIP الكامل](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip) · [ملاحظات الإصدار](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.20)
+
+لتجربة «تواصل معنا» وإصلاحات التنزيل والاسترداد، [نزّل النسخة التجريبية لويندوز 4.4.21 Preview 2](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.21-preview.2). فكّ الضغط في مجلد مستقل. لهذه النسخة إعدادات وقائمة تنزيلات منفصلة، ويظل التحديث داخل النسخة المستقرة مخصّصًا للإصدارات المستقرة.
 
 يحتوي ZIP على **Vydrop.exe** ومجلدَي **Browser/chromium** و**Browser/firefox**. فكّ ضغط الملف كاملًا قبل تشغيل البرنامج.
 

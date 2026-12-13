@@ -28,7 +28,7 @@ last_reviewed: 2026-12-13
 
 ## أندرويد 10 أو أحدث
 
-**[إصدار أندرويد التجريبي 0.3.2](download.md#android)** · [نسخة ARM64 بحجم 62.2 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.2/Vydrop-Android-0.3.2-arm64.apk) · [النسخة الشاملة بحجم 207.6 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.2/Vydrop-Android-0.3.2-universal.apk)
+**[إصدار أندرويد التجريبي 0.3.3](download.md#android)** · [نسخة ARM64 بحجم 62.3 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.3/Vydrop-Android-0.3.3-arm64.apk) · [النسخة الشاملة بحجم 207.6 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.3/Vydrop-Android-0.3.3-universal.apk)
 
 شارك الرابط مع **Vydrop**، واختر جودة الفيديو أو صيغة الصوت MP3 أو M4A، ثم اضغط **تنزيل**. تظهر الصورة المصغّرة ونسبة التقدّم في **القائمة**. افتح الملفات المكتملة من **المكتبة** أو مجلد `Downloads/Vydrop`.
 

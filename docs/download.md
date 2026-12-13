@@ -15,22 +15,26 @@ Choose the [Windows ZIP](#windows) for the stable desktop app or the [Android AP
 
 <a id="android"></a>
 
-## Android 10 or later · 0.3.2 prerelease
+## Android 10 or later · 0.3.3 prerelease
 
-**Keep Play Protect enabled.** A user reported a block on the earlier 0.2.0 ARM64 build. Physical-device testing of 0.3.2 is pending. Stop if installation is blocked.
+**Language.** Vydrop 0.3.3 follows the phone’s language. To switch, search the phone’s **Settings** for **Language** and choose English or Arabic. Reopen Vydrop. The change applies to the whole phone. This version has no separate app language setting.
 
-- [ARM64 APK, 62.2 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.2/Vydrop-Android-0.3.2-arm64.apk) for phones running 64-bit ARM Android.
-- [Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.2/Vydrop-Android-0.3.2-universal.apk) for other supported devices or if you are unsure. Both APKs have the same features.
+**Keep Play Protect enabled.** A user reported a block on the earlier 0.2.0 ARM64 build. Physical-device testing of 0.3.3 is pending. Stop if installation is blocked.
 
-Check the [release notes](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v0.3.2) and [SHA-256 checksums](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.2/SHA256SUMS.txt). Open the downloaded APK and review Android’s installation prompt. To update from 0.3.1, tap the circular arrows in Vydrop, select **Download** and open the APK when the browser finishes.
+- [ARM64 APK, 62.3 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.3/Vydrop-Android-0.3.3-arm64.apk) for phones running 64-bit ARM Android.
+- [Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.3/Vydrop-Android-0.3.3-universal.apk) for other supported devices or if you are unsure. Both APKs have the same features.
 
-Share a public link with **Vydrop** or paste it in **Add**. Select **Video** and a preferred quality, or **Audio** and MP3 or M4A. Confirm **Download**. Look in **Library** or `Downloads/Vydrop` for the saved file. The video title and artwork can appear in notifications. [Android source and build guide](https://github.com/ZiadHassanein/Vydrop/tree/android-v0.3.2/android)
+Check the [release notes](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v0.3.3) and [SHA-256 checksums](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.3/SHA256SUMS.txt). Open the downloaded APK and review Android’s installation prompt. To update from 0.3.2, tap the circular arrows in Vydrop, select **Download** and open the APK when the browser finishes.
+
+Share a public link with **Vydrop** or paste it in **Add**. Select **Video** and a preferred quality, or **Audio** and MP3 or M4A. Confirm **Download**. Look in **Library** or `Downloads/Vydrop` for the saved file. The video title and artwork can appear in notifications. [Android source and build guide](https://github.com/ZiadHassanein/Vydrop/tree/android-v0.3.3/android)
 
 <a id="windows"></a>
 
 ## Windows 10 or 11 · x64 stable release
 
 [Download Vydrop 4.4.20 — Complete ZIP](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip) · [Release notes](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.20)
+
+To try **Contact us** and the new download and recovery fixes, [download Windows 4.4.21 Preview 2](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.21-preview.2). Extract it into a separate folder. It has its own settings and queue. The regular in-app updater stays on the stable channel.
 
 The ZIP contains **Vydrop.exe**, **Browser/chromium** and **Browser/firefox**. Extract the entire archive before opening the app.
 
