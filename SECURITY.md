@@ -12,9 +12,9 @@ Supported sites depend on upstream extractors. Public-link validation is not a f
 
 Sharing a link opens a draft. After confirmation, Android's WorkManager stores the link and format choice locally for the download and retries. Links can contain signed query parameters. The app contacts media and artwork hosts, and download notifications can show the title and artwork. Review your lock screen settings if these details are sensitive. Completed files go to the shared `Downloads/Vydrop` folder.
 
-The update button checks GitHub releases and can fall back to this repository's `android-release.json`. After confirmation the browser downloads an APK. Android handles installation. Check the [release checksums](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.0/SHA256SUMS.txt) against the file you downloaded. The signing certificate SHA-256 fingerprint for both 1.0.0 builds is `075364c1a04f0f399f051e946fd896da027c040b2734ffcc179b7ea605f00093`.
+The update button checks GitHub releases and can fall back to this repository's `android-release.json`. After confirmation the browser downloads an APK. Android handles installation. Check the [release checksums](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/SHA256SUMS.txt) against the file you downloaded. The signing certificate SHA-256 fingerprint for both 1.0.1 builds is `075364c1a04f0f399f051e946fd896da027c040b2734ffcc179b7ea605f00093`.
 
-A user reported a Google Play Protect block on the older 0.2.0 ARM64 APK. Keep Play Protect enabled and stop if installation is blocked. Local checks covered the 1.0.0 signatures, package metadata and simulated updates from 0.3.3. Physical-device validation is still pending.
+A user reported a Google Play Protect block on the older 0.2.0 ARM64 APK. Keep Play Protect enabled and stop if installation is blocked. Local checks covered the 1.0.1 signatures, package metadata and simulated updates from 1.0.0. Physical-device validation is still pending.
 
 Five libraries in the bundled 64-bit FFmpeg archives use 4 KiB alignment. Media merging and conversion on devices with 16 KiB memory pages still need verification. See the [Android component references](THIRD-PARTY-NOTICES.txt).
 

@@ -28,7 +28,7 @@ Extract the complete ZIP before opening **Vydrop.exe**. Keep the **Browser** fol
 
 ## Android 10 and later
 
-**[Android 1.0.0 prerelease](download.md#android)** · [ARM64 APK, 62.3 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.0/Vydrop-Android-1.0.0-arm64.apk) · [Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.0/Vydrop-Android-1.0.0-universal.apk)
+**[Android 1.0.1 prerelease](download.md#android)** · [ARM64 APK, 62.2 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-arm64.apk) · [Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-universal.apk)
 
 Share a link to **Vydrop**, choose a video quality or an audio format (MP3 or M4A), then tap **Download**. Follow progress in **Queue**. Open completed files in **Library** or `Downloads/Vydrop`.
 
