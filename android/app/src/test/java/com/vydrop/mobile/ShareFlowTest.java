@@ -251,7 +251,8 @@ public class ShareFlowTest {
                     {"heba00537@gmail.com", "mailto:heba00537@gmail.com"},
                     {"@ZiadHassanein", "https://github.com/ZiadHassanein"},
                     {"@heba00537-web", "https://github.com/heba00537-web"},
-                    {"in/ziad-hassanein", "https://www.linkedin.com/in/ziad-hassanein/"}
+                    {"in/ziad-hassanein", "https://www.linkedin.com/in/ziad-hassanein/"},
+                    {"in/heba-hassan-69b15b350", "https://www.linkedin.com/in/heba-hassan-69b15b350/"}
             };
             for (String[] choice : choices) {
                 contact.performClick();
@@ -295,6 +296,10 @@ public class ShareFlowTest {
             assertEquals(View.TEXT_DIRECTION_LTR, address.getTextDirection());
             assertTrue(address.getHeight() >= ui.dp(48));
             assertNull(address.getEllipsize());
+            TextView profile = findText(list, "in/heba-hassan-69b15b350");
+            assertEquals(View.TEXT_DIRECTION_LTR, profile.getTextDirection());
+            assertNull(profile.getEllipsize());
+            assertTrue(profile.getHeight() >= ui.dp(48));
             screen.newIntent(share("https://example.org/another"));
             assertFalse(dialog.isShowing());
             assertNull(Shadows.shadowOf(activity).getNextStartedActivity());

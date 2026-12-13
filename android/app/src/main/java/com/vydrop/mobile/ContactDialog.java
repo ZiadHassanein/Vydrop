@@ -38,7 +38,8 @@ final class ContactDialog {
         for (String handle : new String[]{"ZiadHassanein", "heba00537-web"})
             row(list, "@" + handle, "https://github.com/" + handle);
         group(list, R.string.contact_linkedin);
-        row(list, "in/ziad-hassanein", "https://www.linkedin.com/in/ziad-hassanein/");
+        for (String profile : new String[]{"ziad-hassanein", "heba-hassan-69b15b350"})
+            row(list, "in/" + profile, "https://www.linkedin.com/in/" + profile + "/");
         dialog = new AlertDialog.Builder(activity).setTitle(R.string.contact_us)
                 .setView(scroll).setNegativeButton(android.R.string.cancel, null).show();
     }
