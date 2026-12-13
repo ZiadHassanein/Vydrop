@@ -1,6 +1,6 @@
 # Vydrop
 
-Vydrop (formerly ViFree and YouTube Downloader) is a free MIT-licensed Windows 10/11 x64 video and audio downloader by Ziad Hassanein. Stable version: 4.4.21. It uses yt-dlp for public media from 1,000+ supported sites, including YouTube, TikTok, Facebook, Vimeo, X/Twitter, Reddit, Dailymotion and Twitch clips, plus direct media links. Outputs include MP4, MKV, WebM, MP3, M4A, Opus, WAV and FLAC. Features include playlists, queue, available SRT/VTT captions, an optional Chrome/Edge/Firefox companion, English and Arabic, and automatic missing-tool preparation. Private, sign-in-only and DRM media are unsupported. Quality depends on the source; site support can change. No account, API key, subscription or telemetry. Local settings/history/tools use the legacy YouTubeDownloader app-data folder.
+Vydrop (formerly ViFree and YouTube Downloader) is a free MIT-licensed Windows 10/11 x64 video and audio downloader by Ziad Hassanein. Stable version: 4.4.22. It uses yt-dlp for public media from 1,000+ supported sites, including YouTube, TikTok, Facebook, Vimeo, X/Twitter, Reddit, Dailymotion and Twitch clips, plus direct media links. Outputs include MP4, MKV, WebM, MP3, M4A, Opus, WAV and FLAC. Features include playlists, queue, available SRT/VTT captions, an optional Chrome/Edge/Firefox companion, English and Arabic, and automatic missing-tool preparation. Private, sign-in-only and DRM media are unsupported. Quality depends on the source; site support can change. No account, API key, subscription or telemetry. Local settings/history/tools use the legacy YouTubeDownloader app-data folder.
 
 ## Official references
 - [Documentation home](https://ziadhassanein.github.io/Vydrop/)
@@ -25,7 +25,7 @@ The app UI is English/Arabic. Website guides additionally cover US English, Fren
 - [Spanish](https://ziadhassanein.github.io/Vydrop/es/)
 - [Arabic regional terminology](https://ziadhassanein.github.io/Vydrop/ar/arabic-regional-guide.html)
 
-The repository is now Vydrop; installed versions through 4.2.1 require one manual download after the rename; 4.4.21 uses the current update endpoint. A listed site or visible browser tab does not guarantee a downloadable public stream. These facts describe supported scope, not per-site testing or a ranking guarantee.
+The repository is now Vydrop; installed versions through 4.2.1 require one manual download after the rename; 4.4.22 uses the current update endpoint. A listed site or visible browser tab does not guarantee a downloadable public stream. These facts describe supported scope, not per-site testing or a ranking guarantee.
 
 ---
 
@@ -38,17 +38,17 @@ Vydrop video downloader logo
 <strong>Free video and audio downloads for Windows and Android</strong>
 English · [العربية](https://github.com/ZiadHassanein/Vydrop/blob/main/README.md#arabic)
 
-  [Download Vydrop v4.4.21 ZIP for Windows — App and extensions](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip)
-  [Download Vydrop 1.0.1 for Android 10 and later — ARM64 APK, 62.2 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-arm64.apk)
-  [Download Vydrop 1.0.1 for Android 10 and later — Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-universal.apk)
+  [Download Vydrop v4.4.22 ZIP for Windows — App and extensions](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.22/Vydrop-v4.4.22-win-x64.zip)
+  [Download Vydrop 1.0.2 for Android 10 and later — ARM64 APK, 62.2 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-arm64.apk)
+  [Download Vydrop 1.0.2 for Android 10 and later — Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-universal.apk)
 
 | Platform | Download | What to choose |
 | --- | --- | --- |
-| Windows 10 or 11, x64 | [4.4.21 · Stable](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.21) | Extract the complete ZIP. It includes the app and the optional browser extension. |
-| Android 10 or later | [1.0.1 · Preview](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v1.0.1) | Choose **ARM64** (62.2 MB) for 64-bit ARM phones. Choose **Universal** (207.6 MB) if unsure. Both offer the same features. |
+| Windows 10 or 11, x64 | [4.4.22 · Stable](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.22) | Extract the complete ZIP. It includes the app and the optional browser extension. |
+| Android 10 or later | [1.0.2 · Preview](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v1.0.2) | Choose **ARM64** (62.2 MB) for 64-bit ARM phones. Choose **Universal** (207.6 MB) if unsure. Both offer the same features. |
 
 > [!IMPORTANT]
-> The Windows executable is unsigned. Android 1.0.1 still needs physical phone testing, including conversion on 16 KB devices. A user reported a Play Protect block with the earlier 0.2.0 ARM64 build. Keep Play Protect enabled and stop if it blocks installation. [Security and verification](https://github.com/ZiadHassanein/Vydrop/blob/main/SECURITY.md)
+> The Windows executable is unsigned. Android 1.0.2 still needs physical phone testing, including conversion on 16 KB devices. A user reported a Play Protect block with the earlier 0.2.0 ARM64 build. Keep Play Protect enabled and stop if it blocks installation. [Security and verification](https://github.com/ZiadHassanein/Vydrop/blob/main/SECURITY.md)
 
 [Get started](https://github.com/ZiadHassanein/Vydrop/blob/main/README.md#getting-started) · [Browser setup](https://github.com/ZiadHassanein/Vydrop/blob/main/README.md#browser-extension) · [Documentation](https://ziadhassanein.github.io/Vydrop/) · [Report a problem](https://github.com/ZiadHassanein/Vydrop/issues/new/choose) · [Contact us](https://github.com/ZiadHassanein/Vydrop/blob/main/README.md#contact-us)
 
@@ -81,13 +81,13 @@ Share a link to **Vydrop** from another app or paste it on **Add**. Choose a vid
 
 ### Android 10 and later
 
-Vydrop follows the phone’s language. To switch between English and Arabic, search your phone’s **Settings** for **Language**, change the system language and reopen Vydrop. This changes the language across the phone. Version 1.0.1 has no separate app language setting.
+Vydrop follows the phone’s language. To switch between English and Arabic, search your phone’s **Settings** for **Language**, change the system language and reopen Vydrop. This changes the language across the phone. Version 1.0.2 has no separate app language setting.
 
 1. Download the matching APK and open it to review Android’s installation prompt.
 2. In your browser or another app, tap **Share → Vydrop**. Choose **Video** for Quick download, Best available, 1080p, 720p or 480p. Choose **Audio** for M4A or MP3.
 3. Tap **Download**. Files go to `Downloads/Vydrop`. Use the circular arrows to check for updates and confirm installation in Android.
 
-Resolutions are preferences and depend on the source. Quick download favors a combined video and audio stream. Best available may need extra time and storage to convert video for playback. [Android guide and source](https://github.com/ZiadHassanein/Vydrop/tree/android-v1.0.1/android)
+Resolutions are preferences and depend on the source. Quick download favors a combined video and audio stream. Best available may need extra time and storage to convert video for playback. [Android guide and source](https://github.com/ZiadHassanein/Vydrop/tree/android-v1.0.2/android)
 
 ## Browser extension
 
@@ -110,7 +110,7 @@ Preview the browser extension in English and Arabic
 
 ## Windows features and limits
 
-**Vydrop (formerly ViFree and YouTube Downloader)** is a free, MIT-licensed video and audio downloader for Windows 10/11 x64. Version **4.4.21** uses yt-dlp for public pages from 1,000+ supported sites, including YouTube, TikTok, Facebook, Vimeo, X/Twitter, Reddit, Dailymotion and Twitch clips, plus direct MP4/MP3 links. Video outputs: MP4, MKV, WebM. Audio outputs: MP3, M4A, Opus, WAV, FLAC. It supports playlists, queues, SRT/VTT subtitles, an optional browser companion, English and Arabic. Private, sign-in-only and DRM-protected media are unsupported. Settings, history and media tools stay locally in `%LocalAppData%\YouTubeDownloader`; downloads use your chosen folder. Vydrop has no telemetry.
+**Vydrop (formerly ViFree and YouTube Downloader)** is a free, MIT-licensed video and audio downloader for Windows 10/11 x64. Version **4.4.22** uses yt-dlp for public pages from 1,000+ supported sites, including YouTube, TikTok, Facebook, Vimeo, X/Twitter, Reddit, Dailymotion and Twitch clips, plus direct MP4/MP3 links. Video outputs: MP4, MKV, WebM. Audio outputs: MP3, M4A, Opus, WAV, FLAC. It supports playlists, queues, SRT/VTT subtitles, an optional browser companion, English and Arabic. Private, sign-in-only and DRM-protected media are unsupported. Settings, history and media tools stay locally in `%LocalAppData%\YouTubeDownloader`; downloads use your chosen folder. Vydrop has no telemetry.
 
 Only download media you have permission to save. Support can change when a site changes its player or access rules.
 
@@ -154,14 +154,14 @@ Vydrop checks for verified yt-dlp and Deno updates once daily when starting a do
 
 ## Build from source
 
-**Windows.** Use the .NET 10 SDK and Node.js 20 or later on Windows. The [Windows 4.4.21 tag](https://github.com/ZiadHassanein/Vydrop/tree/v4.4.21) corresponds to the stable download. The main branch can include changes awaiting release.
+**Windows.** Use the .NET 10 SDK and Node.js 20 or later on Windows. The [Windows 4.4.22 tag](https://github.com/ZiadHassanein/Vydrop/tree/v4.4.22) corresponds to the stable download. The main branch can include changes awaiting release.
 
 ```powershell
 ./scripts/check.ps1
-./scripts/package.ps1 -Version 4.4.21
+./scripts/package.ps1 -Version 4.4.22
 ```
 
-**Android.** Open the [Android source folder](https://github.com/ZiadHassanein/Vydrop/tree/android-v1.0.1/android) in Android Studio. Its README covers the Gradle wrapper, APK variants and local media checks.
+**Android.** Open the [Android source folder](https://github.com/ZiadHassanein/Vydrop/tree/android-v1.0.2/android) in Android Studio. Its README covers the Gradle wrapper, APK variants and local media checks.
 
 See [LICENSE](https://github.com/ZiadHassanein/Vydrop/blob/main/LICENSE) for Vydrop’s source license and [third-party notices](https://github.com/ZiadHassanein/Vydrop/blob/main/THIRD-PARTY-NOTICES.txt) for bundled components. [Plain-text documentation](https://ziadhassanein.github.io/Vydrop/llms-full.txt) is also available.
 
@@ -169,11 +169,11 @@ See [LICENSE](https://github.com/ZiadHassanein/Vydrop/blob/main/LICENSE) for Vyd
 
 نزّل الفيديو أو الصوت مجانًا على ويندوز وأندرويد. احفظ فقط المحتوى المسموح لك بتنزيله. تعتمد الجودة المتاحة على المصدر.
 
-**ويندوز 10 و11 ‏(64 بت)** — [نزّل الإصدار 4.4.21](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.21)، وفك ضغط الملف كاملًا، ثم افتح **Vydrop.exe**. الصق الرابط واختر الصيغة والجودة ومجلد الحفظ. لإعداد إضافة المتصفح، افتح **الإعدادات ← الربط بالمتصفح** واختر متصفحك، ثم استخدم المسار الذي ينسخه التطبيق. [دليل الإضافة بالصور](https://ziadhassanein.github.io/Vydrop/ar/browser-extension-setup.html)
+**ويندوز 10 و11 ‏(64 بت)** — [نزّل الإصدار 4.4.22](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.22)، وفك ضغط الملف كاملًا، ثم افتح **Vydrop.exe**. الصق الرابط واختر الصيغة والجودة ومجلد الحفظ. لإعداد إضافة المتصفح، افتح **الإعدادات ← الربط بالمتصفح** واختر متصفحك، ثم استخدم المسار الذي ينسخه التطبيق. [دليل الإضافة بالصور](https://ziadhassanein.github.io/Vydrop/ar/browser-extension-setup.html)
 
-**أندرويد 10 أو أحدث** — [نزّل الإصدار التجريبي 1.0.1](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v1.0.1). اختر ARM64 لهواتف ARM بنظام 64 بت، أو Universal إذا لم تكن متأكدًا. اترك حماية Google Play مفعّلة وتوقّف إذا منعت التثبيت. شارك الرابط مع Vydrop، واختر فيديو أو صوتًا، وحدّد الجودة ثم اضغط **تنزيل**. ستجد الملف في مجلد `Downloads/Vydrop`.
+**أندرويد 10 أو أحدث** — [نزّل الإصدار التجريبي 1.0.2](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v1.0.2). اختر ARM64 لهواتف ARM بنظام 64 بت، أو Universal إذا لم تكن متأكدًا. اترك حماية Google Play مفعّلة وتوقّف إذا منعت التثبيت. شارك الرابط مع Vydrop، واختر فيديو أو صوتًا، وحدّد الجودة ثم اضغط **تنزيل**. ستجد الملف في مجلد `Downloads/Vydrop`.
 
-**تغيير اللغة على أندرويد** — يتبع التطبيق لغة الهاتف. ابحث عن «اللغة» في إعدادات الهاتف، واختر العربية أو الإنجليزية ثم أعد فتح Vydrop. يتغيّر بذلك إعداد اللغة للهاتف كله. لا يوجد في الإصدار 1.0.1 خيار مستقل للغة التطبيق.
+**تغيير اللغة على أندرويد** — يتبع التطبيق لغة الهاتف. ابحث عن «اللغة» في إعدادات الهاتف، واختر العربية أو الإنجليزية ثم أعد فتح Vydrop. يتغيّر بذلك إعداد اللغة للهاتف كله. لا يوجد في الإصدار 1.0.2 خيار مستقل للغة التطبيق.
 
 ### أسئلة شائعة
 
@@ -209,7 +209,7 @@ See [LICENSE](https://github.com/ZiadHassanein/Vydrop/blob/main/LICENSE) for Vyd
 
 ## Contact us
 
-On Android, tap the envelope next to the update button. On Windows, use **Contact us** in the footer.
+On Android, tap the envelope next to the update button. On Windows, use **Contact us** in the footer. Choose **LinkedIn**, **GitHub** or **Email**, then select the profile or address you want.
 
 | Email | GitHub | LinkedIn |
 | --- | --- | --- |
@@ -238,9 +238,9 @@ Supported sites depend on upstream extractors. Public-link validation is not a f
 
 Sharing a link opens a draft. After confirmation, Android's WorkManager stores the link and format choice locally for the download and retries. Links can contain signed query parameters. The app contacts media and artwork hosts, and download notifications can show the title and artwork. Review your lock screen settings if these details are sensitive. Completed files go to the shared `Downloads/Vydrop` folder.
 
-The update button checks GitHub releases and can fall back to this repository's `android-release.json`. After confirmation the browser downloads an APK. Android handles installation. Check the [release checksums](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/SHA256SUMS.txt) against the file you downloaded. The signing certificate SHA-256 fingerprint for both 1.0.1 builds is `075364c1a04f0f399f051e946fd896da027c040b2734ffcc179b7ea605f00093`.
+The update button checks GitHub releases and can fall back to this repository's `android-release.json`. After confirmation the browser downloads an APK. Android handles installation. Check the [release checksums](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/SHA256SUMS.txt) against the file you downloaded. The signing certificate SHA-256 fingerprint for both 1.0.2 builds is `075364c1a04f0f399f051e946fd896da027c040b2734ffcc179b7ea605f00093`.
 
-A user reported a Google Play Protect block on the older 0.2.0 ARM64 APK. Keep Play Protect enabled and stop if installation is blocked. Local checks covered the 1.0.1 signatures, package metadata and simulated updates from 1.0.0. Physical-device validation is still pending.
+A user reported a Google Play Protect block on the older 0.2.0 ARM64 APK. Keep Play Protect enabled and stop if installation is blocked. Local checks covered the 1.0.2 signatures, package metadata and simulated updates from 1.0.1. Physical-device validation is still pending.
 
 Five libraries in the bundled 64-bit FFmpeg archives use 4 KiB alignment. Media merging and conversion on devices with 16 KiB memory pages still need verification. See the [Android component references](https://github.com/ZiadHassanein/Vydrop/blob/main/THIRD-PARTY-NOTICES.txt).
 
@@ -487,7 +487,7 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/arabic-regional-guide.html
 
 المقصود في الأمثلة جهاز Windows x64، أيا كانت التسمية المحلية:
 
-1. [نزّل حزمة Vydrop الرسمية](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip)، وفك الضغط، ثم افتح **Vydrop.exe** من المجلد المستخرج.
+1. [نزّل حزمة Vydrop الرسمية](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.22/Vydrop-v4.4.22-win-x64.zip)، وفك الضغط، ثم افتح **Vydrop.exe** من المجلد المستخرج.
 2. الصق رابط الفيديو نفسه. عنوان صفحة فيسبوك أو تيك توك الرئيسية لا يحدد مقطعًا بعينه. يعرض زر التنزيل حالة فحص الرابط حتى تظهر الخيارات المتاحة.
 3. اختر الفيديو أو الصوت، ثم الصيغة والجودة ومجلد الحفظ. اضغط **تنزيل** بعد المراجعة.
 4. لتنزيل عدة روابط استخدم **قائمة التنزيلات**، أو حدّد المقاطع المطلوبة من قائمة تشغيل. بعد الاكتمال تقدر تفتح مجلد الملف من النتيجة أو القائمة أو التنزيلات الأخيرة.
@@ -552,7 +552,7 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/browser-extension-setup.html
 
 تُظهر لقطات Chrome الإضافة 1.3.5. تستخدم الإضافة المرفقة 1.5.16 خطوات الإعداد نفسها؛ تأكد من ظهور الإصدار الجديد بعد تحميلها أو إعادة تحميلها.
 
-نزّل [أحدث إصدار رسمي](https://github.com/ZiadHassanein/Vydrop/releases/latest) وفكّ الضغط في مجلد دائم قابل للكتابة. تتضمن حزمة **Vydrop 4.4.21** إضافة **1.5.16**. افتح **Vydrop.exe** واحتفظ بمجلد **Browser** بجانبه. الصور أمثلة لإصدارات أقدم؛ عند تحميل الإضافة استخدم المسار الثابت الذي نسخه إعداد Vydrop.
+نزّل [أحدث إصدار رسمي](https://github.com/ZiadHassanein/Vydrop/releases/latest) وفكّ الضغط في مجلد دائم قابل للكتابة. تتضمن حزمة **Vydrop 4.4.22** إضافة **1.5.16**. افتح **Vydrop.exe** واحتفظ بمجلد **Browser** بجانبه. الصور أمثلة لإصدارات أقدم؛ عند تحميل الإضافة استخدم المسار الثابت الذي نسخه إعداد Vydrop.
 
 ![مجلد Vydrop بعد فك الضغط، وفيه Browser وVydrop.exe](https://ziadhassanein.github.io/Vydrop/images/extension/screenshots/01-extracted-app.png)
 
@@ -560,7 +560,7 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/browser-extension-setup.html
 
 افتح **الإعدادات ← الربط بالمتصفح** من شريط التنقل العلوي.
 
-في Vydrop 4.4.21 افتح **الربط بالمتصفح** من الإعدادات في الشريط العلوي، واختر متصفحك، ثم اضغط **إعداد Chrome** أو **إعداد Edge** أو **إعداد Firefox**. يربط الزر التطبيق وينسخ مسار الإضافة المناسب ويفتح صفحة إعداد المتصفح. الصق المسار المنسوخ عندما يطلب المتصفح اختيار الإضافة، ثم حدّث صفحة الفيديو بعد إكمال التحميل.
+في Vydrop 4.4.22 افتح **الربط بالمتصفح** من الإعدادات في الشريط العلوي، واختر متصفحك، ثم اضغط **إعداد Chrome** أو **إعداد Edge** أو **إعداد Firefox**. يربط الزر التطبيق وينسخ مسار الإضافة المناسب ويفتح صفحة إعداد المتصفح. الصق المسار المنسوخ عندما يطلب المتصفح اختيار الإضافة، ثم حدّث صفحة الفيديو بعد إكمال التحميل.
 
 ![نافذة إعداد Vydrop الأصلية مع اختيار المتصفح وزر Set up Chrome وحالة الاتصال](https://ziadhassanein.github.io/Vydrop/images/screenshots/guided-setup-ar.png)
 
@@ -734,24 +734,24 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/download.html
 
 اختر [ملف ZIP لويندوز](https://ziadhassanein.github.io/Vydrop/ar/download.html#windows) للإصدار المستقر على الكمبيوتر، أو [ملف APK لأندرويد](https://ziadhassanein.github.io/Vydrop/ar/download.html#android) لتجربة إصدار الهاتف. تدعم النسختان العربية والإنجليزية.
 
-## أندرويد 10 أو أحدث · الإصدار التجريبي 1.0.1
+## أندرويد 10 أو أحدث · الإصدار التجريبي 1.0.2
 
-**تغيير اللغة** — يتبع Vydrop لغة الهاتف. ابحث عن «اللغة» في إعدادات الهاتف، واختر العربية أو الإنجليزية ثم أعد فتح التطبيق. يتغيّر بذلك إعداد اللغة للهاتف كله. لا يوجد في الإصدار 1.0.1 خيار مستقل للغة التطبيق.
+**تغيير اللغة** — يتبع Vydrop لغة الهاتف. ابحث عن «اللغة» في إعدادات الهاتف، واختر العربية أو الإنجليزية ثم أعد فتح التطبيق. يتغيّر بذلك إعداد اللغة للهاتف كله. لا يوجد في الإصدار 1.0.2 خيار مستقل للغة التطبيق.
 
-**أبقِ Google Play Protect مفعّلًا.** أبلغ أحد المستخدمين عن منع تثبيت الإصدار السابق 0.2.0 بمعمارية ARM64. لم يُختبر الإصدار 1.0.1 بعد على هاتف فعلي. توقّف إذا منع النظام التثبيت.
+**أبقِ Google Play Protect مفعّلًا.** أبلغ أحد المستخدمين عن منع تثبيت الإصدار السابق 0.2.0 بمعمارية ARM64. لم يُختبر الإصدار 1.0.2 بعد على هاتف فعلي. توقّف إذا منع النظام التثبيت.
 
-- [ملف ARM64 بحجم 62.2 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-arm64.apk) للهواتف التي تعمل بنظام أندرويد بمعمارية ARM ‏64 بت.
-- [الملف الشامل بحجم 207.6 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-universal.apk) لبقية الأجهزة المدعومة أو إذا لم تعرف معمارية جهازك. الميزات واحدة في الملفين.
+- [ملف ARM64 بحجم 62.2 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-arm64.apk) للهواتف التي تعمل بنظام أندرويد بمعمارية ARM ‏64 بت.
+- [الملف الشامل بحجم 207.6 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-universal.apk) لبقية الأجهزة المدعومة أو إذا لم تعرف معمارية جهازك. الميزات واحدة في الملفين.
 
-راجع [ملاحظات الإصدار](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v1.0.1) و[بصمات الملفات SHA-256](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/SHA256SUMS.txt). افتح ملف APK بعد تنزيله وراجع رسالة التثبيت في أندرويد. للتحديث من الإصدار 1.0.0 اضغط أيقونة السهمين الدائريين في التطبيق واختر **تنزيل**، ثم افتح الملف بعد اكتمال التنزيل في المتصفح.
+راجع [ملاحظات الإصدار](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v1.0.2) و[بصمات الملفات SHA-256](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/SHA256SUMS.txt). افتح ملف APK بعد تنزيله وراجع رسالة التثبيت في أندرويد. للتحديث من الإصدار 1.0.1 اضغط أيقونة السهمين الدائريين في التطبيق واختر **تنزيل**، ثم افتح الملف بعد اكتمال التنزيل في المتصفح.
 
-شارك رابطًا عامًا مع **Vydrop** أو الصقه في تبويب **إضافة**. اختر **فيديو** وحدّد الجودة المفضلة، أو اختر **صوت** وحدّد MP3 أو M4A، ثم اضغط **تنزيل**. ستجد الملف في **المكتبة** أو مجلد `Downloads/Vydrop`. قد يظهر العنوان والصورة المصغّرة في الإشعارات. [الكود المصدري ودليل بناء تطبيق أندرويد](https://github.com/ZiadHassanein/Vydrop/tree/android-v1.0.1/android)
+شارك رابطًا عامًا مع **Vydrop** أو الصقه في تبويب **إضافة**. اختر **فيديو** وحدّد الجودة المفضلة، أو اختر **صوت** وحدّد MP3 أو M4A، ثم اضغط **تنزيل**. ستجد الملف في **المكتبة** أو مجلد `Downloads/Vydrop`. قد يظهر العنوان والصورة المصغّرة في الإشعارات. [الكود المصدري ودليل بناء تطبيق أندرويد](https://github.com/ZiadHassanein/Vydrop/tree/android-v1.0.2/android)
 
 ## ويندوز 10 أو 11 بمعمارية x64 · الإصدار المستقر
 
-[تنزيل Vydrop 4.4.21 — ملف ZIP الكامل](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip) · [ملاحظات الإصدار](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.21)
+[تنزيل Vydrop 4.4.22 — ملف ZIP الكامل](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.22/Vydrop-v4.4.22-win-x64.zip) · [ملاحظات الإصدار](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.22)
 
-يحمل الإصدار 4.4.21 شعار أندرويد نفسه بشريط أحمر على شكل حرف V في ويندوز وChrome وEdge وFirefox. ويضيف قوائم «تواصل معنا» ويعالج مشكلات التنزيلات الناقصة وتشغيل التطبيق بعد انقطاع تحديث الإضافة.
+في إصدار ويندوز 4.4.22، اختر **LinkedIn** من قسم **تواصل معنا** أسفل النافذة، ثم اختر أحد الحسابين. في إصدار أندرويد 1.0.2، اضغط على أيقونة الظرف لعرض الحسابين.
 
 يحتوي ZIP على **Vydrop.exe** ومجلدَي **Browser/chromium** و**Browser/firefox**. فكّ ضغط الملف كاملًا قبل تشغيل البرنامج.
 
@@ -771,7 +771,7 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/download.html
 | المطلوب | التفاصيل |
 | --- | --- |
 | نظام التشغيل | Windows 10 أو Windows 11 بمعمارية x64 |
-| النسخة المحمولة | `Vydrop-v4.4.21-win-x64.zip`؛ فكّ المجلد كاملًا |
+| النسخة المحمولة | `Vydrop-v4.4.22-win-x64.zip`؛ فكّ المجلد كاملًا |
 | بيئة .NET | مضمّنة؛ لا تحتاج تثبيتًا منفصلًا |
 | أدوات الوسائط | تُجهّز الأدوات الناقصة عند الحاجة؛ الاستخدام الأول يحتاج اتصالًا بالإنترنت |
 | إضافة المتصفح | اختيارية لـChrome وEdge وFirefox، داخل مجلد **Browser** المرفق |
@@ -822,14 +822,14 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/
 
 يستخدم [المشروع مفتوح المصدر](https://github.com/ZiadHassanein/Vydrop) أداة yt-dlp لدعم مواقع منها يوتيوب وتيك توك وفيسبوك وVimeo. تختلف الصيغ المتاحة حسب المصدر. نزّل فقط ما تملك إذنًا بحفظه.
 
-  [تنزيل لويندوز Windows 10/11 x64 · v4.4.21 · ZIP](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip)
+  [تنزيل لويندوز Windows 10/11 x64 · v4.4.22 · ZIP](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.22/Vydrop-v4.4.22-win-x64.zip)
   [إجمالي تنزيلات إصدارات GitHub](https://github.com/ZiadHassanein/Vydrop/releases)
 
 فكّ ضغط ملف ZIP كاملًا قبل تشغيل **Vydrop.exe**. احتفظ بمجلد **Browser** إذا أردت استخدام إضافة Chromium أو Firefox بالإصدار 1.5.16. [دليل التشغيل والتحديث لويندوز](https://ziadhassanein.github.io/Vydrop/ar/download.html#windows)
 
 ## أندرويد 10 أو أحدث
 
-**[إصدار أندرويد التجريبي 1.0.1](https://ziadhassanein.github.io/Vydrop/ar/download.html#android)** · [نسخة ARM64 بحجم 62.2 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-arm64.apk) · [النسخة الشاملة بحجم 207.6 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-universal.apk)
+**[إصدار أندرويد التجريبي 1.0.2](https://ziadhassanein.github.io/Vydrop/ar/download.html#android)** · [نسخة ARM64 بحجم 62.2 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-arm64.apk) · [النسخة الشاملة بحجم 207.6 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-universal.apk)
 
 شارك الرابط مع **Vydrop**، واختر جودة الفيديو أو صيغة الصوت MP3 أو M4A، ثم اضغط **تنزيل**. تظهر الصورة المصغّرة ونسبة التقدّم في **القائمة**. افتح الملفات المكتملة من **المكتبة** أو مجلد `Downloads/Vydrop`.
 
@@ -837,7 +837,7 @@ Source: https://ziadhassanein.github.io/Vydrop/ar/
 
 ## مزايا إصدار ويندوز
 
-**Vydrop (سابقًا ViFree وYouTube Downloader)** برنامج مجاني ومفتوح المصدر بترخيص MIT لتنزيل الفيديو والصوت على Windows 10/11 x64. الإصدار **4.4.21** يستخدم yt-dlp للصفحات العامة في أكثر من ١٠٠٠ موقع مدعوم، منها YouTube وTikTok وFacebook وVimeo وX/Twitter وReddit وDailymotion ومقاطع Twitch، إضافة إلى روابط MP4 وMP3 المباشرة. صيغ الفيديو: MP4 وMKV وWebM. صيغ الصوت: MP3 وM4A وOpus وWAV وFLAC. يدعم القوائم وقائمة التنزيلات وترجمة SRT/VTT وإضافة متصفح اختيارية والعربية والإنجليزية. لا يدعم المحتوى الخاص أو الذي يتطلب تسجيل الدخول أو المحمي بتقنية DRM. تُحفظ الإعدادات والسجل والأدوات محليًا في `%LocalAppData%\YouTubeDownloader`، والتنزيلات في المجلد الذي تختاره، دون جمع بيانات استخدام.
+**Vydrop (سابقًا ViFree وYouTube Downloader)** برنامج مجاني ومفتوح المصدر بترخيص MIT لتنزيل الفيديو والصوت على Windows 10/11 x64. الإصدار **4.4.22** يستخدم yt-dlp للصفحات العامة في أكثر من ١٠٠٠ موقع مدعوم، منها YouTube وTikTok وFacebook وVimeo وX/Twitter وReddit وDailymotion ومقاطع Twitch، إضافة إلى روابط MP4 وMP3 المباشرة. صيغ الفيديو: MP4 وMKV وWebM. صيغ الصوت: MP3 وM4A وOpus وWAV وFLAC. يدعم القوائم وقائمة التنزيلات وترجمة SRT/VTT وإضافة متصفح اختيارية والعربية والإنجليزية. لا يدعم المحتوى الخاص أو الذي يتطلب تسجيل الدخول أو المحمي بتقنية DRM. تُحفظ الإعدادات والسجل والأدوات محليًا في `%LocalAppData%\YouTubeDownloader`، والتنزيلات في المجلد الذي تختاره، دون جمع بيانات استخدام.
 
 المكتبة على ويندوز مع الملفات المكتملة والبحث وتفاصيل الملف المحدد
 
@@ -1191,7 +1191,7 @@ Comoros
 
 ## Start with a precise public video link
 
-Download the [official Windows package](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip), extract the ZIP and open Vydrop.exe. Paste the video's own link, wait for checking inside the Download button, then choose output, quality and destination. A Facebook or TikTok homepage does not identify a specific video.
+Download the [official Windows package](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.22/Vydrop-v4.4.22-win-x64.zip), extract the ZIP and open Vydrop.exe. Paste the video's own link, wait for checking inside the Download button, then choose output, quality and destination. A Facebook or TikTok homepage does not identify a specific video.
 
 The optional [Chrome, Edge and Firefox companion](https://ziadhassanein.github.io/Vydrop/browser-extension-setup.html) can resolve a detected playing video and send its link to the app. It does not import browser accounts or cookies. You review the result and start the download yourself. Player structure, site changes and public access can still prevent a particular download.
 
@@ -1211,7 +1211,7 @@ Source: https://ziadhassanein.github.io/Vydrop/browser-extension-setup.html
 
 Use the optional companion to send the video you are watching to the desktop app, then review it before downloading. Setup is free. You can also paste a link directly into the app.
 
-**Use the matching package:** [Vydrop 4.4.21 for Windows](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip) includes companion **Vydrop 1.5.16**. Open **Vydrop.exe** and use its included **Browser** folder. Open the app once to register its connection automatically, then load or reload the matching companion.
+**Use the matching package:** [Vydrop 4.4.22 for Windows](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.22/Vydrop-v4.4.22-win-x64.zip) includes companion **Vydrop 1.5.16**. Open **Vydrop.exe** and use its included **Browser** folder. Open the app once to register its connection automatically, then load or reload the matching companion.
 
 **Reddit and LinkedIn:** companion 1.5.16 uses the selected Reddit main video's public playlist, including audio. On newer LinkedIn feed cards it reads that card's own post menu and matches its public embed media to the selected video image. Protected or unavailable streams still cannot be downloaded.
 
@@ -1261,7 +1261,7 @@ Keep Browser beside Vydrop.exe in the extracted app folder. The drive and folder
 
 ## 2. Connect the app and choose your browser
 
-In Vydrop 4.4.21, open **Settings → Browser integration** from the top navigation, choose your browser, then select **Set up**. The app registers its connection automatically. Set up copies the fixed extension folder path and opens the browser’s setup page. Paste the copied path when the browser asks for the extension folder. After loading the companion, refresh your video page.
+In Vydrop 4.4.22, open **Settings → Browser integration** from the top navigation, choose your browser, then select **Set up**. The app registers its connection automatically. Set up copies the fixed extension folder path and opens the browser’s setup page. Paste the copied path when the browser asks for the extension folder. After loading the companion, refresh your video page.
 
 ![Native Vydrop setup window with browser selection, Set up Chrome and connection status](https://ziadhassanein.github.io/Vydrop/images/screenshots/guided-setup-en.png)
 
@@ -1379,7 +1379,7 @@ The companion locates visible players and sends a public link after your click. 
 
 ## تفعيل الإضافة بالعربية
 
-الإضافة اختيارية ومجانية. شرح إعداد التطبيق وChrome وإرسال الفيديو أعلاه يستخدم لقطات حقيقية، بينما صور Edge وFirefox رسومات توضيحية. يتضمن إصدار **Vydrop 4.4.21** إضافة **Vydrop 1.5.16**. فكّ ضغط حزمة البرنامج وافتح **Vydrop.exe**. [افتح الشرح العربي الكامل بالصور](https://ziadhassanein.github.io/Vydrop/ar/browser-extension-setup.html).
+الإضافة اختيارية ومجانية. شرح إعداد التطبيق وChrome وإرسال الفيديو أعلاه يستخدم لقطات حقيقية، بينما صور Edge وFirefox رسومات توضيحية. يتضمن إصدار **Vydrop 4.4.22** إضافة **Vydrop 1.5.16**. فكّ ضغط حزمة البرنامج وافتح **Vydrop.exe**. [افتح الشرح العربي الكامل بالصور](https://ziadhassanein.github.io/Vydrop/ar/browser-extension-setup.html).
 
 1. **فك الضغط:** احتفظ بمجلد البرنامج في مكان دائم، وبمجلد **Browser** بجوار الملف التنفيذي.
 2. **افتح الربط بالمتصفح:** من الإعدادات في الشريط العلوي، اختر متصفحك ثم **إعداد**.
@@ -1409,9 +1409,9 @@ Source: https://ziadhassanein.github.io/Vydrop/de/
 
 # Vydrop: Videos und Audio unter Windows herunterladen
 
-[Vydrop für Windows herunterladen](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip) · Windows 10/11 x64 · v4.4.21
+[Vydrop für Windows herunterladen](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.22/Vydrop-v4.4.22-win-x64.zip) · Windows 10/11 x64 · v4.4.22
 
-Vydrop 4.4.21 von Ziad Hassanein ist ein kostenloser, quelloffener Downloader für öffentliche Videos und Audio. Die Windows-App verwendet yt-dlp und unterstützt unter anderem YouTube, TikTok, Facebook und Vimeo, sofern ein geeigneter öffentlicher Stream verfügbar ist.
+Vydrop 4.4.22 von Ziad Hassanein ist ein kostenloser, quelloffener Downloader für öffentliche Videos und Audio. Die Windows-App verwendet yt-dlp und unterstützt unter anderem YouTube, TikTok, Facebook und Vimeo, sofern ein geeigneter öffentlicher Stream verfügbar ist.
 
 ## Die Windows-App starten
 
@@ -1521,24 +1521,24 @@ Source: https://ziadhassanein.github.io/Vydrop/download.html
 
 Choose the [Windows ZIP](https://ziadhassanein.github.io/Vydrop/download.html#windows) for the stable desktop app or the [Android APK](https://ziadhassanein.github.io/Vydrop/download.html#android) to try the mobile prerelease. Both support English and Arabic.
 
-## Android 10 or later · 1.0.1 prerelease
+## Android 10 or later · 1.0.2 prerelease
 
-**Language.** Vydrop 1.0.1 follows the phone’s language. To switch, search the phone’s **Settings** for **Language** and choose English or Arabic. Reopen Vydrop. The change applies to the whole phone. This version has no separate app language setting.
+**Language.** Vydrop 1.0.2 follows the phone’s language. To switch, search the phone’s **Settings** for **Language** and choose English or Arabic. Reopen Vydrop. The change applies to the whole phone. This version has no separate app language setting.
 
-**Keep Play Protect enabled.** A user reported a block on the earlier 0.2.0 ARM64 build. Physical-device testing of 1.0.1 is pending. Stop if installation is blocked.
+**Keep Play Protect enabled.** A user reported a block on the earlier 0.2.0 ARM64 build. Physical-device testing of 1.0.2 is pending. Stop if installation is blocked.
 
-- [ARM64 APK, 62.2 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-arm64.apk) for phones running 64-bit ARM Android.
-- [Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-universal.apk) for other supported devices or if you are unsure. Both APKs have the same features.
+- [ARM64 APK, 62.2 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-arm64.apk) for phones running 64-bit ARM Android.
+- [Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-universal.apk) for other supported devices or if you are unsure. Both APKs have the same features.
 
-Check the [release notes](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v1.0.1) and [SHA-256 checksums](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/SHA256SUMS.txt). Open the downloaded APK and review Android’s installation prompt. To update from 1.0.0, tap the circular arrows in Vydrop, select **Download** and open the APK when the browser finishes.
+Check the [release notes](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v1.0.2) and [SHA-256 checksums](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/SHA256SUMS.txt). Open the downloaded APK and review Android’s installation prompt. To update from 1.0.1, tap the circular arrows in Vydrop, select **Download** and open the APK when the browser finishes.
 
-Share a public link with **Vydrop** or paste it in **Add**. Select **Video** and a preferred quality, or **Audio** and MP3 or M4A. Confirm **Download**. Look in **Library** or `Downloads/Vydrop` for the saved file. The video title and artwork can appear in notifications. [Android source and build guide](https://github.com/ZiadHassanein/Vydrop/tree/android-v1.0.1/android)
+Share a public link with **Vydrop** or paste it in **Add**. Select **Video** and a preferred quality, or **Audio** and MP3 or M4A. Confirm **Download**. Look in **Library** or `Downloads/Vydrop` for the saved file. The video title and artwork can appear in notifications. [Android source and build guide](https://github.com/ZiadHassanein/Vydrop/tree/android-v1.0.2/android)
 
 ## Windows 10 or 11 · x64 stable release
 
-[Download Vydrop 4.4.21 — Complete ZIP](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip) · [Release notes](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.21)
+[Download Vydrop 4.4.22 — Complete ZIP](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.22/Vydrop-v4.4.22-win-x64.zip) · [Release notes](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.22)
 
-Version 4.4.21 brings the red ribbon V from Android to Windows, Chrome, Edge and Firefox. It also adds **Contact us** menus and fixes problems with incomplete downloads and startup after an interrupted extension update.
+In Windows 4.4.22, choose **LinkedIn** in the **Contact us** footer and select a profile. In Android 1.0.2, tap the envelope to see both profiles.
 
 The ZIP contains **Vydrop.exe**, **Browser/chromium** and **Browser/firefox**. Extract the entire archive before opening the app.
 
@@ -1558,7 +1558,7 @@ The companion opens a format and quality menu. Confirm Download to start the cho
 | Item | What you need |
 | --- | --- |
 | Operating system | Windows 10 or Windows 11, x64 |
-| Portable app | `Vydrop-v4.4.21-win-x64.zip`; extract the complete folder |
+| Portable app | `Vydrop-v4.4.22-win-x64.zip`; extract the complete folder |
 | .NET | Included in the package; no separate runtime installation |
 | Media tools | Missing tools are prepared when needed; first use needs an internet connection |
 | Browser companion | Optional Chrome, Edge or Firefox companion, inside the app's **Browser** folder |
@@ -1601,9 +1601,9 @@ Source: https://ziadhassanein.github.io/Vydrop/en-us/
 
 # Vydrop: a free video downloader for Windows
 
-[Download Vydrop for Windows](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip) · Windows 10/11 x64 · v4.4.21
+[Download Vydrop for Windows](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.22/Vydrop-v4.4.22-win-x64.zip) · Windows 10/11 x64 · v4.4.22
 
-Vydrop 4.4.21 is a free, open-source video and audio downloader by Ziad Hassanein. This guide uses US English. The desktop app runs on Windows 10 or 11, x64, and its interface supports English and Arabic. The same official download is used worldwide.
+Vydrop 4.4.22 is a free, open-source video and audio downloader by Ziad Hassanein. This guide uses US English. The desktop app runs on Windows 10 or 11, x64, and its interface supports English and Arabic. The same official download is used worldwide.
 
 ## Get the portable Windows app
 
@@ -1677,9 +1677,9 @@ Source: https://ziadhassanein.github.io/Vydrop/es/
 
 # Vydrop: descargar vídeos y audio en Windows
 
-[Descargar Vydrop para Windows](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip) · Windows 10/11 x64 · v4.4.21
+[Descargar Vydrop para Windows](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.22/Vydrop-v4.4.22-win-x64.zip) · Windows 10/11 x64 · v4.4.22
 
-Vydrop 4.4.21, de Ziad Hassanein, es un programa gratuito y de código abierto para guardar vídeos públicos y audio. Usa yt-dlp para sitios compatibles, como YouTube, TikTok, Facebook o Vimeo. La descarga depende del acceso público al vídeo y de los formatos que facilite la fuente.
+Vydrop 4.4.22, de Ziad Hassanein, es un programa gratuito y de código abierto para guardar vídeos públicos y audio. Usa yt-dlp para sitios compatibles, como YouTube, TikTok, Facebook o Vimeo. La descarga depende del acceso público al vídeo y de los formatos que facilite la fuente.
 
 ## Abrir el programa en Windows
 
@@ -1741,9 +1741,9 @@ Source: https://ziadhassanein.github.io/Vydrop/fr/
 
 # Vydrop : télécharger des vidéos et de l’audio sur Windows
 
-[Télécharger Vydrop pour Windows](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip) · Windows 10/11 x64 · v4.4.21
+[Télécharger Vydrop pour Windows](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.22/Vydrop-v4.4.22-win-x64.zip) · Windows 10/11 x64 · v4.4.22
 
-Vydrop 4.4.21 est un logiciel libre et gratuit de Ziad Hassanein pour enregistrer des vidéos publiques et leur audio sur Windows 10 ou 11 x64. Il prend en charge YouTube, TikTok, Facebook, Vimeo et d’autres sites compatibles avec yt-dlp. Le téléchargement dépend de l’accès au média et des formats disponibles.
+Vydrop 4.4.22 est un logiciel libre et gratuit de Ziad Hassanein pour enregistrer des vidéos publiques et leur audio sur Windows 10 ou 11 x64. Il prend en charge YouTube, TikTok, Facebook, Vimeo et d’autres sites compatibles avec yt-dlp. Le téléchargement dépend de l’accès au média et des formats disponibles.
 
 ## Installer et lancer Vydrop
 
@@ -1809,14 +1809,14 @@ Source: https://ziadhassanein.github.io/Vydrop/
 
 The [open-source project](https://github.com/ZiadHassanein/Vydrop) uses yt-dlp for sites including YouTube, TikTok, Facebook and Vimeo. Available formats depend on the source. Only save media you have permission to download.
 
-  [Download for Windows Windows 10/11 x64 · v4.4.21 · ZIP](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip)
+  [Download for Windows Windows 10/11 x64 · v4.4.22 · ZIP](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.22/Vydrop-v4.4.22-win-x64.zip)
   [Total GitHub release downloads](https://github.com/ZiadHassanein/Vydrop/releases)
 
 Extract the complete ZIP before opening **Vydrop.exe**. Keep the **Browser** folder for the optional Chromium and Firefox companion 1.5.16. [Windows installation and updates](https://ziadhassanein.github.io/Vydrop/download.html#windows)
 
 ## Android 10 and later
 
-**[Android 1.0.1 prerelease](https://ziadhassanein.github.io/Vydrop/download.html#android)** · [ARM64 APK, 62.2 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-arm64.apk) · [Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-universal.apk)
+**[Android 1.0.2 prerelease](https://ziadhassanein.github.io/Vydrop/download.html#android)** · [ARM64 APK, 62.2 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-arm64.apk) · [Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-universal.apk)
 
 Share a link to **Vydrop**, choose a video quality or an audio format (MP3 or M4A), then tap **Download**. Follow progress in **Queue**. Open completed files in **Library** or `Downloads/Vydrop`.
 
@@ -1824,7 +1824,7 @@ This prerelease still needs physical-device testing. Keep Play Protect enabled a
 
 ## Windows at a glance
 
-**Vydrop (formerly ViFree and YouTube Downloader)** is a free, MIT-licensed video and audio downloader for Windows 10/11 x64. Version **4.4.21** uses yt-dlp for public pages from 1,000+ supported sites, including YouTube, TikTok, Facebook, Vimeo, X/Twitter, Reddit, Dailymotion and Twitch clips, plus direct MP4/MP3 links. Video outputs: MP4, MKV, WebM. Audio outputs: MP3, M4A, Opus, WAV, FLAC. It supports playlists, queues, SRT/VTT subtitles, an optional browser companion, English and Arabic. Private, sign-in-only and DRM-protected media are unsupported. Settings, history and media tools stay locally in `%LocalAppData%\YouTubeDownloader`; downloads use your chosen folder. Vydrop has no telemetry.
+**Vydrop (formerly ViFree and YouTube Downloader)** is a free, MIT-licensed video and audio downloader for Windows 10/11 x64. Version **4.4.22** uses yt-dlp for public pages from 1,000+ supported sites, including YouTube, TikTok, Facebook, Vimeo, X/Twitter, Reddit, Dailymotion and Twitch clips, plus direct MP4/MP3 links. Video outputs: MP4, MKV, WebM. Audio outputs: MP3, M4A, Opus, WAV, FLAC. It supports playlists, queues, SRT/VTT subtitles, an optional browser companion, English and Arabic. Private, sign-in-only and DRM-protected media are unsupported. Settings, history and media tools stay locally in `%LocalAppData%\YouTubeDownloader`; downloads use your chosen folder. Vydrop has no telemetry.
 
 Windows Library with search, completed media and details of the selected file
 

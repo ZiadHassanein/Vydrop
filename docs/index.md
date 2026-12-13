@@ -17,9 +17,9 @@ last_reviewed: 2026-12-13
 The [open-source project](https://github.com/ZiadHassanein/Vydrop) uses yt-dlp for sites including YouTube, TikTok, Facebook and Vimeo. Available formats depend on the source. Only save media you have permission to download.
 
 <div class="download-block">
-  <a class="download" href="https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip">
+  <a class="download" href="https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.22/Vydrop-v4.4.22-win-x64.zip">
     <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4v17m-7-7 7 7 7-7M5 23v5h22v-5"/></svg>
-    <span class="download-copy"><span class="download-title">Download for Windows</span><span class="download-meta">Windows 10/11 x64 · v4.4.21 · ZIP</span></span>
+    <span class="download-copy"><span class="download-title">Download for Windows</span><span class="download-meta">Windows 10/11 x64 · v4.4.22 · ZIP</span></span>
   </a>
   <a class="download-count" href="https://github.com/ZiadHassanein/Vydrop/releases"><img src="https://img.shields.io/github/downloads/ZiadHassanein/Vydrop/total?label=release%20downloads&amp;color=CB2D42" alt="Total GitHub release downloads" height="20"></a>
 </div>
@@ -28,7 +28,7 @@ Extract the complete ZIP before opening **Vydrop.exe**. Keep the **Browser** fol
 
 ## Android 10 and later
 
-**[Android 1.0.1 prerelease](download.md#android)** · [ARM64 APK, 62.2 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-arm64.apk) · [Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-universal.apk)
+**[Android 1.0.2 prerelease](download.md#android)** · [ARM64 APK, 62.2 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-arm64.apk) · [Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-universal.apk)
 
 Share a link to **Vydrop**, choose a video quality or an audio format (MP3 or M4A), then tap **Download**. Follow progress in **Queue**. Open completed files in **Library** or `Downloads/Vydrop`.
 

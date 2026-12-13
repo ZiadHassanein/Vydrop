@@ -4,6 +4,12 @@ All notable user-facing changes are recorded here. Use the versioned release lin
 
 ## [Unreleased]
 
+## [4.4.22] - 2026-12-13
+
+### Changed
+
+- Choose **LinkedIn** under **Contact us** in the Windows footer to pick either profile. The same choice is available in Android 1.0.2 under the envelope icon.
+
 ## [4.4.21] - 2026-12-13
 
 ### Changed
@@ -334,6 +340,7 @@ All notable user-facing changes are recorded here. Use the versioned release lin
 - Builds run the recommended .NET analyzers and code-style rules with warnings treated as errors; sources use file-scoped namespaces and an explicit line-ending policy.
 
 [Unreleased]: https://github.com/ZiadHassanein/Vydrop/tree/main
+[4.4.22]: https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.22
 [4.4.21]: https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.21
 [4.4.20]: https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.20
 [4.3.0]: https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.3.0

@@ -2,10 +2,10 @@ Third-party components used by Vydrop
 
 The MIT license in LICENSE covers Vydrop's original code. Third-party components retain their own licenses. The two platforms distribute media tools differently.
 
-Android 1.0.1 prerelease
+Android 1.0.2 prerelease
 ------------------------
 
-Both APKs include native media tools. The Android source, build configuration and Gradle dependencies are at https://github.com/ZiadHassanein/Vydrop/tree/android-v1.0.1/android
+Both APKs include native media tools. The Android source, build configuration and Gradle dependencies are at https://github.com/ZiadHassanein/Vydrop/tree/android-v1.0.2/android
 
 The Android build uses the library, common and ffmpeg artifacts from io.github.junkfood02.youtubedl-android 0.18.1. The Maven metadata for these artifacts declares GPL-3.0. The distribution includes Python, QuickJS, FFmpeg and FFprobe.
 Upstream release: https://github.com/yausername/youtubedl-android/releases/tag/0.18.1

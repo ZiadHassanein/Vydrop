@@ -1,22 +1,22 @@
 [
   {
-    "tag_name": "android-v1.0.1",
+    "tag_name": "android-v1.0.2",
     "draft": false,
     "prerelease": true,
     "assets": [
       {
-        "name": "Vydrop-Android-1.0.1-arm64.apk",
+        "name": "Vydrop-Android-1.0.2-arm64.apk",
         "size": 62247314,
-        "digest": "sha256:ee02d475e95e3e5536029ebd6c02f5161630d463b9e799e7e9f54c7e5f4726a5",
+        "digest": "sha256:cd8d0cf7efd4116a0781b192efd2562aeec43f9ea310dc8f3497469b110fd044",
         "state": "uploaded",
-        "browser_download_url": "https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-arm64.apk"
+        "browser_download_url": "https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-arm64.apk"
       },
       {
-        "name": "Vydrop-Android-1.0.1-universal.apk",
+        "name": "Vydrop-Android-1.0.2-universal.apk",
         "size": 207619722,
-        "digest": "sha256:31cf3062a84671c4406575acf71e0446f1d1c873d0f9ed50d15142d38fe9f2e2",
+        "digest": "sha256:d5642670ebd8c4ea082844697b13546d43d8c078d86c986828f1001117232ba0",
         "state": "uploaded",
-        "browser_download_url": "https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-universal.apk"
+        "browser_download_url": "https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-universal.apk"
       }
     ]
   }

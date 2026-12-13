@@ -1,2 +1,2 @@
-param([string]$Version='4.4.21', [switch]$Preview)
+param([string]$Version='4.4.22', [switch]$Preview)
 & (Join-Path $PSScriptRoot 'package.ps1') -Version $Version -Preview:$Preview

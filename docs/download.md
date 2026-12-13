@@ -15,26 +15,26 @@ Choose the [Windows ZIP](#windows) for the stable desktop app or the [Android AP
 
 <a id="android"></a>
 
-## Android 10 or later · 1.0.1 prerelease
+## Android 10 or later · 1.0.2 prerelease
 
-**Language.** Vydrop 1.0.1 follows the phone’s language. To switch, search the phone’s **Settings** for **Language** and choose English or Arabic. Reopen Vydrop. The change applies to the whole phone. This version has no separate app language setting.
+**Language.** Vydrop 1.0.2 follows the phone’s language. To switch, search the phone’s **Settings** for **Language** and choose English or Arabic. Reopen Vydrop. The change applies to the whole phone. This version has no separate app language setting.
 
-**Keep Play Protect enabled.** A user reported a block on the earlier 0.2.0 ARM64 build. Physical-device testing of 1.0.1 is pending. Stop if installation is blocked.
+**Keep Play Protect enabled.** A user reported a block on the earlier 0.2.0 ARM64 build. Physical-device testing of 1.0.2 is pending. Stop if installation is blocked.
 
-- [ARM64 APK, 62.2 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-arm64.apk) for phones running 64-bit ARM Android.
-- [Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-universal.apk) for other supported devices or if you are unsure. Both APKs have the same features.
+- [ARM64 APK, 62.2 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-arm64.apk) for phones running 64-bit ARM Android.
+- [Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-universal.apk) for other supported devices or if you are unsure. Both APKs have the same features.
 
-Check the [release notes](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v1.0.1) and [SHA-256 checksums](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/SHA256SUMS.txt). Open the downloaded APK and review Android’s installation prompt. To update from 1.0.0, tap the circular arrows in Vydrop, select **Download** and open the APK when the browser finishes.
+Check the [release notes](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v1.0.2) and [SHA-256 checksums](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/SHA256SUMS.txt). Open the downloaded APK and review Android’s installation prompt. To update from 1.0.1, tap the circular arrows in Vydrop, select **Download** and open the APK when the browser finishes.
 
-Share a public link with **Vydrop** or paste it in **Add**. Select **Video** and a preferred quality, or **Audio** and MP3 or M4A. Confirm **Download**. Look in **Library** or `Downloads/Vydrop` for the saved file. The video title and artwork can appear in notifications. [Android source and build guide](https://github.com/ZiadHassanein/Vydrop/tree/android-v1.0.1/android)
+Share a public link with **Vydrop** or paste it in **Add**. Select **Video** and a preferred quality, or **Audio** and MP3 or M4A. Confirm **Download**. Look in **Library** or `Downloads/Vydrop` for the saved file. The video title and artwork can appear in notifications. [Android source and build guide](https://github.com/ZiadHassanein/Vydrop/tree/android-v1.0.2/android)
 
 <a id="windows"></a>
 
 ## Windows 10 or 11 · x64 stable release
 
-[Download Vydrop 4.4.21 — Complete ZIP](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip) · [Release notes](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.21)
+[Download Vydrop 4.4.22 — Complete ZIP](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.22/Vydrop-v4.4.22-win-x64.zip) · [Release notes](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.22)
 
-Version 4.4.21 brings the red ribbon V from Android to Windows, Chrome, Edge and Firefox. It also adds **Contact us** menus and fixes problems with incomplete downloads and startup after an interrupted extension update.
+In Windows 4.4.22, choose **LinkedIn** in the **Contact us** footer and select a profile. In Android 1.0.2, tap the envelope to see both profiles.
 
 The ZIP contains **Vydrop.exe**, **Browser/chromium** and **Browser/firefox**. Extract the entire archive before opening the app.
 
@@ -54,7 +54,7 @@ The companion opens a format and quality menu. Confirm Download to start the cho
 | Item | What you need |
 | --- | --- |
 | Operating system | Windows 10 or Windows 11, x64 |
-| Portable app | `Vydrop-v4.4.21-win-x64.zip`; extract the complete folder |
+| Portable app | `Vydrop-v4.4.22-win-x64.zip`; extract the complete folder |
 | .NET | Included in the package; no separate runtime installation |
 | Media tools | Missing tools are prepared when needed; first use needs an internet connection |
 | Browser companion | Optional Chrome, Edge or Firefox companion, inside the app's **Browser** folder |

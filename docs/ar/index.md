@@ -17,9 +17,9 @@ last_reviewed: 2026-12-13
 يستخدم [المشروع مفتوح المصدر](https://github.com/ZiadHassanein/Vydrop) أداة yt-dlp لدعم مواقع منها يوتيوب وتيك توك وفيسبوك وVimeo. تختلف الصيغ المتاحة حسب المصدر. نزّل فقط ما تملك إذنًا بحفظه.
 
 <div class="download-block">
-  <a class="download" href="https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.21/Vydrop-v4.4.21-win-x64.zip">
+  <a class="download" href="https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.22/Vydrop-v4.4.22-win-x64.zip">
     <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4v17m-7-7 7 7 7-7M5 23v5h22v-5"/></svg>
-    <span class="download-copy"><span class="download-title">تنزيل لويندوز</span><span class="download-meta"><bdi>Windows 10/11 x64 · v4.4.21 · ZIP</bdi></span></span>
+    <span class="download-copy"><span class="download-title">تنزيل لويندوز</span><span class="download-meta"><bdi>Windows 10/11 x64 · v4.4.22 · ZIP</bdi></span></span>
   </a>
   <a class="download-count" href="https://github.com/ZiadHassanein/Vydrop/releases"><img src="https://img.shields.io/github/downloads/ZiadHassanein/Vydrop/total?label=release%20downloads&amp;color=CB2D42" alt="إجمالي تنزيلات إصدارات GitHub" height="20"></a>
 </div>
@@ -28,7 +28,7 @@ last_reviewed: 2026-12-13
 
 ## أندرويد 10 أو أحدث
 
-**[إصدار أندرويد التجريبي 1.0.1](download.md#android)** · [نسخة ARM64 بحجم 62.2 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-arm64.apk) · [النسخة الشاملة بحجم 207.6 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.1/Vydrop-Android-1.0.1-universal.apk)
+**[إصدار أندرويد التجريبي 1.0.2](download.md#android)** · [نسخة ARM64 بحجم 62.2 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-arm64.apk) · [النسخة الشاملة بحجم 207.6 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-universal.apk)
 
 شارك الرابط مع **Vydrop**، واختر جودة الفيديو أو صيغة الصوت MP3 أو M4A، ثم اضغط **تنزيل**. تظهر الصورة المصغّرة ونسبة التقدّم في **القائمة**. افتح الملفات المكتملة من **المكتبة** أو مجلد `Downloads/Vydrop`.
 
