@@ -333,7 +333,7 @@ The user rejected the pink/purple surface treatment. Native navigation uses pale
 
 ## Contact placement
 
-A persistent contact footer occupies its own auto-sized row below the workspace, with Surface background, a one-pixel Divider at the top and 16 × 4 DIP insets. Its localized Contact me label uses 12-DIP Muted text; direct GitHub, LinkedIn and Email actions use 16-DIP line icons, 12-DIP labels and 36-DIP button heights. Keep the normal buttons transparent with the same Muted icon/text color; only hover turns them Accent. Keyboard focus retains the shared focus indicator without leaving one contact link red. The row remains visible across app pages, follows English/Arabic direction and exposes the existing SocialCommand destinations in tooltips. Do not add the author's name or a byline. Remove the Settings duplicate.
+A persistent contact footer occupies its own auto-sized row below the workspace, with a Surface background, a one-pixel Divider at the top and 16 × 4 DIP insets. Its localized Contact us label uses 12-DIP Muted text. GitHub, LinkedIn and Email use 16-DIP line icons, 12-DIP labels and 36-DIP button heights. An upward chevron on GitHub and Email opens a menu above the button. Keep handles and email addresses left-to-right in both languages. LinkedIn opens directly. Keep all three buttons transparent with the same Muted icon and text color. Hover turns them Accent. Keyboard focus uses the shared focus indicator. The row follows English and Arabic direction and shows destinations in tooltips. Keep names and bylines out of the footer.
 
 
 ## Library and Queue separation

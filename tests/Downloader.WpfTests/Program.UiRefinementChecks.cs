@@ -19,7 +19,7 @@ internal static partial class Program
         foreach (string language in new[] { "en", "ar" }) foreach (bool dark in new[] { true, false })
         {
             model.SelectLanguageCommand.Execute(language); if (model.IsDark != dark) model.ThemeCommand.Execute(null);
-            Check(model.ContactLabel == (language == "ar" ? "تواصل معي" : "Contact me"), "The contact action has the same meaning in " + language);
+            Check(model.ContactLabel == (language == "ar" ? "تواصل معنا" : "Contact us"), "The contact action has the same meaning in " + language);
             await Task.Delay(350); window.UpdateLayout();
             Capture(window, System.IO.Path.Combine(captures, "refined-ready-" + language + (dark ? "-dark" : "-light") + ".png"));
             model.SettingsVisible = true;

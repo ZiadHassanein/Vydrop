@@ -5,7 +5,10 @@ labels: [bug]
 body:
   - type: markdown
     attributes:
-      value: "Include only public, non-sensitive information. Never post cookies, passwords, tokens, private URLs or personal paths. لا ترسل كلمات مرور أو ملفات تعريف ارتباط أو روابط خاصة."
+      value: |
+        This report is public. Remove passwords, cookies, tokens, private links and personal paths from messages and screenshots. Check notification previews too.
+
+        البلاغ علني. احذف كلمات المرور وملفات تعريف الارتباط والرموز والروابط الخاصة والمسارات الشخصية من الرسائل والصور، وراجع الإشعارات الظاهرة في الصور.
   - type: input
     id: version
     attributes:
@@ -13,15 +16,20 @@ body:
     validations:
       required: true
   - type: input
-    id: windows
+    id: platform
     attributes:
-      label: Windows version and display scale / إصدار ويندوز ومقياس العرض
+      label: Operating system and device / نظام التشغيل والجهاز
+      description: |
+        On Android include the OS version, phone model and APK variant if known. On Windows include the OS version and display scale.
+        على أندرويد اذكر الإصدار وطراز الهاتف ونوع ملف APK إن أمكن. على ويندوز اذكر الإصدار ومقياس العرض.
+      placeholder: Android 14, Pixel 7, ARM64 / Windows 11, 125%
     validations:
       required: true
   - type: input
     id: public-link
     attributes:
-      label: Public video link, if safe to share / رابط عام إن أمكن مشاركته
+      label: Public media page, if safe to share / رابط صفحة عامة إن أمكن مشاركته
+      description: Use the public page link. Omit signed download URLs. أرسل رابط الصفحة العامة وتجنّب روابط التنزيل الموقّعة.
   - type: textarea
     id: steps
     attributes:

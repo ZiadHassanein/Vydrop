@@ -1,40 +1,48 @@
 ---
-title: "Vydrop — Official Video & Audio Downloader for Windows"
-description: "Download public video and audio from YouTube, TikTok, Facebook and 1,000+ sites. Free Windows app with Arabic, playlists, subtitles and browser setup."
+title: "Vydrop — Video and audio downloader for Windows and Android"
+description: "Get the stable Windows ZIP or Android prerelease APK. Save public videos or audio, choose quality and track downloads in English or Arabic."
 lang: en
 dir: ltr
 alternate: true
 english: /
 arabic: /ar/
 home: true
-last_reviewed: 2026-10-24
+last_reviewed: 2026-12-13
 ---
 
-# Vydrop: free video and audio downloader for Windows
+# Vydrop for Windows and Android
 
-**Vydrop** is a free, open-source video and audio downloader for Windows by [Ziad Hassanein](https://github.com/ZiadHassanein). This is the official Vydrop website; [Windows downloads](download.md) and [source code](https://github.com/ZiadHassanein/Vydrop) come from the same project.
+**Vydrop** is a free video and audio downloader with English and Arabic controls. Choose the stable Windows app for playlists, subtitles and browser integration, or try the Android prerelease to share a link from another app.
 
-Download from YouTube, TikTok, Facebook, Vimeo and 1,000+ sites, powered by yt-dlp, with English and Arabic interfaces.
+The [open-source project](https://github.com/ZiadHassanein/Vydrop) uses yt-dlp for sites including YouTube, TikTok, Facebook and Vimeo. Available formats depend on the source. Only save media you have permission to download.
 
 <div class="download-block">
   <a class="download" href="https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip">
     <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4v17m-7-7 7 7 7-7M5 23v5h22v-5"/></svg>
-    <span class="download-copy"><span class="download-title">Download Vydrop ZIP</span><span class="download-meta">Windows 10/11 x64 · v4.4.20 · ZIP</span></span>
+    <span class="download-copy"><span class="download-title">Download for Windows</span><span class="download-meta">Windows 10/11 x64 · v4.4.20 · ZIP</span></span>
   </a>
   <a class="download-count" href="https://github.com/ZiadHassanein/Vydrop/releases"><img src="https://img.shields.io/github/downloads/ZiadHassanein/Vydrop/total?label=release%20downloads&amp;color=CB2D42" alt="Total GitHub release downloads" height="20"></a>
 </div>
 
-Includes **Vydrop.exe** and the **Browser** folder with Chromium and Firefox companion 1.5.15. Extract the complete ZIP before opening the app.
+Extract the complete ZIP before opening **Vydrop.exe**. Keep the **Browser** folder for the optional Chromium and Firefox companion 1.5.15. [Windows installation and updates](download.md#windows)
 
-## At a glance
+## Android 10 and later
+
+**[Android 0.3.2 prerelease](download.md#android)** · [ARM64 APK, 62.2 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.2/Vydrop-Android-0.3.2-arm64.apk) · [Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.2/Vydrop-Android-0.3.2-universal.apk)
+
+Share a link to **Vydrop**, choose a video quality or an audio format (MP3 or M4A), then tap **Download**. Follow progress in **Queue**. Open completed files in **Library** or `Downloads/Vydrop`.
+
+This prerelease still needs physical-device testing. Keep Play Protect enabled and stop if installation is blocked.
+
+## Windows at a glance
 
 {% include facts.md %}
 
-<figure><picture><source media="(prefers-color-scheme: dark)" srcset="images/screenshots/vydrop-dark-en-manager.png"><img src="images/screenshots/vydrop-light-en-manager.png" width="1280" height="761" alt="Vydrop 4.4.19 Library with completed media, search and a selected-file inspector"></picture><figcaption>Vydrop 4.4.19, captured from the native Windows app with example downloads. No mouse pointer.</figcaption></figure>
+<figure><picture><source media="(prefers-color-scheme: dark)" srcset="images/screenshots/vydrop-dark-en-manager.png"><img src="images/screenshots/vydrop-light-en-manager.png" width="1280" height="761" alt="Windows Library with search, completed media and details of the selected file"></picture><figcaption>Vydrop 4.4.20 for Windows, rendered with sample downloads.</figcaption></figure>
 
 **Library** contains completed video and audio files. **Queue** contains waiting, downloading, paused and failed jobs, with its own search, status filters and start/pause controls. Starting a download opens Queue and selects the transfer; completed files appear in Library. **Add download**, Settings and History use the same workspace.
 
-<figure><picture><source media="(prefers-color-scheme: dark)" srcset="images/screenshots/vydrop-dark-en-queue.png"><img src="images/screenshots/vydrop-light-en-queue.png" width="1280" height="761" loading="lazy" alt="Vydrop 4.4.19 Queue with paused and waiting example jobs, status filters and transfer details"></picture><figcaption>Queue keeps unfinished work separate from completed media. Native app capture with example jobs.</figcaption></figure>
+<figure><picture><source media="(prefers-color-scheme: dark)" srcset="images/screenshots/vydrop-dark-en-queue.png"><img src="images/screenshots/vydrop-light-en-queue.png" width="1280" height="761" loading="lazy" alt="Windows Queue with status filters and transfer details"></picture><figcaption>Sample downloads in the Windows 4.4.20 Queue. Use the status filters to find unfinished work.</figcaption></figure>
 
 Each link in **Add to queue** automatically loads its available output formats and qualities. Choose Video or Audio independently for each link; there is no separate format-check button.
 
@@ -42,7 +50,7 @@ Each link in **Add to queue** automatically loads its available output formats a
 
 Read the [US English](en-us/index.md), [Arabic](ar/index.md), [French](fr/index.md), [German](de/index.md) or [Spanish](es/index.md) guide. The desktop app itself supports English and Arabic. The [Arabic regional terminology guide](arabic-regional-guide.md) maps illustrative wording from 22 countries to the app's video, audio and subtitle controls.
 
-## Start with a public video link
+## Start with a public video link on Windows
 
 New to the app? Read the [official download, installation and update guide](download.md). If you downloaded GitHub's source ZIP, this guide shows which release asset contains the ready-to-run Windows app.
 
@@ -85,7 +93,7 @@ See [supported sites and limitations](supported-sites.md). Public pages are rout
 
 Vydrop makes formats, detected quality, progress and completed files available in one local interface. The table describes workflows, not a safety ranking of other products.
 
-## Frequently asked questions
+## Windows questions
 
 ### Can Vydrop download videos from sites other than YouTube?
 

@@ -88,8 +88,10 @@ public sealed partial class DesktopActions
     internal static string ContactUrl(string kind) => kind switch
     {
         "github" => "https://github.com/ZiadHassanein",
+        "github-heba" => "https://github.com/heba00537-web",
         "linkedin" => "https://www.linkedin.com/in/ziad-hassanein/",
         "email" => "mailto:ziadmuhammed501@gmail.com",
+        "email-heba" => "mailto:heba00537@gmail.com",
         _ => null
     };
 

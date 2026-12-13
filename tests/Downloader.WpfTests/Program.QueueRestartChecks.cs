@@ -58,12 +58,12 @@ internal static partial class Program
             {
                 var deadline = Stopwatch.StartNew();
                 string marker = Path.Combine(root, "ready-to-terminate.json");
-                while (!File.Exists(marker) && !child.HasExited && deadline.Elapsed < TimeSpan.FromSeconds(60)) Thread.Sleep(100);
+                while (!File.Exists(marker) && !child.HasExited && deadline.Elapsed < TimeSpan.FromSeconds(180)) Thread.Sleep(100);
                 if (!File.Exists(marker)) throw new TimeoutException("The owned download process did not reach its interruption checkpoint.");
                 child.Kill(entireProcessTree: true);
                 killed = true;
             }
-            if (!child.WaitForExit(180000)) throw new TimeoutException("The queue restart phase did not finish: " + phase);
+            if (!child.WaitForExit(420000)) throw new TimeoutException("The queue restart phase did not finish: " + phase);
         }
         finally
         {
@@ -89,7 +89,11 @@ internal static partial class Program
         string toolsRoot = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Microsoft", "WinGet", "Links");
         var tools = ToolSet.Validated(Path.Combine(toolsRoot, "yt-dlp.exe"), Path.Combine(toolsRoot, "ffmpeg.exe"), Path.Combine(toolsRoot, "ffprobe.exe"), Path.Combine(toolsRoot, "deno.exe"));
         var service = new DownloadService(new YtDlpProvider(tools), new LocalPlaylistStorage(Path.Combine(root, "playlist-state")));
-        var window = new MainWindow(service, new SettingsRepository(root), new FixtureThumbnailLoader()) { ShowActivated = false, ShowInTaskbar = false };
+        var window = new MainWindow(service, new SettingsRepository(root), new FixtureThumbnailLoader())
+        {
+            WindowStartupLocation = WindowStartupLocation.Manual, Left = -32000, Top = -32000,
+            ShowActivated = false, ShowInTaskbar = false
+        };
         var model = (MainViewModel)window.DataContext;
         Exception failure = null;
         window.ContentRendered += async (_, _) =>
@@ -122,7 +126,7 @@ internal static partial class Program
                 {
                     var running = model.QueueStartCommand.ExecuteAsync(null);
                     var deadline = Stopwatch.StartNew();
-                    while (PartialBytes(root) < 256 * 1024 && !running.IsCompleted && deadline.Elapsed < TimeSpan.FromSeconds(55)) await Task.Delay(50);
+                    while (PartialBytes(root) < 256 * 1024 && !running.IsCompleted && deadline.Elapsed < TimeSpan.FromSeconds(150)) await Task.Delay(50);
                     Check(!running.IsCompleted && model.Queue.Entries[0].State == QueueState.Downloading && model.Queue.Entries[1].State == QueueState.Pending && PartialBytes(root) >= 256 * 1024,
                         "A real yt-dlp download has saved partial bytes while the next queued job still waits");
                     Capture(window, Path.Combine(root, "before-interruption.png"));
@@ -160,7 +164,7 @@ internal static partial class Program
                     {
                         if (progress.Stage == "Downloading" && progress.Percent > 0) firstProgress ??= progress.Percent;
                     };
-                    await model.QueuePrimaryCommand.ExecuteAsync(null).WaitAsync(TimeSpan.FromSeconds(120));
+                    await model.QueuePrimaryCommand.ExecuteAsync(null).WaitAsync(TimeSpan.FromSeconds(360));
                     Check(!lostSavedPercent, "Resuming preserves the saved percentage through real metadata and connection setup");
                     Check(model.Queue.Entries.All(e => e.State == QueueState.Completed), "Resuming completes the interrupted job and the remaining queued job");
                     long referenceLength = new FileInfo(Path.Combine(Directory.GetParent(root).FullName, "reference.mp4")).Length;

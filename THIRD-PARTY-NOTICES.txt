@@ -1,6 +1,33 @@
-Third-party components used by YouTube Downloader
+Third-party components used by Vydrop
 
-The app privately acquires unmodified media tools from the pinned vendor releases below. They are separate programs, not linked into the application. No tools are redistributed in the app ZIP. Keep their notices with cached copies.
+The MIT license in LICENSE covers Vydrop's original code. Third-party components retain their own licenses. The two platforms distribute media tools differently.
+
+Android 0.3.2 prerelease
+------------------------
+
+Both APKs include native media tools. The Android source, build configuration and Gradle dependencies are at https://github.com/ZiadHassanein/Vydrop/tree/android-v0.3.2/android
+
+The Android build uses the library, common and ffmpeg artifacts from io.github.junkfood02.youtubedl-android 0.18.1. The Maven metadata for these artifacts declares GPL-3.0. The distribution includes Python, QuickJS, FFmpeg and FFprobe.
+Upstream release: https://github.com/yausername/youtubedl-android/releases/tag/0.18.1
+License text: https://www.gnu.org/licenses/gpl-3.0.en.html
+
+The bundled Android FFmpeg and FFprobe binaries report 7.1.1. The FFmpeg configuration includes --enable-gpl, --enable-version3 and --enable-libx264. The native library archive includes libx264.
+Upstream FFmpeg sources: https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.xz
+Upstream x264 project: https://www.videolan.org/developers/x264.html
+
+The yt-dlp 2026.12.06 zipapp is included as android/app/src/main/res/raw/ytdlp.
+SHA-256: 72dc239eb5d7706361f166198753981d5353ef2d44672d0a5034a57ce595b26d
+Upstream source: https://github.com/yt-dlp/yt-dlp/tree/2026.12.06
+Release and dependency notices: https://github.com/yt-dlp/yt-dlp/releases/tag/2026.12.06
+
+AndroidX WorkManager 2.10.1: https://developer.android.com/jetpack/androidx/releases/work
+
+These references identify the upstream projects. Verification of the complete Android dependency notices, matching source archives, patches and native build instructions is pending.
+
+Windows
+-------
+
+The Windows app downloads missing media tools separately. The Windows ZIP excludes those tools. The versions below are the pinned Windows releases. The updater can obtain newer versions of yt-dlp and Deno. Keep the vendor notices with cached copies.
 
 yt-dlp 2026.08.19 Windows standalone: GPL-3.0-or-later for the combined executable; project sources include the Unlicense. Source, release build workflow, dependencies and licenses: https://github.com/yt-dlp/yt-dlp/tree/2026.08.19 and https://github.com/yt-dlp/yt-dlp/releases/tag/2026.08.19
 

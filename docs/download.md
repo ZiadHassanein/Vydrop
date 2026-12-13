@@ -1,21 +1,38 @@
 ---
-title: "Download Vydrop for Windows: Install and Update"
-description: "Download the complete Vydrop Windows ZIP with the app and browser extensions, Check setup and safe updates."
+title: "Download and update Vydrop for Windows or Android"
+description: "Install the Windows 10/11 x64 ZIP or choose an Android 10+ prerelease APK. Check the download source, update your app and find saved videos."
 lang: en
 dir: ltr
 alternate: true
 english: /download.html
 arabic: /ar/download.html
-last_reviewed: 2026-10-24
+last_reviewed: 2026-12-13
 ---
 
-# Download and install Vydrop for Windows
+# Download and install Vydrop
 
-**Vydrop is a free, open-source video and audio downloader for Windows 10/11 x64.** Download the packaged app from the project's GitHub Releases page. The desktop interface supports English and Arabic.
+Choose the [Windows ZIP](#windows) for the stable desktop app or the [Android APK](#android) to try the mobile prerelease. Both support English and Arabic.
+
+<a id="android"></a>
+
+## Android 10 or later · 0.3.2 prerelease
+
+**Keep Play Protect enabled.** A user reported a block on the earlier 0.2.0 ARM64 build. Physical-device testing of 0.3.2 is pending. Stop if installation is blocked.
+
+- [ARM64 APK, 62.2 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.2/Vydrop-Android-0.3.2-arm64.apk) for phones running 64-bit ARM Android.
+- [Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.2/Vydrop-Android-0.3.2-universal.apk) for other supported devices or if you are unsure. Both APKs have the same features.
+
+Check the [release notes](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v0.3.2) and [SHA-256 checksums](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.2/SHA256SUMS.txt). Open the downloaded APK and review Android’s installation prompt. To update from 0.3.1, tap the circular arrows in Vydrop, select **Download** and open the APK when the browser finishes.
+
+Share a public link with **Vydrop** or paste it in **Add**. Select **Video** and a preferred quality, or **Audio** and MP3 or M4A. Confirm **Download**. Look in **Library** or `Downloads/Vydrop` for the saved file. The video title and artwork can appear in notifications. [Android source and build guide](https://github.com/ZiadHassanein/Vydrop/tree/android-v0.3.2/android)
+
+<a id="windows"></a>
+
+## Windows 10 or 11 · x64 stable release
 
 [Download Vydrop 4.4.20 — Complete ZIP](https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip) · [Release notes](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.20)
 
-The ZIP contains **Vydrop.exe**, **Browser/chromium** and **Browser/firefox**. Extract the entire archive; opening only the EXE inside the ZIP does not unpack the companion folders.
+The ZIP contains **Vydrop.exe**, **Browser/chromium** and **Browser/firefox**. Extract the entire archive before opening the app.
 
 The complete ZIP includes companion **1.5.15** and the latest Reddit player, Twitch clip-format and Dailymotion link fixes. Companion **1.5.7 or later reloads automatically** after app updates, usually within a minute while idle. It waits for active browser actions and verifies the complete local bundle first. If upgrading from companion **1.5.6 or earlier, reload once** to activate this feature. Refresh open video tabs afterward; their playback is never interrupted by an automatic page refresh. Keep the loaded companion in the app-managed folder. Firefox temporary add-ons still need loading again after a browser restart.
 
@@ -28,7 +45,7 @@ The complete ZIP includes companion **1.5.15** and the latest Reddit player, Twi
 
 The companion opens a format and quality menu. Confirm Download to start the chosen output in your saved folder; older app versions open a review screen. Vydrop does not import browser cookies or unlock private or DRM-protected media. See [supported sites and limitations](supported-sites.md).
 
-## Choose the application package
+## Windows package details
 
 | Item | What you need |
 | --- | --- |
@@ -60,7 +77,7 @@ Settings and recent-file history use `%LocalAppData%\YouTubeDownloader` for comp
 [Save YouTube audio as MP3](youtube-to-mp3-windows.md) · [Download playlist entries](download-youtube-playlist-windows.md) · [Save subtitles](youtube-subtitles-srt.md) · [About Vydrop](about.md)
 
 
-<figure><img src="images/screenshots/vydrop-light-en-download.png" width="1280" height="761" loading="lazy" alt="Add download opens in the main workspace. These are native 4.4.19 controls with example media."><figcaption>Add download opens in the main workspace. These are native 4.4.19 controls with example media.</figcaption></figure>
+<figure><img src="images/screenshots/vydrop-light-en-download.png" width="1280" height="761" loading="lazy" alt="Windows Add download screen with a sample link and format and quality controls"><figcaption>Choose the output format, quality and save folder in Vydrop 4.4.20 for Windows. This example uses sample media.</figcaption></figure>
 
 
 ## Fixed extension folder and update cleanup

@@ -83,7 +83,8 @@ public static class Arguments
         var args = Common(tools);
         if (options.Connections is not (1 or 2 or 4 or 8) || options.BytesPerSecond < 0 || options.BytesPerSecond > 1024L * 1024 * 1024 || options.MaximumAttempts is < 1 or > 5)
             throw new ArgumentException("Choose supported download limits.");
-        args.AddRange(new[] { "--concurrent-fragments", options.Connections.ToString(CultureInfo.InvariantCulture) });
+        // A skipped fragment can leave a playable file with the expected duration but missing frames.
+        args.AddRange(new[] { "--abort-on-unavailable-fragments", "--concurrent-fragments", options.Connections.ToString(CultureInfo.InvariantCulture) });
         if (options.BytesPerSecond > 0) args.AddRange(new[] { "--limit-rate", options.BytesPerSecond.ToString(CultureInfo.InvariantCulture) });
         bool playlist = options.Playlist != null || options.PlaylistItem;
         if (options.Playlist != null)

@@ -83,7 +83,7 @@ Put Add download, Library, Queue, History and Settings beside the Vydrop logo in
 
 The user rejected the pink/purple palette as insufficiently professional. Use pale neutral navigation with dark text in light mode, graphite navigation in dark mode, clean neutral workspaces and neutral utility icons, retaining the approved red logo and red primary actions. Keep semantic status colors and accessibility behavior.
 
-Keep a quiet, permanent Contact me footer below the workspace, with direct GitHub, LinkedIn and Email actions and their real destinations available on hover. Show it across Library, Queue, History, Add download and Settings. The user requested contact methods without adding their name or an author byline. Keep the top bar for navigation and remove the duplicate Settings contact section.
+Keep a permanent Contact us footer below the workspace across Library, Queue, History, Add download and Settings. The GitHub and Email buttons offer both destinations. LinkedIn opens directly. Show the destinations on hover. Keep names and bylines out of the footer and avoid repeating the section in Settings.
 
 Library and Queue have separate purposes: Library contains completed video/audio downloads, including explicitly marked missing files; Queue contains pending, active, paused, interrupted, failed, cancelled and source-refresh work. Completion removes a job from Queue and makes the same durable job visible in Library. Each scope keeps its own search. Confirmed browser downloads open Queue. Existing settings and queue schema remain unchanged.
 

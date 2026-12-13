@@ -117,6 +117,13 @@ internal static partial class Program
         var service = new DownloadService(provider, new EmptyStorage());
         var thumbnailLoader = new FixtureThumbnailLoader();
         var window = new MainWindow(service, new SettingsRepository(root), thumbnailLoader) { ShowActivated = !args.Contains("--motion") && !args.Contains("--manager") && !args.Contains("--workspace-flow") && !args.Contains("--brand-layout") && !args.Contains("--media-layout") };
+        if (args.Contains("--contact") && args.Contains("--offscreen"))
+        {
+            window.ShowActivated = false;
+            window.ShowInTaskbar = false;
+            window.WindowStartupLocation = WindowStartupLocation.Manual;
+            window.Left = window.Top = -32000;
+        }
         if (args.Contains("--ci-layout")) window.Height = 704;
         window.ContentRendered += async (_, _) =>
         {

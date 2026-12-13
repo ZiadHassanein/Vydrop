@@ -1,40 +1,48 @@
 ---
-title: "Vydrop — الموقع الرسمي لتنزيل الفيديو والصوت لويندوز"
-description: "نزّل الفيديو والصوت من يوتيوب وتيك توك وفيسبوك وأكثر من ١٠٠٠ موقع. برنامج مجاني لويندوز بواجهة عربية وقوائم وترجمة وإضافة متصفح."
+title: "Vydrop — تنزيل الفيديو والصوت على ويندوز وأندرويد"
+description: "نزّل إصدار ويندوز المستقر أو جرّب تطبيق أندرويد. احفظ الفيديو أو الصوت من الروابط العامة، واختر الجودة وتابع التنزيل بالعربية أو الإنجليزية."
 lang: ar
 dir: rtl
 alternate: true
 english: /
 arabic: /ar/
 home: true
-last_reviewed: 2026-10-24
+last_reviewed: 2026-12-13
 ---
 
-# Vydrop: برنامج مجاني لتنزيل الفيديو والصوت لويندوز
+# Vydrop لويندوز وأندرويد
 
-**Vydrop** برنامج مجاني ومفتوح المصدر لتنزيل الفيديو والصوت لويندوز، من تطوير [زياد حسنين](https://github.com/ZiadHassanein). هذا هو الموقع الرسمي للبرنامج؛ [إصدارات ويندوز](download.md) و[الكود المصدري](https://github.com/ZiadHassanein/Vydrop) منشورة ضمن المشروع نفسه.
+**Vydrop** تطبيق مجاني لتنزيل الفيديو والصوت بواجهة عربية وإنجليزية. اختر إصدار ويندوز المستقر لتنزيل قوائم التشغيل والترجمة والربط بالمتصفح، أو جرّب إصدار أندرويد لمشاركة رابط من تطبيق آخر.
 
-نزّل من YouTube وTikTok وFacebook وVimeo وأكثر من ١٠٠٠ موقع عبر yt-dlp، بواجهة عربية وإنجليزية.
+يستخدم [المشروع مفتوح المصدر](https://github.com/ZiadHassanein/Vydrop) أداة yt-dlp لدعم مواقع منها يوتيوب وتيك توك وفيسبوك وVimeo. تختلف الصيغ المتاحة حسب المصدر. نزّل فقط ما تملك إذنًا بحفظه.
 
 <div class="download-block">
   <a class="download" href="https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.20/Vydrop-v4.4.20-win-x64.zip">
     <svg width="26" height="26" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 4v17m-7-7 7 7 7-7M5 23v5h22v-5"/></svg>
-    <span class="download-copy"><span class="download-title">تنزيل <bdi>Vydrop ZIP</bdi></span><span class="download-meta"><bdi>Windows 10/11 x64 · v4.4.20 · ZIP</bdi></span></span>
+    <span class="download-copy"><span class="download-title">تنزيل لويندوز</span><span class="download-meta"><bdi>Windows 10/11 x64 · v4.4.20 · ZIP</bdi></span></span>
   </a>
   <a class="download-count" href="https://github.com/ZiadHassanein/Vydrop/releases"><img src="https://img.shields.io/github/downloads/ZiadHassanein/Vydrop/total?label=release%20downloads&amp;color=CB2D42" alt="إجمالي تنزيلات إصدارات GitHub" height="20"></a>
 </div>
 
-تتضمن الحزمة **Vydrop.exe** ومجلد **Browser** بإضافتَي Chromium وFirefox بالإصدار 1.5.15. فكّ ملف ZIP كاملًا قبل تشغيل البرنامج.
+فكّ ضغط ملف ZIP كاملًا قبل تشغيل **Vydrop.exe**. احتفظ بمجلد **Browser** إذا أردت استخدام إضافة Chromium أو Firefox بالإصدار 1.5.15. [دليل التشغيل والتحديث لويندوز](download.md#windows)
 
-## معلومات أساسية
+## أندرويد 10 أو أحدث
+
+**[إصدار أندرويد التجريبي 0.3.2](download.md#android)** · [نسخة ARM64 بحجم 62.2 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.2/Vydrop-Android-0.3.2-arm64.apk) · [النسخة الشاملة بحجم 207.6 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v0.3.2/Vydrop-Android-0.3.2-universal.apk)
+
+شارك الرابط مع **Vydrop**، واختر جودة الفيديو أو صيغة الصوت MP3 أو M4A، ثم اضغط **تنزيل**. تظهر الصورة المصغّرة ونسبة التقدّم في **القائمة**. افتح الملفات المكتملة من **المكتبة** أو مجلد `Downloads/Vydrop`.
+
+لم يُختبر هذا الإصدار بعد على هاتف فعلي. أبقِ Google Play Protect مفعّلًا وتوقّف إذا منع التثبيت.
+
+## مزايا إصدار ويندوز
 
 {% include facts-ar.md %}
 
-<figure><picture><source media="(prefers-color-scheme: dark)" srcset="../images/screenshots/vydrop-dark-ar-manager.png"><img src="../images/screenshots/vydrop-light-ar-manager.png" width="1280" height="761" alt="مكتبة Vydrop 4.4.19 في ويندوز مع الملفات المكتملة والبحث وتفاصيل الملف المحدد"></picture><figcaption>لقطة أصلية من تطبيق Vydrop 4.4.19 في ويندوز بمقياس ١٠٠٪، مع أمثلة للتنزيلات ودون مؤشر الفأرة.</figcaption></figure>
+<figure><picture><source media="(prefers-color-scheme: dark)" srcset="../images/screenshots/vydrop-dark-ar-manager.png"><img src="../images/screenshots/vydrop-light-ar-manager.png" width="1280" height="761" alt="المكتبة على ويندوز مع الملفات المكتملة والبحث وتفاصيل الملف المحدد"></picture><figcaption>واجهة Vydrop 4.4.20 على ويندوز مع أمثلة للتنزيلات.</figcaption></figure>
 
 تحتوي **المكتبة** على ملفات الفيديو والصوت المكتملة. وتجمع **قائمة التنزيلات** المهام المنتظرة والجارية والمتوقفة مؤقتًا والفاشلة، مع بحث مستقل ومرشحات للحالة وأزرار البدء والإيقاف المؤقت. عند بدء تنزيل تُفتح القائمة ويُحدَّد الملف الجاري، ثم يظهر في المكتبة بعد اكتماله. تفتح **إضافة تنزيل** والإعدادات والسجل داخل مساحة العمل نفسها.
 
-<figure><picture><source media="(prefers-color-scheme: dark)" srcset="../images/screenshots/vydrop-dark-ar-queue.png"><img src="../images/screenshots/vydrop-light-ar-queue.png" width="1280" height="761" loading="lazy" alt="قائمة تنزيلات Vydrop 4.4.19 بالعربية مع مهام تجريبية منتظرة ومتوقفة مؤقتًا ومرشحات الحالة وتفاصيل الملف"></picture><figcaption>تجمع قائمة التنزيلات العمل غير المكتمل، وتبقى الملفات المكتملة في المكتبة. لقطة أصلية من التطبيق مع مهام تجريبية.</figcaption></figure>
+<figure><picture><source media="(prefers-color-scheme: dark)" srcset="../images/screenshots/vydrop-dark-ar-queue.png"><img src="../images/screenshots/vydrop-light-ar-queue.png" width="1280" height="761" loading="lazy" alt="قائمة التنزيلات على ويندوز مع مرشحات الحالة وتفاصيل الملف"></picture><figcaption>أمثلة للتنزيلات في إصدار ويندوز 4.4.20. استخدم مرشحات الحالة للعثور على التنزيلات غير المكتملة.</figcaption></figure>
 
 في **إضافة للقائمة** تظهر الصيغ والجودة المتاحة لكل رابط تلقائياً. يمكنك اختيار الفيديو أو الصوت وإعدادات الحفظ لكل رابط على حدة، دون زر منفصل لفحص الصيغ.
 
@@ -44,7 +52,7 @@ last_reviewed: 2026-10-24
 
 لو بتبحث بإزاي أو كيف أو شلون أو كيفاش، راجع [دليل مصطلحات تنزيل الفيديو في ٢٢ دولة عربية](arabic-regional-guide.md) لمعرفة الاختيار المقابل داخل البرنامج.
 
-## ابدأ برابط فيديو عام
+## ابدأ برابط فيديو عام على ويندوز
 
 لو بتستخدم البرنامج لأول مرة، راجع [التنزيل والتشغيل والتحديث من المصدر الرسمي](download.md). يوضّح الدليل الفرق بين كود GitHub المصدري وحزمة ويندوز الجاهزة للتشغيل.
 
@@ -87,7 +95,7 @@ last_reviewed: 2026-10-24
 
 يجمع Vydrop الصيغ والجودة المكتشفة والتقدم والملفات المكتملة في واجهة محلية واحدة. تقارن المعلومات خطوات العمل دون الحكم على أمان المنتجات الأخرى.
 
-## أسئلة شائعة
+## أسئلة شائعة عن إصدار ويندوز
 
 ### هل ينزّل Vydrop الفيديو من مواقع غير يوتيوب؟
 

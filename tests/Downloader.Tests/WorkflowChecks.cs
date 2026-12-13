@@ -65,6 +65,8 @@ internal static class WorkflowChecks
         var parallel = nonYoutube.Snapshot(); parallel.Connections = 8;
         var parallelArgs = Arguments.ForDownload(tools, parallel);
         Check(parallelArgs[parallelArgs.IndexOf("--concurrent-fragments") + 1] == "8" && nonYoutube.Connections == 1, "Eight fragment connections reach the downloader without changing an existing request");
+        Check(parallelArgs.Contains("--abort-on-unavailable-fragments") && !parallelArgs.Contains("--skip-unavailable-fragments"),
+            "A missing fragment after retries fails the download instead of completing a file with gaps");
         Check(nonYoutubeArgs.Last() == vimeo && nonYoutubeArgs[^2] == "--", "Non-YouTube URL reaches download arguments without command injection");
         result = provider.DownloadItem(nonYoutube);
         Check(MediaFiles.IsCompleted(nonYoutube.Folder, result.FilePath, nonYoutube) && File.Exists(Path.ChangeExtension(result.FilePath, null) + ".en.srt"), "Vimeo fixture passes inspection, download, media validation and subtitle export");
