@@ -31,6 +31,7 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
     private static final int[] ICONS = {R.drawable.ic_add, R.drawable.ic_queue, R.drawable.ic_library};
     private Views ui;
     private AppUpdates updates;
+    private ContactDialog contacts;
     private SharedPreferences prefs;
     private LinearLayout navigation, recent, summary, choices;
     private FrameLayout body;
@@ -91,6 +92,7 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         updates.start();
     }
     @Override protected void onStop() {
+        contacts.dismiss();
         updates.stop();
         jobs.removeObserver(observer);
         super.onStop();
@@ -99,7 +101,11 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         thumbnails.close();
         super.onDestroy();
     }
-    @Override protected void onNewIntent(Intent intent) { super.onNewIntent(intent); receive(intent); }
+    @Override protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        contacts.dismiss();
+        receive(intent);
+    }
     @Override public void onBackPressed() {
         if (tab != ADD) select(ADD);
         else super.onBackPressed();
@@ -184,6 +190,11 @@ public final class MainActivity extends Activity implements LoaderManager.Loader
         logo.setContentDescription(getString(R.string.share_target));
         brand.addView(logo, ui.dp(104), ui.dp(34));
         ui.flex(brand, new Space(this));
+        contacts = new ContactDialog(this, ui);
+        ImageButton contact = ui.iconButton(R.drawable.ic_contact, R.string.contact_us, contacts::show);
+        contact.setTooltipText(getString(R.string.contact_us));
+        contact.setBackground(ui.ripple(ui.page, 0, 24));
+        brand.addView(contact);
         ImageButton check = ui.iconButton(R.drawable.ic_update, R.string.check_updates, null);
         check.setTooltipText(getString(R.string.check_updates));
         check.setBackground(ui.ripple(ui.page, 0, 24));

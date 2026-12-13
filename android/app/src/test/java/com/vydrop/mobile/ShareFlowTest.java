@@ -1,6 +1,7 @@
 package com.vydrop.mobile;
 
 import android.app.Application;
+import android.app.AlertDialog;
 import android.content.*;
 import android.content.pm.PackageManager;
 import android.content.CursorLoader;
@@ -12,6 +13,8 @@ import android.provider.MediaStore;
 import android.text.format.DateUtils;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageButton;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import android.os.Bundle;
 import androidx.work.*;
@@ -26,6 +29,7 @@ import org.junit.runner.RunWith;
 import org.robolectric.*;
 import org.robolectric.android.controller.ActivityController;
 import org.robolectric.annotation.Config;
+import org.robolectric.shadows.ShadowAlertDialog;
 import org.robolectric.shadows.ShadowContentResolver;
 import static org.junit.Assert.*;
 
@@ -231,6 +235,103 @@ public class ShareFlowTest {
         screen.pause().stop().destroy();
         cursor.close();
         catalog.close();
+    }
+
+    @Test public void contactRequiresExplicitChoiceAndUsesOnlyTheSelectedDestination() throws Exception {
+        var screen = Robolectric.buildActivity(MainActivity.class).setup();
+        try {
+            MainActivity activity = screen.get();
+            View content = activity.findViewById(android.R.id.content);
+            ImageButton contact = findAction(content, "Contact us");
+            assertNotNull(contact);
+            assertEquals("Contact us", contact.getTooltipText().toString());
+            assertSame(findAction(content, "Check for updates").getParent(), contact.getParent());
+            String[][] choices = {
+                    {"ziadmuhammed501@gmail.com", "mailto:ziadmuhammed501@gmail.com"},
+                    {"heba00537@gmail.com", "mailto:heba00537@gmail.com"},
+                    {"@ZiadHassanein", "https://github.com/ZiadHassanein"},
+                    {"@heba00537-web", "https://github.com/heba00537-web"},
+                    {"in/ziad-hassanein", "https://www.linkedin.com/in/ziad-hassanein/"}
+            };
+            for (String[] choice : choices) {
+                contact.performClick();
+                AlertDialog chooser = ShadowAlertDialog.getLatestAlertDialog();
+                assertTrue(chooser.isShowing());
+                assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+                findText(Shadows.shadowOf(chooser).getView(), choice[0]).performClick();
+                Intent intent = Shadows.shadowOf(activity).getNextStartedActivity();
+                boolean email = choice[1].startsWith("mailto:");
+                assertEquals(email ? Intent.ACTION_SENDTO : Intent.ACTION_VIEW, intent.getAction());
+                assertEquals(choice[1], intent.getDataString());
+                assertEquals(!email, intent.hasCategory(Intent.CATEGORY_BROWSABLE));
+                assertNull(intent.getExtras());
+                assertFalse(chooser.isShowing());
+            }
+            assertTrue(downloads().isEmpty());
+        } finally { screen.pause().stop().destroy(); }
+    }
+
+    @Test @Config(qualifiers = "ar-w320dp-h640dp-night")
+    public void arabicContactListScrollsAndKeepsAddressesReadable() {
+        var screen = Robolectric.buildActivity(MainActivity.class).setup();
+        try {
+            MainActivity activity = screen.get();
+            ImageButton contact = findAction(activity.findViewById(android.R.id.content), "تواصل معنا");
+            Views ui = new Views(activity);
+            assertTrue(contact.getMinimumWidth() >= ui.dp(48));
+            assertTrue(contact.getMinimumHeight() >= ui.dp(48));
+            contact.performClick();
+            AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+            ScrollView list = (ScrollView) Shadows.shadowOf(dialog).getView();
+            assertEquals("تواصل معنا", Shadows.shadowOf(dialog).getTitle().toString());
+            assertTrue(findText(list, "البريد الإلكتروني").isAccessibilityHeading());
+            assertTrue(findText(list, "GitHub").isAccessibilityHeading());
+            assertTrue(findText(list, "LinkedIn").isAccessibilityHeading());
+            list.measure(View.MeasureSpec.makeMeasureSpec(ui.dp(264), View.MeasureSpec.EXACTLY),
+                    View.MeasureSpec.makeMeasureSpec(ui.dp(180), View.MeasureSpec.EXACTLY));
+            list.layout(0, 0, list.getMeasuredWidth(), list.getMeasuredHeight());
+            assertTrue(list.getChildAt(0).getHeight() > list.getHeight());
+            TextView address = findText(list, "ziadmuhammed501@gmail.com");
+            assertEquals(View.TEXT_DIRECTION_LTR, address.getTextDirection());
+            assertTrue(address.getHeight() >= ui.dp(48));
+            assertNull(address.getEllipsize());
+            screen.newIntent(share("https://example.org/another"));
+            assertFalse(dialog.isShowing());
+            assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
+        } finally { screen.pause().stop().destroy(); }
+    }
+
+    @Test public void missingMailAppOffersCopyOnlyOnRequest() {
+        var screen = Robolectric.buildActivity(MainActivity.class).setup();
+        try {
+            MainActivity activity = screen.get();
+            ClipboardManager clipboard = activity.getSystemService(ClipboardManager.class);
+            clipboard.setPrimaryClip(ClipData.newPlainText("test", "unchanged"));
+            Shadows.shadowOf(app).checkActivities(true);
+            findAction(activity.findViewById(android.R.id.content), "Contact us").performClick();
+            AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+            findText(Shadows.shadowOf(dialog).getView(), "heba00537@gmail.com").performClick();
+            AlertDialog fallback = ShadowAlertDialog.getLatestAlertDialog();
+            assertNotSame(dialog, fallback);
+            assertEquals("unchanged", clipboard.getPrimaryClip().getItemAt(0).getText().toString());
+            fallback.getButton(AlertDialog.BUTTON_POSITIVE).performClick();
+            Shadows.shadowOf(activity.getMainLooper()).idle();
+            assertEquals("heba00537@gmail.com", clipboard.getPrimaryClip().getItemAt(0).getText().toString());
+        } finally {
+            Shadows.shadowOf(app).checkActivities(false);
+            screen.pause().stop().destroy();
+        }
+    }
+
+    private static ImageButton findAction(View view, String description) {
+        if (view instanceof ImageButton button && description.equals(button.getContentDescription())) return button;
+        if (view instanceof ViewGroup group) {
+            for (int i = 0; i < group.getChildCount(); i++) {
+                ImageButton found = findAction(group.getChildAt(i), description);
+                if (found != null) return found;
+            }
+        }
+        return null;
     }
 
     private static TextView findText(View view, String text) {

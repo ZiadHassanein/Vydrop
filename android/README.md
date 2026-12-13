@@ -14,6 +14,8 @@ Use the bottom navigation on phones or the side rail on wider screens. Search or
 
 Files are saved in **Downloads/Vydrop**. Library shows the local date and time the file was saved, newest first. For new MP4 videos, Vydrop also sets the movie header date to the download time so gallery apps that use this field can sort them correctly.
 
+Tap the envelope beside updates to open **Contact us** (تواصل معنا). Pick an email address to start a draft, or open a GitHub or LinkedIn profile. If no app can open the contact, tap **Copy** to use it elsewhere.
+
 ## Build and test locally
 
 Open this folder as a project in Android Studio. Install Android SDK Platform 36.1 and Build Tools 36.1.0. Use the Gradle wrapper and JDK 17 or 21.

@@ -1,5 +1,9 @@
 <resources>
     <string name="share_target">Vydrop</string>
+    <string name="contact_us">تواصل معنا</string>
+    <string name="contact_email">البريد الإلكتروني</string>
+    <string name="contact_unavailable">تعذّر فتح وسيلة التواصل هذه. يمكنك نسخها واستخدامها في تطبيق آخر.</string>
+    <string name="contact_copy">نسخ</string>
     <string name="updates">تحديثات التطبيق</string>
     <string name="check_updates">البحث عن تحديثات</string>
     <string name="checking">جارٍ البحث عن تحديثات…</string>
