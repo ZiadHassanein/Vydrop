@@ -209,14 +209,14 @@ See [LICENSE](https://github.com/ZiadHassanein/Vydrop/blob/main/LICENSE) for Vyd
 
 ## Contact us
 
-In Android 1.0.1, tap the envelope next to the update button. In Vydrop 4.4.21 for Windows, open **Email** or **GitHub** in the footer and pick a destination.
+On Android, tap the envelope next to the update button. On Windows, use **Contact us** in the footer.
 
-| Email | GitHub |
-| --- | --- |
-| [ziadmuhammed501@gmail.com](mailto:ziadmuhammed501@gmail.com) | [@ZiadHassanein](https://github.com/ZiadHassanein) |
-| [heba00537@gmail.com](mailto:heba00537@gmail.com) | [@heba00537-web](https://github.com/heba00537-web) |
+| Email | GitHub | LinkedIn |
+| --- | --- | --- |
+| [ziadmuhammed501@gmail.com](mailto:ziadmuhammed501@gmail.com) | [@ZiadHassanein](https://github.com/ZiadHassanein) | [in/ziad-hassanein](https://www.linkedin.com/in/ziad-hassanein/) |
+| [heba00537@gmail.com](mailto:heba00537@gmail.com) | [@heba00537-web](https://github.com/heba00537-web) | [in/heba-hassan-69b15b350](https://www.linkedin.com/in/heba-hassan-69b15b350/) |
 
-[LinkedIn](https://www.linkedin.com/in/ziad-hassanein/) · [Report a problem](https://github.com/ZiadHassanein/Vydrop/issues/new/choose) · [Security reports](https://github.com/ZiadHassanein/Vydrop/blob/main/SECURITY.md)
+[Report a problem](https://github.com/ZiadHassanein/Vydrop/issues/new/choose) · [Security reports](https://github.com/ZiadHassanein/Vydrop/blob/main/SECURITY.md)
 
 For download problems, include the app version, operating system and steps to reproduce. Remove private links, account details, cookies and personal file paths from screenshots and logs.
 

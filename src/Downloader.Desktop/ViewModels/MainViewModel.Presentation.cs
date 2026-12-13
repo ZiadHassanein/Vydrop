@@ -50,7 +50,7 @@ public sealed partial class MainViewModel
     public string SettingsLabel => T("Settings");
     public string ContactLabel => T("Contact us");
     public string GitHubContactHint => DesktopActions.ContactUrl("github") + "\n" + DesktopActions.ContactUrl("github-heba");
-    public string LinkedInContactHint => DesktopActions.ContactUrl("linkedin");
+    public string LinkedInContactHint => DesktopActions.ContactUrl("linkedin") + "\n" + DesktopActions.ContactUrl("linkedin-heba");
     public string EmailContactHint => DesktopActions.ContactUrl("email")["mailto:".Length..] + "\n" + DesktopActions.ContactUrl("email-heba")["mailto:".Length..];
     public string HistoryShortcutHint => T("Recent downloads") + " (Ctrl+J)";
     public string LinkShortcutHint => T("Video link") + " (Ctrl+L)";

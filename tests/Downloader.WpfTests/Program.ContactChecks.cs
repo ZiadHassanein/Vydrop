@@ -35,12 +35,13 @@ internal static partial class Program
                             text.Text.Contains("Ziad", StringComparison.OrdinalIgnoreCase) || text.Text.Contains("زياد") || text.Text == "Developed by"),
                         "The permanent contact footer is localized and does not add an author name or byline: " + locale);
                     Check(links.Length == 3 && links.All(link => link.IsVisible && link.IsEnabled && link.ActualHeight >= 36) &&
-                        ReferenceEquals(links[1].Command, model.SocialCommand) && (string)links[1].CommandParameter == "linkedin" &&
-                        links[1].ContextMenu == null &&
+                        AutomationProperties.GetName(links[0]) == "GitHub" &&
+                        AutomationProperties.GetName(links[1]) == "LinkedIn" &&
                         AutomationProperties.GetName(links[2]) == model.EmailLabel,
-                        "GitHub, LinkedIn and Email are visible with LinkedIn as a direct action");
+                        "GitHub, LinkedIn and Email are visible and accessible");
                     foreach (var (button, prefix, labels) in new[] {
                         (links[0], "https://github.com/", new[] { "ZiadHassanein", "heba00537-web" }),
+                        (links[1], "https://www.linkedin.com/", new[] { "in/ziad-hassanein/", "in/heba-hassan-69b15b350/" }),
                         (links[2], "mailto:", new[] { "ziadmuhammed501@gmail.com", "heba00537@gmail.com" }) })
                     {
                         var menu = button.ContextMenu;
@@ -50,7 +51,7 @@ internal static partial class Program
                         for (int i = 0; i < labels.Length; i++)
                         {
                             var item = (MenuItem)menu.Items[i];
-                            Check((string)item.Header == labels[i] && ReferenceEquals(item.Command, model.SocialCommand) &&
+                            Check((string)item.Header == labels[i].TrimEnd('/') && ReferenceEquals(item.Command, model.SocialCommand) &&
                                 DesktopActions.ContactUrl((string)item.CommandParameter) == prefix + labels[i],
                                 "Contact choice opens the displayed destination: " + labels[i]);
                         }
@@ -63,7 +64,9 @@ internal static partial class Program
                         Math.Abs(footer.Bottom - visible.Bottom) <= 1 && Bounds(window.ManagerContent).Bottom <= footer.Top + 1,
                         "The compact contact footer fits at the bottom without overlapping content or contact labels");
                     Check(links.Select(link => (string)link.ToolTip).SequenceEqual(new[] {
-                        "https://github.com/ZiadHassanein\nhttps://github.com/heba00537-web", "https://www.linkedin.com/in/ziad-hassanein/", "ziadmuhammed501@gmail.com\nheba00537@gmail.com" }) &&
+                        "https://github.com/ZiadHassanein\nhttps://github.com/heba00537-web",
+                        "https://www.linkedin.com/in/ziad-hassanein/\nhttps://www.linkedin.com/in/heba-hassan-69b15b350/",
+                        "ziadmuhammed501@gmail.com\nheba00537@gmail.com" }) &&
                         DesktopActions.ContactUrl("unknown") == null &&
                         !Descendants<ContactLinksView>(window.SettingsPane).Any(),
                         "Footer links expose the real existing destinations and Settings does not repeat them");

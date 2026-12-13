@@ -90,6 +90,7 @@ public sealed partial class DesktopActions
         "github" => "https://github.com/ZiadHassanein",
         "github-heba" => "https://github.com/heba00537-web",
         "linkedin" => "https://www.linkedin.com/in/ziad-hassanein/",
+        "linkedin-heba" => "https://www.linkedin.com/in/heba-hassan-69b15b350/",
         "email" => "mailto:ziadmuhammed501@gmail.com",
         "email-heba" => "mailto:heba00537@gmail.com",
         _ => null

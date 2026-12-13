@@ -11,6 +11,7 @@ public partial class ContactLinksView : UserControl
     {
         InitializeComponent();
         AddChoices(GitHubContact, "https://github.com/", "github", "github-heba");
+        AddChoices(LinkedInContact, "https://www.linkedin.com/", "linkedin", "linkedin-heba");
         AddChoices(EmailContact, "mailto:", "email", "email-heba");
     }
 
@@ -29,7 +30,7 @@ public partial class ContactLinksView : UserControl
         {
             var item = new MenuItem
             {
-                Header = DesktopActions.ContactUrl(destination)[prefix.Length..],
+                Header = DesktopActions.ContactUrl(destination)[prefix.Length..].TrimEnd('/'),
                 Style = (Style)FindResource("SelectionMenuItem"),
                 CommandParameter = destination
             };
