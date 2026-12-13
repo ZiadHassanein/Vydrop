@@ -124,6 +124,15 @@ internal static partial class Program
         Check(received.Count == 3 && received[0].VideoContainer == VideoContainer.Mkv && received[0].QualityKey == "mkv-hd" &&
             received[1].Audio && received[1].AudioBitrate == 128 && received[2].VideoContainer == VideoContainer.WebM &&
             received[2].QualityKey == "webm-hd" && jobs.All(job => job.State == QueueState.Completed), "The normal queue pipeline executes all independently selected profiles with fresh source checks");
+        var oversized = model.QueueLinkInputs[0];
+        const string rejectedLink = "https://youtu.be/abcdefghijk";
+        provider.ThumbnailAddress = new string('x', 4 * 1024 * 1024);
+        model.PasteQueueLinks(oversized, rejectedLink);
+        Until(() => oversized.ReadyToQueue, "Oversized metadata reaches the queue save check");
+        model.AddLinksCommand.Execute(null);
+        Check(oversized.HasError && oversized.Url == rejectedLink && model.QueueLinkInputs.Contains(oversized) &&
+            model.Queue.Entries.Count == 3 && new LocalQueueStorage(root).Load().Jobs.Count == 3,
+            "A rejected oversized save keeps the editable link and preserves earlier jobs in memory and on disk");
         MotionPreferences.SetTestOverride(null); app.Shutdown();
 
         void Until(Func<bool> predicate, string message)

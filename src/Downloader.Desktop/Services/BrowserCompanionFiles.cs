@@ -56,7 +56,21 @@ internal sealed class BrowserCompanionFiles
     }
     internal bool HasExtension(SetupBrowser browser) => Complete(managedRoot, browser);
 
-    internal void RecoverInterruptedUpdate()
+    internal void PrepareForStartup(bool installingUpdate)
+    {
+        try
+        {
+            RecoverInterruptedUpdate();
+            if (installingUpdate) UpdateInstalledCopies();
+            else UpdateManagedCopies();
+        }
+        catch (Exception error) when (!installingUpdate && error is InvalidDataException or IOException or UnauthorizedAccessException or System.Security.SecurityException)
+        {
+            // Leave damaged journals intact. Only an app update requires a successful companion refresh.
+        }
+    }
+
+    private void RecoverInterruptedUpdate()
     {
         CompanionFileTransaction.Recover(externalRoot);
         CompanionFileTransaction.Recover(managedRoot);

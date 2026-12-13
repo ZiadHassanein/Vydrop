@@ -115,6 +115,7 @@ internal static class Texts
         { "Browser connection not tested yet", "لم يُختبر اتصال المتصفح بعد" },
         { "The saved queue could not be read. Its original file was kept for recovery.", "تعذّرت قراءة قائمة التنزيل المحفوظة. احتُفظ بالملف الأصلي لاستعادته." },
         { "Queue changes could not be saved. Keep Vydrop open and check free space and folder access.", "تعذّر حفظ تغييرات القائمة. أبقِ Vydrop مفتوحًا وتحقق من المساحة المتاحة وأذونات المجلد." },
+        { "This link could not be saved. Check the link and the size of your queue.", "تعذّر حفظ الرابط. تحقّق من الرابط وحجم قائمة التنزيلات." },
         { "Audio bitrate", "جودة الصوت" },
         { "Video format", "صيغة الفيديو" },
         { "No bitrate setting", "لا يتطلب معدل بت" },

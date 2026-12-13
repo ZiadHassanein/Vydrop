@@ -161,6 +161,7 @@ public sealed partial class MainViewModel
             catch (ArgumentException) { field.SetError("Enter a valid video or playlist link."); }
             catch (UriFormatException) { field.SetError("Enter a valid video or playlist link."); }
             catch (InvalidOperationException exception) { field.SetError(exception.Message); }
+            catch (InvalidDataException) { field.SetError("This link could not be saved. Check the link and the size of your queue."); }
             catch (Exception exception) when (exception is IOException or UnauthorizedAccessException) { field.SetError("Queue changes could not be saved. Keep Vydrop open and check free space and folder access."); }
         }
         if (QueueLinkInputs.Count == 0) QueueLinkInputs.Add(NewQueueLinkInput());

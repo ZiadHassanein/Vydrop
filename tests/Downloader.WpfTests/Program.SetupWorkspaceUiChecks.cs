@@ -127,6 +127,24 @@ internal static partial class Program
         Check(failed && File.ReadAllText(retired) == "old browser script" && File.ReadAllText(otherRetired) == "old popup script" && File.ReadAllText(script) == "previous valid script", "Interrupted cleanup restores removed files and the previous companion together");
         companion.UpdateManagedCopies();
         Check(!File.Exists(retired) && !File.Exists(otherRetired) && File.ReadAllText(script) == expected && File.Exists(sentinel) && File.ReadAllText(settings) == "keep preferences", "Successful companion cleanup removes only retired scripts while preserving user files and preferences");
+        string recoveryFolder = Path.Combine(data, "BrowserCompanion", "Current", ".vydrop-companion-update");
+        Directory.CreateDirectory(recoveryFolder);
+        string journal = Path.Combine(recoveryFolder, "journal.json");
+        foreach (string damaged in new[] {
+            "{", """{"Committed":false,"Entries":[null]}""",
+            """{"Entries":[{"Name":"chromium/quality-picker.js","Existed":false,"Hash":null}]}""",
+            """{"Committed":false,"Entries":[{"Name":"chromium/quality-picker.js","Hash":null}]}""" })
+        {
+            File.WriteAllText(journal, damaged);
+            companion.PrepareForStartup(installingUpdate: false);
+            bool rejectedUpdate = false;
+            try { companion.PrepareForStartup(installingUpdate: true); }
+            catch (InvalidDataException) { rejectedUpdate = true; }
+            Check(rejectedUpdate && File.ReadAllText(journal) == damaged && File.ReadAllText(script) == expected &&
+                File.Exists(sentinel) && File.ReadAllText(settings) == "keep preferences",
+                "Malformed recovery data leaves startup usable, blocks the update and preserves existing files");
+        }
+        File.Delete(journal);
         using var buffer = new MemoryStream();
         using (var zip = new ZipArchive(buffer, ZipArchiveMode.Create, true))
         {

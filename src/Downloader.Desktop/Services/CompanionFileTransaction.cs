@@ -9,6 +9,8 @@ internal static class CompanionFileTransaction
 {
     private sealed record Entry(string Name, bool Existed, string Hash);
     private sealed record Journal(bool Committed, Entry[] Entries);
+    // Missing booleans must never default to "roll back" or "delete this new file".
+    private static readonly JsonSerializerOptions JournalOptions = new() { RespectRequiredConstructorParameters = true };
     internal static Action<string> Fault { get; set; }
     private const string Work = ".vydrop-companion-update";
 
@@ -18,9 +20,13 @@ internal static class CompanionFileTransaction
         if (!File.Exists(record)) return;
         Regular(record);
         if (new FileInfo(record).Length > 32 * 1024) throw new InvalidDataException("Invalid companion recovery record.");
-        var journal = JsonSerializer.Deserialize<Journal>(File.ReadAllText(record));
-        if (journal?.Entries == null || journal.Entries.Length > 80 || journal.Entries.Select(e => e.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count() != journal.Entries.Length ||
-            journal.Entries.Any(e => !ValidName(e.Name))) throw new InvalidDataException("Invalid companion recovery record.");
+        Journal journal;
+        try { journal = JsonSerializer.Deserialize<Journal>(File.ReadAllText(record), JournalOptions); }
+        catch (JsonException error) { throw new InvalidDataException("Invalid companion recovery record.", error); }
+        if (journal?.Entries == null || journal.Entries.Length > 80 ||
+            journal.Entries.Any(e => e == null || !ValidName(e.Name)) ||
+            journal.Entries.Select(e => e.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count() != journal.Entries.Length)
+            throw new InvalidDataException("Invalid companion recovery record.");
         if (!journal.Committed)
         {
             foreach (var entry in journal.Entries.Where(entry => entry.Existed))
