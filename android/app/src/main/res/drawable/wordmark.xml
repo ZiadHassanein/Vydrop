@@ -1,0 +1,32 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="104dp" android:height="30.58dp"
+    android:viewportWidth="966" android:viewportHeight="284"
+    android:autoMirrored="false">
+    <!-- Match the desktop Vydrop wordmark. Keep the lettering LTR in both locales. -->
+    <group android:scaleX="0.301" android:scaleY="0.301"
+        android:translateX="-28" android:translateY="-27">
+        <path android:pathData="M111,310 C103,291 167,245 239,245 C302,245 347,264 370,308 C387,339 439,447 470,521 L497,596 L354,727 L297,657 C216,489 146,347 111,310 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startX="200" android:startY="250"
+                    android:endX="441" android:endY="638"
+                    android:startColor="#F84B5A" android:centerColor="#D32640"
+                    android:endColor="#760722"/>
+            </aapt:attr>
+        </path>
+        <path android:pathData="M297,657 C329,693 374,693 406,651 C430,620 448,572 470,521 C519,415 556,319 629,254 C708,183 827,165 906,214 C819,281 754,439 632,683 C587,774 536,810 470,810 C393,810 342,762 312,697 L297,657 Z">
+            <aapt:attr name="android:fillColor">
+                <gradient android:startX="822" android:startY="190"
+                    android:endX="375" android:endY="762"
+                    android:startColor="#FF7378" android:centerColor="#FF505F"
+                    android:endColor="#E63D4D"/>
+            </aapt:attr>
+        </path>
+    </group>
+    <path android:fillColor="@color/wordmark_ink" android:fillType="evenOdd"
+        android:pathData="M226.4,77 C234.6,71 244.5,68 256.1,68 C270.7,68 277.1,74 281,89 L299.3,162 L332.8,84 C340.8,66 360.4,64 382.2,72 L308.4,228 C296.3,263 274.7,281 240.7,281 C228,281 215.6,278 206.3,272 L217.1,242 C219.4,237 221.4,236 227.1,238 C245.1,245 263,239 271.1,220 L274.4,214 Z
+            M482.6,83 L485.4,41 C486.7,22 503,11 531.1,12 L517.3,216 L489.1,216 C480.3,216 475.7,212 475.5,201 C463.9,214 447,220 428.5,220 C388.7,220 363.7,187 366.6,144 C369.6,101 400,68 439.8,68 C459.3,68 472.6,73 482.6,83 Z M446.9,107 C426.5,107 412.8,123 411.4,144 C409.9,165 421.5,181 441.9,181 C462.3,181 478,165 479.4,144 C480.8,123 467.3,107 446.9,107 Z
+            M546.5,72 L570.8,72 C583.4,72 587.8,79 586.9,92 L586.6,97 C598.6,78 612.9,67 635.2,69 L633.2,98 C632.5,108 628.3,113 619.5,113 C600.1,113 586.4,128 584.7,154 L580.4,216 L536.7,216 Z
+            M715.9,68 C760.6,68 790.5,100 787.5,144 C784.5,188 750.3,220 705.6,220 C660.8,220 630.9,188 633.9,144 C636.9,100 671.2,68 715.9,68 Z M713.2,107 C693.8,107 679.1,123 677.7,144 C676.3,165 688.8,181 708.2,181 C727.7,181 742.3,165 743.8,144 C745.2,123 732.7,107 713.2,107 Z
+            M808,72 L836.2,72 C844.9,72 849.5,76 849.7,87 C861.3,74 878.2,68 896.7,68 C936.5,68 961.5,101 958.6,144 C955.7,187 925.2,220 885.4,220 C865.9,220 852.7,215 842.7,205 L839.9,246 C838.6,265 822.3,276 794.2,275 Z M883.3,107 C862.9,107 847.3,123 845.8,144 C844.4,165 857.9,181 878.3,181 C898.7,181 912.4,165 913.9,144 C915.3,123 903.8,107 883.3,107 Z"/>
+</vector>

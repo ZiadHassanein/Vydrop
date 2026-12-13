@@ -2,6 +2,7 @@
     <color name="page">#17191E</color>
     <color name="surface">#262A31</color>
     <color name="ink">#F1F3F5</color>
+    <color name="wordmark_ink">#F1F4F9</color>
     <color name="muted">#B7BFCA</color>
     <color name="accent">#F58A93</color>
     <color name="action">#C13046</color>
