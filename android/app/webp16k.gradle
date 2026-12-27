@@ -1,0 +1,67 @@
+import java.nio.file.Files
+import java.nio.file.StandardCopyOption
+import org.apache.commons.compress.archivers.zip.ZipArchiveEntry
+import org.apache.commons.compress.archivers.zip.ZipFile
+import org.apache.commons.compress.archivers.zip.ZipArchiveOutputStream
+
+buildscript {
+    repositories { mavenCentral() }
+    dependencies { classpath 'org.apache.commons:commons-compress:1.28.0' }
+}
+
+// ffmpeg 0.18.1 unpacks its own nested ZIP at runtime. APK alignment and ordinary
+// JNI overrides cannot replace the libraries inside that payload.
+class WebpPayload {
+    static final List<String> LIBS = ['libsharpyuv.so', 'libwebp.so', 'libwebpdecoder.so',
+                                      'libwebpdemux.so', 'libwebpmux.so']
+
+    static void repack(File archive, File replacements) {
+        def entries = LIBS.collectEntries { name -> [("usr/lib/" + name): new File(replacements, name)] }
+        File temp = File.createTempFile('ffmpeg-', '.tmp', archive.parentFile)
+        try {
+            ZipFile.builder().setFile(archive).get().withCloseable { input ->
+                new ZipArchiveOutputStream(temp).withCloseable { out ->
+                    input.getEntriesInPhysicalOrder().each { entry ->
+                        File replacement = entries.remove(entry.name)
+                        if (replacement == null) {
+                            // Copy compressed bytes verbatim, including Unix permissions and symbolic links.
+                            input.getRawInputStream(entry).withCloseable { out.addRawArchiveEntry(entry, it) }
+                            return
+                        }
+                        ZipArchiveEntry copy = new ZipArchiveEntry(entry.name)
+                        copy.time = entry.time
+                        copy.unixMode = entry.unixMode
+                        out.putArchiveEntry(copy)
+                        replacement.withInputStream { stream -> stream.transferTo(out) }
+                        out.closeArchiveEntry()
+                    }
+                }
+            }
+            if (!entries.isEmpty()) throw new GradleException("Missing FFmpeg dependencies: " + entries.keySet())
+            // Always replace the build output, never edit an input or a cache hard link in place.
+            Files.move(temp.toPath(), archive.toPath(), StandardCopyOption.REPLACE_EXISTING)
+        } finally {
+            temp.delete()
+        }
+    }
+}
+
+def webp = rootProject.file('webp16k')
+def abis = providers.gradleProperty('arm64Only').isPresent() ? ['arm64-v8a'] : ['arm64-v8a', 'x86_64']
+def outputRoot = layout.buildDirectory
+tasks.configureEach { task ->
+    if (task.name ==~ /merge(Debug|Release)NativeLibs/) {
+        inputs.files(abis.collect { new File(webp, it) }).withPathSensitivity(PathSensitivity.RELATIVE)
+        doLast {
+            def payloads = task.outputs.files.asFileTree.matching { include '**/libffmpeg.zip.so' }.files
+            abis.each { abi ->
+                def matches = payloads.findAll { it.parentFile.name == abi }
+                if (matches.size() != 1 || !matches.first().canonicalFile.toPath().startsWith(
+                        outputRoot.get().asFile.canonicalFile.toPath()))
+                    throw new GradleException("Expected one merged FFmpeg payload for " + abi)
+                WebpPayload.repack(matches.first(), new File(webp, abi))
+                logger.lifecycle("Applied 16 KB WebP libraries to " + abi)
+            }
+        }
+    }
+}

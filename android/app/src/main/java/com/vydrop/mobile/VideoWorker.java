@@ -3,11 +3,8 @@ package com.vydrop.mobile;
 import android.app.*;
 import android.content.*;
 import android.content.pm.ServiceInfo;
-import android.net.ConnectivityManager;
 import android.net.Uri;
-import android.os.Environment;
 import android.os.SystemClock;
-import android.provider.MediaStore;
 import androidx.work.*;
 import com.yausername.ffmpeg.FFmpeg;
 import com.yausername.youtubedl_android.YoutubeDL;
@@ -18,6 +15,7 @@ import java.net.SocketTimeoutException;
 import java.net.UnknownHostException;
 import java.nio.file.Files;
 import java.util.Locale;
+import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 import kotlin.Unit;
 
@@ -26,18 +24,28 @@ public final class VideoWorker extends Worker {
     private static final String CHANNEL = "video-downloads";
     private static CompletableFuture<YoutubeDL> initialization;
     private final DirectTransfer direct = new DirectTransfer();
+    private final InstagramPhoto photo = new InstagramPhoto();
     private final ExtractorWarmup warmup = new ExtractorWarmup();
     private final GalleryVideo gallery = new GalleryVideo();
+    private final AudioFinish audioFinish = new AudioFinish();
+    private final ClipExport clip = new ClipExport();
+    private static final Object SLOTS = new Object();
+    private static int active;
+    private final DownloadSpec spec;
     private final DownloadPreview preview;
+    private final UUID transfer;
     private Data latest;
     private long lastProgress;
     private String lastStage;
+    private boolean sawVideo;
     private String title;
     private long firstByteTime;
     private long initialOffset;
 
     public VideoWorker(Context context, WorkerParameters params) {
         super(context, params);
+        transfer = DownloadQueue.transfer(getId(), getTags());
+        spec = DownloadSpec.decode(params.getInputData().getString("spec"));
         preview = new DownloadPreview(getId(), this::previewReady);
     }
 
@@ -67,44 +75,140 @@ public final class VideoWorker extends Worker {
         String choice = getInputData().getString("option");
         // Already queued 0.1.1 tasks requested the highest quality.
         DownloadOption option = choice == null ? DownloadOption.BEST : DownloadOption.from(choice);
-        ConnectivityManager connectivity = context.getSystemService(ConnectivityManager.class);
-        if (connectivity.getActiveNetwork() == null) return Result.retry();
-        File staging = DownloadFiles.directory(context, getId());
-        boolean retry = false;
+        boolean image = option == DownloadOption.PHOTO;
+        String postId = image ? InstagramPhoto.postId(url) : null;
+        if (image && (postId == null || !spec.equals(DownloadSpec.DEFAULT.withFolder(spec.folder()))))
+            return Result.failure();
+        if (!DownloadFiles.acquire(transfer)) return Result.retry();
+        boolean fetching = false;
         try {
+            ensureRunning();
+            long time = System.currentTimeMillis();
+            for (String tag : getTags()) if (tag.startsWith("time="))
+                try { time = Long.parseLong(tag.substring(5)); } catch (NumberFormatException ignored) { }
+            if (!TransferJournal.begin(context, url, option, getId(), transfer, time, spec)) return Result.retry();
+            File staging = DownloadFiles.prepare(context, transfer);
+            Publication publication = new Publication(context, staging, transfer, spec.folder());
+            Publication.Saved saved = publication.recover();
+            if (saved != null) return completed(staging, saved, 0);
+            File file = image ? InstagramPhoto.finished(staging, postId) : DownloadFiles.finished(staging, option);
+            if (!image && file == null) file = DirectTransfer.finished(url, option, staging);
+            fetching = file == null;
+            if (fetching && !DownloadQueue.networkAllowed(context)) return Result.retry();
             setForegroundAsync(getForegroundInfo()).get();
             ensureRunning();
-            DownloadFiles.prepare(context, getId());
-            File file = DownloadFiles.finished(staging, option);
-            if (file == null) file = direct.download(url, option, staging, this::directProgress);
-            if (file == null) file = extract(url, option, staging);
+            DownloadFiles.requireSpace(staging, 0, 1);
+            if (fetching) {
+                synchronized (SLOTS) {
+                    while (active >= DownloadQueue.limit(context)) {
+                        ensureRunning();
+                        SLOTS.wait(400);
+                    }
+                    active++;
+                }
+                try {
+                    ensureRunning();
+                    if (!DownloadQueue.networkAllowed(context)) return Result.retry();
+                    if (image) file = fetchPhoto(url, postId, staging);
+                    else {
+                        file = direct.download(url, option, staging, this::directProgress);
+                        if (file == null) file = extract(url, option, staging);
+                    }
+                } finally {
+                    synchronized (SLOTS) { active--; SLOTS.notifyAll(); }
+                }
+                fetching = false;
+            }
             ensureRunning();
-            if (option == DownloadOption.BEST) {
-                file = gallery.prepare(context, file, () -> report(TransferProgress.stage("converting")));
+            if (image) {
+                report(TransferProgress.stage("saving"));
+                Uri uri = publication.publish(file, option, this::ensureRunning);
+                return completed(staging, new Publication.Saved(uri, file.getName()), 0);
+            }
+            File source = file;
+            int resolution;
+            try {
+                if (option.audio != null) {
+                    audioFinish.apply(context, file, option, spec.bitrate(), spec.cover() ? DownloadPreview.get(getId()) : null);
+                    ensureRunning();
+                } else if (option == DownloadOption.BEST && spec.format().isEmpty() && spec.endMs() == 0) {
+                    file = gallery.prepare(context, file, () -> report(TransferProgress.stage("converting")));
+                    ensureRunning();
+                }
+                report(TransferProgress.stage("verifying"));
+                resolution = MediaValidation.verify(context, file, option);
+                ensureRunning();
+            } catch (MediaValidation.InvalidMediaException invalid) {
+                ensureRunning();
+                Files.deleteIfExists(new File(staging, DownloadFiles.RECEIPT).toPath());
+                Files.deleteIfExists(file.toPath());
+                if (!source.equals(file)) Files.deleteIfExists(source.toPath());
+                throw invalid;
+            }
+            if (spec.endMs() > 0) {
+                if (option.audio != null) throw new IOException("Unsupported output format");
+                report(TransferProgress.stage("converting"));
+                file = clip.export(context, file, spec);
                 ensureRunning();
             }
             report(TransferProgress.stage("saving"));
-            Uri saved = publish(file, option);
-            return Result.success(new Data.Builder().putString("uri", saved.toString())
-                    .putString("title", file.getName()).build());
+            Uri uri = publication.publish(file, option, this::ensureRunning);
+            return completed(staging, new Publication.Saved(uri, file.getName()), resolution);
         } catch (Exception failure) {
             boolean refreshSource = getRunAttemptCount() == 0 && failure.getMessage() != null
                     && failure.getMessage().contains("HTTP Error 403");
-            if (isStopped() || connectivity.getActiveNetwork() == null || refreshSource ||
+            if (isStopped() || fetching && !DownloadQueue.networkAllowed(context) || refreshSource ||
                     (getRunAttemptCount() < 3 && recoverable(failure))) {
-                retry = true;
                 return Result.retry();
             }
-            String detail = failure.getMessage();
-            if (detail == null || detail.trim().isEmpty()) detail = context.getString(R.string.failed);
-            String[] lines = detail.trim().split("\\R");
-            detail = lines[lines.length - 1].replaceAll("https?://\\S+", "…");
-            return Result.failure(new Data.Builder().putString("error", detail.substring(0, Math.min(detail.length(), 210)))
+            // Persist a reason, never raw extractor output. Re-localize it when the row is shown.
+            DownloadIssue reason = DownloadIssue.classify(context, failure);
+            if (image && reason == DownloadIssue.INSTAGRAM_PHOTO) reason = DownloadIssue.NO_PHOTO;
+            String issue = reason.name();
+            TransferJournal.failure(context, getId(), DownloadQueue.name(url, option, spec),
+                    latest == null ? Data.EMPTY : latest, issue);
+            return Result.failure(new Data.Builder().putString("issue", issue)
+                    .putString("spec", spec.encode())
+                    .putString("title", title)
                     .putString("url", url).putString("option", option.name()).build());
         } finally {
             closePreview();
-            if (!retry && !isStopped()) DownloadFiles.discard(staging);
+            DownloadFiles.release(context, transfer);
         }
+    }
+
+    private Result completed(File staging, Publication.Saved saved, int resolution) {
+        Context app = getApplicationContext();
+        TransferJournal.Entry entry = TransferJournal.entries(app).get(getId());
+        if (entry != null) {
+            CompletedFiles.record(app, entry, saved);
+            TransferJournal.remove(app, entry);
+        }
+        // Keep only the small receipt until WorkManager reports SUCCEEDED. If killed
+        // before then the next attempt can still acknowledge the visible file.
+        if (!DownloadFiles.discardExcept(staging, Publication.RECORD))
+            android.util.Log.w("Vydrop", "Deferring staged media cleanup");
+        return Result.success(new Data.Builder().putString("uri", saved.uri().toString())
+                .putString("title", saved.title()).putInt("resolution", resolution).build());
+    }
+
+    private File fetchPhoto(String url, String postId, File staging) throws Exception {
+        Context app = getApplicationContext();
+        report(TransferProgress.stage("photo"));
+        prepareEngine(app).get();
+        ensureRunning();
+        YoutubeDLRequest request = new YoutubeDLRequest(InstagramPhoto.postLink(url));
+        DownloadOption.PHOTO.configure(request, staging, app.getCacheDir());
+        String[] address = {null};
+        if (!warmup.execute(app, request.buildCommand(), line -> {
+            if (line.startsWith("{") && line.length() <= 1024 * 1024) {
+                try { address[0] = new org.json.JSONObject(line).optString("vydrop_photo_url", null); }
+                catch (org.json.JSONException ignored) { /* Never expose raw source metadata. */ }
+            }
+        }) || !InstagramPhoto.validCdn(address[0])) throw new IOException("VYDROP_INSTAGRAM_NO_PHOTO");
+        ensureRunning();
+        report(TransferProgress.stage("transfer"));
+        return photo.download(address[0], staging, postId);
     }
 
     private File extract(String url, DownloadOption option, File staging) throws Exception {
@@ -113,10 +217,39 @@ public final class VideoWorker extends Worker {
         YoutubeDL engine = prepareEngine(context).get();
         ensureRunning();
         Files.deleteIfExists(new File(staging, DownloadFiles.RECEIPT).toPath());
-        YoutubeDLRequest request = new YoutubeDLRequest(url);
-        option.configure(request, staging, new File(context.getCacheDir(), "extractor"));
+        Files.deleteIfExists(new File(staging, MediaValidation.EXPECTED).toPath());
+        String cached = getRunAttemptCount() == 0 ? MediaInspector.take(url) : null;
+        File info = new File(staging, ".source.json");
+        try {
+            Files.deleteIfExists(info.toPath());
+            if (cached != null) Files.write(info.toPath(), cached.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            try {
+                runExtractor(engine, url, option, staging, cached == null ? null : info);
+            } catch (IOException | com.yausername.youtubedl_android.YoutubeDLException failed) {
+                String message = String.valueOf(failed.getMessage());
+                if (cached == null || firstByteTime != 0 || (latest != null && latest.getLong("bytes", 0)>0)
+                        || !(message.contains("403") || message.contains("410")
+                        || message.contains("Requested format is not available"))) throw failed;
+                ensureRunning();
+                runExtractor(engine, url, option, staging, null);
+            }
+        } finally {
+            Files.deleteIfExists(info.toPath());
+        }
+        ensureRunning();
+        File finished = DownloadFiles.finished(staging, option);
+        if (finished == null) throw new IOException(context.getString(R.string.no_media));
+        return finished;
+    }
+
+    private void runExtractor(YoutubeDL engine, String url, DownloadOption option, File staging, File info) throws Exception {
+        Context context = getApplicationContext();
+        YoutubeDLRequest request = info == null ? new YoutubeDLRequest(url)
+                : new YoutubeDLRequest(java.util.Collections.emptyList());
+        if (info != null) request.addOption("--load-info-json", info.getAbsolutePath());
+        option.configure(request, staging, new File(context.getCacheDir(), "extractor"), spec);
         report(TransferProgress.stage("finding"));
-        if (!warmup.execute(request.buildCommand(), this::extractorProgress)) {
+        if (!warmup.execute(context, request.buildCommand(), this::extractorProgress)) {
             ensureRunning();
             engine.execute(request, getId().toString(), (percent, eta, line) -> {
                 extractorProgress(line);
@@ -124,9 +257,6 @@ public final class VideoWorker extends Worker {
             });
         }
         ensureRunning();
-        File finished = DownloadFiles.finished(staging, option);
-        if (finished == null) throw new IOException(context.getString(R.string.no_media));
-        return finished;
     }
 
     private void extractorProgress(String line) {
@@ -157,10 +287,13 @@ public final class VideoWorker extends Worker {
         if (stage.equals(lastStage) && now - lastProgress < 700) return;
         lastProgress = now;
         lastStage = stage;
+        if ("video".equals(stage)) sawVideo = true;
+        if ("audio".equals(stage) && sawVideo)
+            data = new Data.Builder().putAll(data).putBoolean("videoReceived", true).build();
         if (data.getString("title") != null) title = data.getString("title");
         else if (title != null) data = new Data.Builder().putAll(data).putString("title", title).build();
         if (("transfer".equals(stage) || "video".equals(stage)) && DownloadPreview.get(getId()) == null) {
-            preview.frame(DownloadFiles.directory(getApplicationContext(), getId()), data.getLong("bytes", 0));
+            preview.frame(DownloadFiles.directory(getApplicationContext(), transfer), data.getLong("bytes", 0));
         }
         update(data);
     }
@@ -207,44 +340,6 @@ public final class VideoWorker extends Worker {
                 text.matches("(?s).*http(?: error)? (429|5\\d\\d)\\b.*");
     }
 
-    Uri publish(File file, DownloadOption option) throws IOException, InterruptedException {
-        Context context = getApplicationContext();
-        ContentResolver resolver = context.getContentResolver();
-        ContentValues values = new ContentValues();
-        String mime = DownloadFiles.mediaType(file, option);
-        if ("video/mp4".equals(mime)) Mp4Date.stamp(file, System.currentTimeMillis());
-        values.put(MediaStore.Downloads.DISPLAY_NAME, file.getName());
-        values.put(MediaStore.Downloads.MIME_TYPE, mime);
-        values.put(MediaStore.Downloads.RELATIVE_PATH, Environment.DIRECTORY_DOWNLOADS + "/Vydrop");
-        values.put(MediaStore.Downloads.IS_PENDING, 1);
-        Uri item = resolver.insert(MediaStore.Downloads.EXTERNAL_CONTENT_URI, values);
-        if (item == null) throw new IOException(context.getString(R.string.save_failed));
-        boolean published = false;
-        try {
-            long size = file.length();
-            long written = 0;
-            try (InputStream in = Files.newInputStream(file.toPath()); OutputStream out = resolver.openOutputStream(item)) {
-                if (out == null) throw new IOException(context.getString(R.string.save_failed));
-                byte[] buffer = new byte[131072];
-                int count;
-                while ((count = in.read(buffer)) != -1) {
-                    ensureRunning();
-                    out.write(buffer, 0, count);
-                    written += count;
-                }
-            }
-            if (written != size || size == 0) throw new EOFException(context.getString(R.string.save_failed));
-            ensureRunning();
-            values.clear();
-            values.put(MediaStore.Downloads.IS_PENDING, 0);
-            if (resolver.update(item, values, null, null) != 1) throw new IOException(context.getString(R.string.save_failed));
-            published = true;
-            return item;
-        } finally {
-            if (!published) resolver.delete(item, null, null);
-        }
-    }
-
     private void ensureRunning() throws InterruptedException {
         if (isStopped() || Thread.currentThread().isInterrupted()) throw new InterruptedException();
     }
@@ -254,11 +349,10 @@ public final class VideoWorker extends Worker {
     }
 
     private ForegroundInfo foreground(Data data) {
-        Context context = getApplicationContext();
+        Context context = AppDisplay.forUser(getApplicationContext());
         NotificationManager notifications = context.getSystemService(NotificationManager.class);
         notifications.createNotificationChannel(new NotificationChannel(CHANNEL, context.getString(R.string.channel), NotificationManager.IMPORTANCE_LOW));
-        Intent intent = new Intent(context, MainActivity.class).putExtra("showQueue", true);
-        PendingIntent open = PendingIntent.getActivity(context, 0, intent, PendingIntent.FLAG_IMMUTABLE | PendingIntent.FLAG_UPDATE_CURRENT);
+        PendingIntent open = CancelDownload.notificationAction(context, getId(), false);
         int percent = data.getInt("percent", -1);
         String url = getInputData().getString("url");
         String site = url == null ? null : Uri.parse(url).getHost();
@@ -269,7 +363,7 @@ public final class VideoWorker extends Worker {
                 .setProgress(100, Math.max(0, percent), percent < 0)
                 .setOnlyAlertOnce(true).setOngoing(true).setContentIntent(open)
                 .addAction(new Notification.Action.Builder(null, context.getString(R.string.cancel),
-                        CancelDownload.notificationAction(context, getId())).build()).build();
+                        CancelDownload.notificationAction(context, getId(), true)).build()).build();
         return new ForegroundInfo(getId().hashCode(), notification, ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC);
     }
 
@@ -277,8 +371,11 @@ public final class VideoWorker extends Worker {
         super.onStopped();
         closePreview();
         direct.stop();
+        photo.stop();
         warmup.stop();
         gallery.stop();
+        audioFinish.stop();
+        clip.stop();
         YoutubeDL.getInstance().destroyProcessById(getId().toString());
     }
 }

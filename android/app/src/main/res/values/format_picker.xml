@@ -1,0 +1,18 @@
+<resources>
+    <string name="inspect_formats">Available formats</string>
+    <string name="inspect_loading">Checking available formats…</string>
+    <string name="inspect_error">No formats found. Check the connection or try a preset.</string>
+    <string name="audio_output_rate">Output bitrate</string>
+    <string name="audio_default_rate">Automatic</string>
+    <string name="audio_image">Include cover art if available</string>
+    <string name="caption_track">Embed subtitles in MKV</string>
+    <string name="cap_auto">Automatic captions</string>
+    <string name="cap_none">No subtitles</string>
+    <string name="source_track">Source track</string>
+    <string name="source_bytes">Estimated transfer size</string>
+    <string name="conversion_note">Conversion may be needed for playback</string>
+    <string name="specific_quality">Selected format</string>
+    <string name="audio_options">Audio options</string>
+    <string name="choose_format">Apply</string>
+    <string name="profile_clear">Use preset</string>
+</resources>

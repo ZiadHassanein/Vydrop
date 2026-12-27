@@ -1,0 +1,31 @@
+<resources>
+    <string name="photo">صورة</string>
+    <string name="photos">الصور</string>
+    <string name="save_photo">حفظ الصورة</string>
+    <string name="photo_available">منشور صورة</string>
+    <string name="finding_photo">جارٍ البحث عن الصورة…</string>
+    <string name="instagram_image_only">يحتوي هذا المنشور على صورة. يمكنك حفظها بدون الصوت المضاف على إنستغرام.</string>
+    <string name="instagram_no_photo">لم تتوفر صورة لهذا الرابط. شارك صورة من المنشور أو جرّب تنزيل الفيديو.</string>
+    <string name="photo_hint">تُحفظ الصورة المحددة أو أول صورة في المنشور بدون صوت.</string>
+    <string name="saved_requested">تم الحفظ بدقة %1$s · الدقة المطلوبة %2$s</string>
+    <string name="video_received">اكتمل تنزيل الفيديو ✓ · %1$s</string>
+    <string name="already_downloading">التنزيل موجود في القائمة بالفعل</string>
+    <string name="cancel_title">هل تريد إلغاء التنزيل؟</string>
+    <string name="cancel_message">%1$s\n\nسيحذف التطبيق الملف غير المكتمل وستحتاج إلى تنزيله من جديد.</string>
+    <string name="cancel_discard">إلغاء وحذف</string>
+    <string name="keep_downloading">متابعة التنزيل</string>
+    <string name="cancel_download">إلغاء التنزيل</string>
+    <string name="pause">إيقاف مؤقت</string>
+    <string name="resume">استئناف</string>
+    <string name="paused">متوقف مؤقتًا</string>
+    <string name="discard_paused">هل تريد حذف هذا التنزيل المتوقف مؤقتًا وملفاته المؤقتة؟ ستحتاج إلى البدء من جديد.</string>
+    <string name="cannot_pause">تعذّر إيقاف التنزيل مؤقتًا. حاول مرة أخرى.</string>
+    <string name="change_format">تغيير الصيغة</string>
+    <string name="edit_options">تعديل الخيارات</string>
+    <string name="free_space">إدارة التخزين</string>
+    <string name="queue_format_error">تعذّر تجهيز الملف للتشغيل بهذه الصيغة. جرّب صيغة أخرى.</string>
+    <string name="queue_network_error">انقطع الاتصال. تحقّق من الشبكة وأعد المحاولة.</string>
+    <string name="queue_source_error">تعذّر الحصول على الملف من المصدر. تحقّق من الرابط أو حاول لاحقًا.</string>
+    <string name="queue_busy_error">المصدر مشغول حاليًا. انتظر قليلًا ثم أعد المحاولة.</string>
+    <string name="queue_unknown_error">تحقّق من الرابط وأعد المحاولة. يمكنك أيضًا تغيير خيارات التنزيل.</string>
+</resources>

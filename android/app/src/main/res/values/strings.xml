@@ -38,9 +38,15 @@
     <string name="video">Video</string>
     <string name="audio">Audio</string>
     <string name="quality">Preferred video quality</string>
+    <string name="invalid_media">The downloaded file could not be played. Retry or choose another format.</string>
+    <string name="verifying">Checking the saved media</string>
+    <string name="original_file">Original file</string>
     <string name="format">Audio format</string>
     <string name="quick">Quick download</string>
-    <string name="best">Best available</string>
+    <string name="video_format">Video format</string>
+    <string name="saved_resolution">Saved at %1$s · %2$s</string>
+    <string name="gallery_mp4">MP4 for Gallery</string>
+    <string name="best">Best for this phone</string>
     <string name="full_hd">Prefer 1080p</string>
     <string name="hd">Prefer 720p</string>
     <string name="sd">Prefer 480p</string>
@@ -50,7 +56,7 @@
     <string name="all">All</string>
     <string name="videos">Videos</string>
     <string name="search">Search saved files</string>
-    <string name="empty">Your saved videos and audio will appear here.</string>
+    <string name="empty">Your saved videos, audio and photos will appear here.</string>
     <string name="empty_queue">No downloads in progress.</string>
     <string name="no_results">No matches. Try another name or filter.</string>
     <string name="queued">Waiting for a connection</string>
@@ -70,6 +76,7 @@
     <string name="saving">Saving to Downloads…</string>
     <string name="failed">Download failed</string>
     <string name="save_failed">Could not save the file. Check free space and try again.</string>
+    <string name="storage_full">Free up space, then tap Retry to continue this download.</string>
     <string name="no_media">No playable file found. Check the link or try a different format.</string>
     <string name="saved">Saved in Downloads/Vydrop</string>
     <string name="cancel">Cancel</string>
@@ -82,6 +89,8 @@
     <string name="remaining">%1$s left</string>
     <string name="cannot_queue">Could not queue the link. Try again.</string>
     <string name="dismiss">Dismiss</string>
+    <string name="discard_failed">Remove this failed download and its temporary files? You may need to download it again from the beginning.</string>
+    <string name="discard">Remove</string>
     <string name="completed">Completed</string>
     <string name="view_all">View all</string>
     <string name="done">Done</string>

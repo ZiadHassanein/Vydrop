@@ -1,0 +1,18 @@
+<resources>
+    <string name="inspect_formats">الصيغ المتاحة</string>
+    <string name="inspect_loading">جارٍ التحقق من الصيغ المتاحة…</string>
+    <string name="inspect_error">تعذّر العثور على صيغ. تحقّق من الاتصال أو جرّب جودة جاهزة.</string>
+    <string name="audio_output_rate">معدل بت الصوت</string>
+    <string name="audio_default_rate">تلقائي</string>
+    <string name="audio_image">تضمين صورة الغلاف إن توفرت</string>
+    <string name="caption_track">تضمين الترجمة في ملف MKV</string>
+    <string name="cap_auto">ترجمة تلقائية</string>
+    <string name="cap_none">بدون ترجمة</string>
+    <string name="source_track">المسار الأصلي</string>
+    <string name="source_bytes">حجم التنزيل التقديري</string>
+    <string name="conversion_note">قد يلزم تحويل الملف لتشغيله</string>
+    <string name="specific_quality">الصيغة المحددة</string>
+    <string name="audio_options">خيارات الصوت</string>
+    <string name="choose_format">تطبيق</string>
+    <string name="profile_clear">استخدام الاختيار الجاهز</string>
+</resources>

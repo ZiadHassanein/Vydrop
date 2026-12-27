@@ -1,0 +1,16 @@
+<resources>
+    <string name="clip_title">Trim video</string>
+    <string name="clip_hint">Enter seconds or hours, minutes and seconds. The full source downloads before trimming.</string>
+    <string name="clip_start">Start</string>
+    <string name="clip_end">End</string>
+    <string name="clip_example">00:01:30</string>
+    <string name="clip_chapters">Choose a chapter</string>
+    <string name="clip_use">Apply</string>
+    <string name="clip_reset">Full video</string>
+    <string name="clip_time_error">Enter a time from 0 to 24 hours.</string>
+    <string name="clip_range_error">Choose an end after the start and within the video.</string>
+    <string name="clip_checking">Checking chapters…</string>
+    <string name="clip_none">No chapters found. Enter start and end times instead.</string>
+    <string name="clip_lookup_failed">Could not load chapters. Check your connection or enter the times.</string>
+    <string name="clip_subtitle_conflict">To trim this video, first choose No subtitles in Available formats.</string>
+</resources>

@@ -90,9 +90,10 @@ final class GalleryVideo {
 
     File prepare(Context context, File source, Runnable onConvert) throws Exception {
         Tracks input = Tracks.read(source);
-        if (input.copyVideo && input.copyAudio && source.getName().toLowerCase(Locale.ROOT).endsWith(".mp4"))
+        if (input.copyVideo && (!input.hasAudio || input.copyAudio) && source.getName().toLowerCase(Locale.ROOT).endsWith(".mp4"))
             return source;
 
+        DownloadFiles.requireSpace(source.getParentFile(), source.length(), 2);
         onConvert.run();
         VideoWorker.prepareEngine(context).get();
         MediaTools tools = new MediaTools(context);
@@ -103,7 +104,13 @@ final class GalleryVideo {
             Process process = encoder = tools.process(args.toArray(new String[0]))
                     .redirectOutput(new File("/dev/null")).start();
             if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
-            if (process.waitFor() != 0) throw new IOException(context.getString(R.string.incompatible));
+            if (process.waitFor() != 0) {
+                if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
+                // A bad staged source must not send a manual retry back to the same broken file.
+                // Keep valid sources when conversion itself failed (e.g. out of space).
+                MediaValidation.verify(context, source, DownloadOption.BEST);
+                throw new IOException(context.getString(R.string.incompatible));
+            }
             Tracks result = Tracks.read(output);
             if (!result.copyVideo || (input.hasAudio && !result.copyAudio))
                 throw new IOException(context.getString(R.string.incompatible));

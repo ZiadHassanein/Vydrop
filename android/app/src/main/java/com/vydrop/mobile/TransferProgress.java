@@ -48,6 +48,7 @@ final class TransferProgress {
         int text = switch (stage == null ? "connecting" : stage) {
             case "preparing" -> R.string.preparing;
             case "finding" -> R.string.finding;
+            case "photo" -> R.string.finding_photo;
             case "source_wait" -> R.string.source_wait;
             case "starting" -> R.string.starting;
             case "converting" -> R.string.converting;
@@ -56,10 +57,14 @@ final class TransferProgress {
             case "transfer" -> R.string.working;
             case "processing" -> R.string.processing;
             case "saving" -> R.string.saving;
+            case "verifying" -> R.string.verifying;
             default -> R.string.connecting;
         };
         int percent = data.getInt("percent", -1);
-        return context.getString(text) + (percent < 0 ? "" : " · " + percent + "%");
+        String label = context.getString(text);
+        if ("audio".equals(stage) && data.getBoolean("videoReceived", false))
+            label = context.getString(R.string.video_received, label);
+        return label + (percent < 0 ? "" : " · " + percent + "%");
     }
 
     static String details(Context context, Data data) {

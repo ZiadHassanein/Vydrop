@@ -1,0 +1,29 @@
+<resources>
+    <string name="already_saved">Already downloaded</string>
+    <string name="open_existing">Open existing</string>
+    <string name="save_another">Save another</string>
+    <string name="network_options">Download preferences</string>
+    <string name="only_unmetered">Start downloads on unmetered networks only</string>
+    <string name="serial">Download one at a time</string>
+    <string name="waiting_unmetered">Waiting for an unmetered network</string>
+    <string name="change_folder">Change</string>
+    <string name="choose_folder">Save in a subfolder</string>
+    <string name="folder_hint">Folder name</string>
+    <string name="default_folder">Use default</string>
+    <string name="invalid_folder">Use up to 64 characters. Avoid slashes and leading or trailing dots.</string>
+    <string name="multiple_links">Multiple links</string>
+    <string name="choose_playlist">Choose from playlist</string>
+    <string name="batch_hint">Paste links, one per line</string>
+    <string name="review_links">Review links</string>
+    <string name="batch_too_many">Paste up to 100 links at a time.</string>
+    <string name="playlist_loading">Finding playlist items…</string>
+    <string name="no_playlist">No available playlist items found. Check the link or connection.</string>
+    <string name="batch_result">%1$d queued · %2$d duplicates skipped · %3$d failed</string>
+    <string name="batch_limit">Choose up to 25 items. Saved files are skipped.</string>
+    <string name="playlist_limit">First 100 items · Choose up to 25. Saved files are skipped.</string>
+    <string name="clear_selection">Clear</string>
+    <string name="batch_count">Download (%1$d)</string>
+    <string name="common_format">All items · %1$s</string>
+    <string name="all_formats">Apply to all</string>
+    <string name="item_format">Change format</string>
+</resources>

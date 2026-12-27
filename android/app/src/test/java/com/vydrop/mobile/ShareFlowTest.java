@@ -43,7 +43,7 @@ public class ShareFlowTest {
 
     @Before public void setup() {
         app = RuntimeEnvironment.getApplication();
-        Configuration config = new Configuration.Builder().setExecutor(Runnable::run).build();
+        Configuration config = new Configuration.Builder().setExecutor(new java.util.ArrayDeque<Runnable>()::addLast).build();
         WorkManagerTestInitHelper.initializeTestWorkManager(app, config);
         work = WorkManager.getInstance(app);
     }
@@ -55,6 +55,24 @@ public class ShareFlowTest {
         return work.getWorkInfosByTag(VideoWorker.TAG).get();
     }
 
+    private static void choose(View content, String current, String next, String... labels) {
+        assertTrue(findText(content, current).performClick());
+        AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
+        assertTrue(dialog.isShowing());
+        var rows = dialog.getListView();
+        assertEquals(labels.length, rows.getCount());
+        for (int i = 0; i < labels.length; i++) assertEquals(labels[i], rows.getItemAtPosition(i).toString());
+        int index = java.util.Arrays.asList(labels).indexOf(next);
+        assertTrue(index >= 0);
+        rows.performItemClick(rows.getAdapter().getView(index, null, rows), index, index);
+        assertTrue(findText(content, next).isShown());
+    }
+
+    private static void choose720p(View content) {
+        choose(content, "Quick download", "Prefer 720p", "Quick download", "Best for this phone",
+                "Prefer 1080p", "Prefer 720p", "Prefer 480p");
+    }
+
     @Test public void sharesheetOpensVideoChoicesAndWaitsForConfirmation() throws Exception {
         Intent first = share("Watch this video\nhttps://example.org/clip?x=1&y=2");
         assertTrue(app.getPackageManager().queryIntentActivities(first, PackageManager.MATCH_DEFAULT_ONLY)
@@ -64,10 +82,10 @@ public class ShareFlowTest {
         TextView field = screen.get().findViewById(android.R.id.input);
         assertEquals("https://example.org/clip?x=1&y=2", field.getText().toString());
         assertTrue(findText(content, "Video").isSelected());
-        for (String label : List.of("Audio", "Quick download", "Best available", "1080p", "720p", "480p"))
-            assertTrue(label, findText(content, label).isShown());
-        findText(content, "720p").performClick();
-        assertTrue(findText(content, "720p").isSelected());
+        assertTrue(findText(content, "Audio").isShown());
+        assertFalse(field.isShown());
+        assertTrue(findText(content, "example.org").isShown());
+        choose720p(content);
         assertTrue(downloads().isEmpty());
         Bundle saved = new Bundle();
         screen.pause().saveInstanceState(saved).stop().destroy();
@@ -76,13 +94,36 @@ public class ShareFlowTest {
         content = screen.get().findViewById(android.R.id.content);
         field = screen.get().findViewById(android.R.id.input);
         assertEquals("https://example.org/clip?x=1&y=2", field.getText().toString());
-        assertTrue(findText(content, "720p").isSelected());
+        assertTrue(findText(content, "Prefer 720p").isShown());
+        assertTrue(findText(content, "example.org").isShown());
+        assertFalse(field.isShown());
         assertTrue(downloads().isEmpty());
         findText(content, "Download").performClick();
         assertEquals(1, downloads().size());
         assertEquals(DownloadOption.HD, DownloadQueue.option(downloads().get(0)));
         assertTrue(findText(content, "Download queue").isShown());
         screen.pause().stop().destroy();
+    }
+
+    @Test public void directVideoOnlyOffersRealChoicesAndKeepsPagePreference() throws Exception {
+        Intent page = share("https://example.org/watch?id=9");
+        Intent file = share("https://example.org/movie.MP4?key=1");
+        try (ActivityController<MainActivity> screen = Robolectric.buildActivity(MainActivity.class, page).setup()) {
+            View content = screen.get().findViewById(android.R.id.content);
+            choose720p(content);
+            screen.newIntent(file);
+            assertNull(findText(content, "Prefer 1080p"));
+            assertNull(findText(content, "Prefer 720p"));
+            choose(content, "Original file", "MP4 for Gallery", "Original file", "MP4 for Gallery");
+            screen.newIntent(page);
+            assertTrue(findText(content, "Prefer 720p").isShown());
+            screen.newIntent(file);
+            choose(content, "MP4 for Gallery", "Original file", "Original file", "MP4 for Gallery");
+            assertTrue(downloads().isEmpty());
+            findText(content, "Download").performClick();
+            assertEquals(DownloadOption.QUICK, DownloadQueue.option(downloads().get(0)));
+            assertTrue(downloads().get(0).getTags().contains("direct-video"));
+        }
     }
 
     @Test public void newShareFromLibraryOrQueueAllowsAudioAndAvoidsDuplicateWork() throws Exception {
@@ -93,16 +134,14 @@ public class ShareFlowTest {
         screen.newIntent(intent);
         assertTrue(findText(content, "Audio").isShown());
         findText(content, "Audio").performClick();
-        assertTrue(findText(content, "M4A").isSelected());
-        findText(content, "MP3").performClick();
-        assertTrue(findText(content, "MP3").isSelected());
-        assertNull(findText(content, "720p"));
+        choose(content, "M4A", "MP3", "M4A", "MP3");
+        assertNull(findText(content, "Prefer 720p"));
         assertTrue(downloads().isEmpty());
         findText(content, "Download").performClick();
         assertEquals(1, downloads().size());
         assertEquals(DownloadOption.MP3, DownloadQueue.option(downloads().get(0)));
         screen.newIntent(intent);
-        assertTrue(findText(content, "MP3").isSelected());
+        assertTrue(findText(content, "MP3").isShown());
         assertTrue(findText(content, "Download").isShown());
         findText(content, "Download").performClick();
         assertEquals(1, downloads().size());
@@ -131,7 +170,7 @@ public class ShareFlowTest {
         assertNull(field.getError());
         assertEquals("https://second.example.org/clip", field.getText().toString());
         findText(content, "صوت").performClick();
-        assertTrue(findText(content, "M4A").isSelected());
+        assertTrue(findText(content, "M4A").isShown());
         assertTrue(downloads().isEmpty());
         findText(content, "تنزيل").performClick();
         assertEquals(1, downloads().size());
@@ -189,25 +228,31 @@ public class ShareFlowTest {
         MainActivity activity = screen.get();
         CursorLoader loader = (CursorLoader) activity.onCreateLoader(0, null);
         assertEquals(MediaStore.Downloads.EXTERNAL_CONTENT_URI, loader.getUri());
-        assertArrayEquals(new String[]{"Download/Vydrop/", "video/%", "audio/%"}, loader.getSelectionArgs());
+        assertArrayEquals(new String[]{"Download/Vydrop/%", "video/%", "audio/%", "image/%"}, loader.getSelectionArgs());
+        assertTrue(loader.getSelection().contains("relative_path LIKE ?"));
         assertTrue(loader.getSelection().contains("is_pending = 0"));
         SQLiteDatabase catalog = SQLiteDatabase.create(null);
         catalog.execSQL("CREATE TABLE downloads (_id INTEGER PRIMARY KEY, _display_name TEXT, relative_path TEXT, is_pending INTEGER, mime_type TEXT, date_added INTEGER, _size INTEGER)");
         catalog.execSQL("INSERT INTO downloads VALUES (42,'My saved clip.mp4','Download/Vydrop/',0,'video/mp4',1725000000,1400)," +
                 "(43,'Pending','Download/Vydrop/',1,'video/mp4',20,100),(44,'Other folder','Download/',0,'video/mp4',30,300)," +
-                "(45,'My saved song.mp3','Download/Vydrop/',0,'audio/mpeg',5,400)");
+                "(45,'My saved song.mp3','Download/Vydrop/Music/',0,'audio/mpeg',5,400)," +
+                "(46,'Sibling','Download/VydropOther/',0,'video/mp4',40,700)," +
+                "(47,'Post.jpg','Download/Vydrop/Photos/',0,'image/jpeg',4,900)," +
+                "(48,'Pending.jpg','Download/Vydrop/',1,'image/jpeg',6,780)");
         ShadowContentResolver.registerProviderInternal("media", new ContentProvider() {
             @Override public boolean onCreate() { return true; }
             @Override public Cursor query(android.net.Uri uri, String[] projection, String selection, String[] args, String sort) {
                 return catalog.query("downloads", projection, selection, args, null, null, sort);
             }
-            @Override public String getType(android.net.Uri uri) { return "video/mp4"; }
+            @Override public String getType(android.net.Uri uri) {
+                return "47".equals(uri.getLastPathSegment()) ? "image/jpeg" : "video/mp4";
+            }
             @Override public android.net.Uri insert(android.net.Uri uri, ContentValues v) { throw new UnsupportedOperationException(); }
             @Override public int update(android.net.Uri uri, ContentValues v, String s, String[] a) { throw new UnsupportedOperationException(); }
             @Override public int delete(android.net.Uri uri, String s, String[] a) { throw new UnsupportedOperationException(); }
         });
         Cursor cursor = loader.loadInBackground();
-        assertEquals(2, cursor.getCount());
+        assertEquals(3, cursor.getCount());
         activity.onLoadFinished(loader, cursor);
         View content = activity.findViewById(android.R.id.content);
         assertNotNull(findText(content, "My saved clip.mp4"));
@@ -215,6 +260,12 @@ public class ShareFlowTest {
                 DateUtils.FORMAT_SHOW_DATE | DateUtils.FORMAT_SHOW_YEAR |
                 DateUtils.FORMAT_ABBREV_MONTH | DateUtils.FORMAT_SHOW_TIME)).isShown());
         assertNotNull(findText(content, "My saved song.mp3"));
+        assertNull(findText(content, "Pending.jpg"));
+        View picture = (View) findText(content, "Post.jpg").getParent().getParent();
+        assertTrue(picture.performClick());
+        Intent openPhoto = Shadows.shadowOf(activity).getNextStartedActivity();
+        assertEquals(ContentUris.withAppendedId(MediaStore.Downloads.EXTERNAL_CONTENT_URI, 47), openPhoto.getData());
+        assertEquals("image/jpeg", openPhoto.getType());
         View row = (View) findText(content, "My saved clip.mp4").getParent().getParent();
         assertTrue(row.performClick());
         assertEquals(ContentUris.withAppendedId(MediaStore.Downloads.EXTERNAL_CONTENT_URI, 42),
@@ -237,15 +288,23 @@ public class ShareFlowTest {
         catalog.close();
     }
 
+    private static ImageButton showContacts(MainActivity activity) {
+        ImageButton menu = findAction(activity.findViewById(android.R.id.content), activity.getString(R.string.app_menu));
+        assertNotNull(menu);
+        assertEquals(activity.getString(R.string.app_menu), menu.getTooltipText().toString());
+        menu.performClick();
+        var list = ShadowAlertDialog.getLatestAlertDialog().getListView();
+        assertEquals(activity.getString(R.string.appearance), list.getItemAtPosition(0));
+        assertEquals(activity.getString(R.string.check_updates), list.getItemAtPosition(1));
+        assertEquals(activity.getString(R.string.contact_us), list.getItemAtPosition(2));
+        list.performItemClick(list.getAdapter().getView(2, null, list), 2, 2);
+        return menu;
+    }
+
     @Test public void contactRequiresExplicitChoiceAndUsesOnlyTheSelectedDestination() throws Exception {
         var screen = Robolectric.buildActivity(MainActivity.class).setup();
         try {
             MainActivity activity = screen.get();
-            View content = activity.findViewById(android.R.id.content);
-            ImageButton contact = findAction(content, "Contact us");
-            assertNotNull(contact);
-            assertEquals("Contact us", contact.getTooltipText().toString());
-            assertSame(findAction(content, "Check for updates").getParent(), contact.getParent());
             String[][] choices = {
                     {"ziadmuhammed501@gmail.com", "mailto:ziadmuhammed501@gmail.com"},
                     {"heba00537@gmail.com", "mailto:heba00537@gmail.com"},
@@ -255,7 +314,7 @@ public class ShareFlowTest {
                     {"in/heba-hassan-69b15b350", "https://www.linkedin.com/in/heba-hassan-69b15b350/"}
             };
             for (String[] choice : choices) {
-                contact.performClick();
+                showContacts(activity);
                 AlertDialog chooser = ShadowAlertDialog.getLatestAlertDialog();
                 assertTrue(chooser.isShowing());
                 assertNull(Shadows.shadowOf(activity).getNextStartedActivity());
@@ -277,11 +336,10 @@ public class ShareFlowTest {
         var screen = Robolectric.buildActivity(MainActivity.class).setup();
         try {
             MainActivity activity = screen.get();
-            ImageButton contact = findAction(activity.findViewById(android.R.id.content), "تواصل معنا");
+            ImageButton contact = showContacts(activity);
             Views ui = new Views(activity);
             assertTrue(contact.getMinimumWidth() >= ui.dp(48));
             assertTrue(contact.getMinimumHeight() >= ui.dp(48));
-            contact.performClick();
             AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
             ScrollView list = (ScrollView) Shadows.shadowOf(dialog).getView();
             assertEquals("تواصل معنا", Shadows.shadowOf(dialog).getTitle().toString());
@@ -313,7 +371,7 @@ public class ShareFlowTest {
             ClipboardManager clipboard = activity.getSystemService(ClipboardManager.class);
             clipboard.setPrimaryClip(ClipData.newPlainText("test", "unchanged"));
             Shadows.shadowOf(app).checkActivities(true);
-            findAction(activity.findViewById(android.R.id.content), "Contact us").performClick();
+            showContacts(activity);
             AlertDialog dialog = ShadowAlertDialog.getLatestAlertDialog();
             findText(Shadows.shadowOf(dialog).getView(), "heba00537@gmail.com").performClick();
             AlertDialog fallback = ShadowAlertDialog.getLatestAlertDialog();

@@ -1,0 +1,16 @@
+<resources>
+    <string name="clip_title">قص الفيديو</string>
+    <string name="clip_hint">أدخل الوقت بالثواني أو بالساعات والدقائق والثواني. سيُنزل الفيديو كاملًا قبل القص.</string>
+    <string name="clip_start">البداية</string>
+    <string name="clip_end">النهاية</string>
+    <string name="clip_example">00:01:30</string>
+    <string name="clip_chapters">اختيار فصل</string>
+    <string name="clip_use">تطبيق</string>
+    <string name="clip_reset">الفيديو كاملًا</string>
+    <string name="clip_time_error">أدخل وقتًا من 0 إلى 24 ساعة.</string>
+    <string name="clip_range_error">اختر نهاية بعد البداية وضمن مدة الفيديو.</string>
+    <string name="clip_checking">جارٍ البحث عن الفصول…</string>
+    <string name="clip_none">لم نجد فصولًا. أدخل وقت البداية والنهاية يدويًا.</string>
+    <string name="clip_lookup_failed">تعذّر تحميل الفصول. تحقّق من الاتصال أو أدخل الأوقات يدويًا.</string>
+    <string name="clip_subtitle_conflict">لقص هذا الفيديو، اختر أولًا «بدون ترجمة» ضمن الصيغ المتاحة.</string>
+</resources>

@@ -17,8 +17,15 @@ public final class CancelDownload extends BroadcastReceiver {
         return new Intent(context, CancelDownload.class).setData(Uri.parse("vydrop:cancel/" + id));
     }
 
-    static PendingIntent notificationAction(Context context, UUID id) {
-        return PendingIntent.getBroadcast(context, 0, intent(context, id), PendingIntent.FLAG_IMMUTABLE);
+    static PendingIntent notificationAction(Context context, UUID id, boolean confirmCancel) {
+        // Distinct data URIs keep one job's action from replacing another. Only the
+        // confirmation dialog in the activity can send our private cancel broadcast.
+        Intent target = new Intent(context, MainActivity.class)
+                .setData(Uri.parse("vydrop://queue/" + id + (confirmCancel ? "/cancel" : "")))
+                .putExtra("showQueue", true)
+                .putExtra("workId", id.toString())
+                .putExtra("confirmCancel", confirmCancel);
+        return PendingIntent.getActivity(context, 0, target, PendingIntent.FLAG_IMMUTABLE);
     }
 
     @Override public void onReceive(Context context, Intent intent) {
@@ -32,7 +39,10 @@ public final class CancelDownload extends BroadcastReceiver {
         operation.addListener(() -> {
             try {
                 operation.get();
-                DownloadFiles.discard(DownloadFiles.directory(context, id));
+                var info = WorkManager.getInstance(context).getWorkInfoById(id).get();
+                if (info != null && info.getState() == androidx.work.WorkInfo.State.CANCELLED
+                        && TransferJournal.forget(context, info, true))
+                    DownloadFiles.cleanup(context, DownloadQueue.transfer(info));
             } catch (java.util.concurrent.ExecutionException failed) {
                 android.util.Log.w("Vydrop", "Could not cancel download", failed);
             } catch (InterruptedException interrupted) {

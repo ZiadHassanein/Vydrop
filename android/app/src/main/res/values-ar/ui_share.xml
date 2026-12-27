@@ -1,0 +1,20 @@
+<resources>
+    <string name="save_shared">حفظ الرابط المشارَك</string>
+    <string name="edit_link">تعديل الرابط</string>
+    <string name="replace_draft">هل تريد استبدال الرابط الذي عدّلته؟</string>
+    <string name="keep_draft">الاحتفاظ بالرابط الحالي</string>
+    <string name="replace_link">استبدال الرابط</string>
+    <string name="preferred_hint">إذا لم تتوفر هذه الجودة، سيختار التطبيق دقة قريبة منها.</string>
+    <string name="quick_hint">يفضّل ملفًا واحدًا لتوفير وقت دمج الصوت والفيديو.</string>
+    <string name="phone_hint">يعطي الأولوية لجودة تناسب مشغّل الهاتف.</string>
+    <string name="original_hint">يحتفظ بالملف الأصلي بنفس الدقة.</string>
+    <string name="gallery_hint">يجهّز ملف MP4 لتشغيله في مشغّل الفيديو على الهاتف.</string>
+    <string name="mp3_hint">يعمل مع معظم مشغّلات الصوت. قد يستغرق التحويل وقتًا أطول.</string>
+    <string name="m4a_hint">يحفظ الصوت فقط بصيغة M4A.</string>
+    <string name="language">اللغة</string>
+    <string name="app_menu">قائمة التطبيق</string>
+    <string name="appearance">المظهر</string>
+    <string name="follow_device">حسب إعدادات الجهاز</string>
+    <string name="light_theme">فاتح</string>
+    <string name="dark_theme">داكن</string>
+</resources>

@@ -9,7 +9,6 @@ import android.net.Uri;
 import android.os.ParcelFileDescriptor;
 import android.provider.MediaStore;
 import androidx.work.Data;
-import androidx.work.testing.TestListenableWorkerBuilder;
 import com.yausername.youtubedl_android.YoutubeDLRequest;
 import java.io.*;
 import java.net.*;
@@ -38,6 +37,39 @@ public class TransferTest {
 
     @After public void cleanup() { DownloadFiles.discard(directory); }
 
+    @Test public void rejectFiveByteVideoAndDisguisedHtmlBeforeSaving() throws Exception {
+        File file = new File(directory, "clip.mp4");
+        Files.write(file.toPath(), new byte[]{1, 2, 3, 4, 5});
+        for (DownloadOption option : DownloadOption.values()) {
+            if (option.audio == null) assertThrows(MediaValidation.InvalidMediaException.class,
+                    () -> MediaValidation.verify(app, file, option));
+        }
+        Files.writeString(file.toPath(), "<html>not media</html>");
+        assertFalse(MediaValidation.hasHeader(file, "mp4"));
+        assertFalse(MediaValidation.hasHeader(file, "webm"));
+    }
+
+    @Test public void requireOnlyKnownAudioAndExcludeCoverPicturesFromVideo() throws Exception {
+        File hint = new File(directory, MediaValidation.EXPECTED);
+        assertFalse(MediaValidation.expectsAudio(directory));
+        Files.writeString(hint.toPath(), "aac\nnone\n");
+        assertFalse(MediaValidation.expectsAudio(directory));
+        Files.writeString(hint.toPath(), "NA\n");
+        assertFalse(MediaValidation.expectsAudio(directory));
+        Files.writeString(hint.toPath(), "mp4a.40.2\n");
+        assertTrue(MediaValidation.expectsAudio(directory));
+        List<String> args = Arrays.asList(MediaValidation.decodeArgs(hint, true, true));
+        assertTrue(args.contains("0:V:0") && args.contains("0:a:0"));
+        assertFalse(Arrays.asList(MediaValidation.decodeArgs(hint, true, false)).contains("0:a:0"));
+    }
+
+    @Test public void encodedArabicLinkCanBeParsedAgainByWorker() {
+        String url = ShareLink.parse("شاهد https://example.org/فيديو.mp4؟");
+        assertNotNull(url);
+        assertTrue(url.endsWith(".mp4"));
+        assertEquals(url, ShareLink.parse(url));
+    }
+
     @Test public void receiptSelectsOnlyTheFinalFile() throws Exception {
         File finalFile = new File(directory, "أغنية [123].m4a");
         File receipt = new File(directory, DownloadFiles.RECEIPT);
@@ -55,6 +87,7 @@ public class TransferTest {
     @Test public void truncatedResponseResumesOnlyTheMissingBytes() throws Exception {
         byte[] original = new byte[65536];
         new Random(24).nextBytes(original);
+        ByteBuffer.wrap(original).putInt(24).putInt(0x66747970); // ftyp
         try (ServerSocket server = new ServerSocket(0, 2, InetAddress.getByName("127.0.0.1"))) {
             server.setSoTimeout(8000);
             FutureTask<String> responses = new FutureTask<>(() -> {
@@ -103,13 +136,14 @@ public class TransferTest {
             Reply() throws Exception { super(new URL("https://example.org/clip.mp4")); }
             @Override public int getResponseCode() { return code; }
             @Override public String getContentType() { return type; }
-            @Override public long getContentLengthLong() { return 3; }
+            byte[] data = new byte[]{3,4,5};
+            @Override public long getContentLengthLong() { return data.length; }
             @Override public String getHeaderField(String name) {
                 if ("Content-Range".equals(name)) return "bytes 0-2/5";
                 if ("ETag".equals(name)) return "\"a\"";
                 return null;
             }
-            @Override public InputStream getInputStream() { return new ByteArrayInputStream(new byte[]{3,4,5}); }
+            @Override public InputStream getInputStream() { return new ByteArrayInputStream(data); }
             @Override public void connect() {}
             @Override public void disconnect() {}
             @Override public boolean usingProxy() { return false; }
@@ -122,8 +156,12 @@ public class TransferTest {
         assertNull(DirectTransfer.transfer(reply, file, "mp4", listener));
         assertFalse(file.exists());
         reply.type = "video/mp4";
+        assertThrows(MediaValidation.InvalidMediaException.class, () -> DirectTransfer.transfer(reply, file, "mp4", listener));
+        assertFalse(file.exists());
+        assertFalse(new File(directory, "direct.part").exists());
+        reply.data = ByteBuffer.allocate(24).putInt(24).putInt(0x66747970).array();
         assertEquals(file, DirectTransfer.transfer(reply, file, "mp4", listener));
-        assertArrayEquals(new byte[]{3,4,5}, Files.readAllBytes(file.toPath()));
+        assertArrayEquals(reply.data, Files.readAllBytes(file.toPath()));
     }
 
     @Test public void supportsUnknownLengthsAndSeparateTracks() {
@@ -148,8 +186,17 @@ public class TransferTest {
             YoutubeDLRequest request = new YoutubeDLRequest("https://example.org/watch");
             option.configure(request, directory, app.getCacheDir());
             List<String> args = request.buildCommand();
+            if (option == DownloadOption.PHOTO) {
+                assertTrue(args.contains("instagram:vydrop_photo=1"));
+                assertTrue(args.contains("--skip-download"));
+                assertTrue(args.contains("--dump-single-json"));
+                assertFalse(args.contains("--no-simulate"));
+                assertFalse(args.contains("-f"));
+                continue;
+            }
             assertTrue(args.contains("--abort-on-unavailable-fragments"));
             assertTrue(args.contains("after_move:%(filepath)j"));
+            assertEquals(option.audio == null, args.contains("before_dl:%(acodec)s"));
             assertTrue(args.contains("before_dl:VYD_IMAGE|%(thumbnail)j"));
             assertTrue(args.contains("--no-quiet"));
             assertTrue(args.contains("--no-simulate"));
@@ -166,6 +213,13 @@ public class TransferTest {
             }
             if (option.height > 0) assertTrue(args.contains("res:" + option.height + ",ext:mp4:m4a"));
         }
+    }
+
+    @Test public void showMeasuredQualityWhenKnownWithoutClaimingThePreferenceWasReached() {
+        assertEquals("Saved at 720p · Requested 1080p", DownloadOption.FULL_HD.description(app, false, 720));
+        assertEquals("720p", DownloadOption.HD.description(app, false, 720));
+        assertEquals("Prefer 720p", DownloadOption.HD.description(app, false, 0));
+        assertEquals("Original file", DownloadOption.QUICK.description(app, true, 0));
     }
 
     @Test public void bestPrefersCompatibleVideoAndFallsBackForUnsupportedStreams() {
@@ -194,7 +248,8 @@ public class TransferTest {
 
     @Test public void startupStagesAndDirectLinksAreIndependentOfQualityPreference() {
         for (DownloadOption option : DownloadOption.values()) {
-            assertEquals(option.audio == null, DirectTransfer.supports("https://example.org/clip.mp4?q=1", option));
+            assertEquals(option != DownloadOption.PHOTO && option.audio == null,
+                    DirectTransfer.supports("https://example.org/clip.mp4?q=1", option));
             assertFalse(DirectTransfer.supports("https://example.org/video?id=clip.mp4", option));
         }
         assertEquals("finding", TransferProgress.parse("[generic] Extracting URL: https://example.org").getString("stage"));
@@ -203,6 +258,38 @@ public class TransferTest {
         assertNull(TransferProgress.parse("unrelated message"));
         String link = "https://example.org/a'b?x=1&b=2#part";
         assertEquals("'https://example.org/a'\"'\"'b?x=1&b=2#part'\n", ExtractorWarmup.options(List.of(link)));
+    }
+
+    @Test public void onlyAnUnavailableBootstrapMayLaunchTheAlternativeEngine() throws Exception {
+        class Extractor extends Process {
+            final ByteArrayOutputStream input = new ByteArrayOutputStream();
+            final String log;
+            final int code;
+            Extractor(String log, int code) { this.log = log; this.code = code; }
+            @Override public OutputStream getOutputStream() { return input; }
+            @Override public InputStream getInputStream() { return new ByteArrayInputStream(log.getBytes()); }
+            @Override public InputStream getErrorStream() { return new ByteArrayInputStream(new byte[0]); }
+            @Override public int waitFor() { return code; }
+            @Override public int exitValue() { return code; }
+            @Override public void destroy() {}
+        }
+        ExtractorWarmup engine = new ExtractorWarmup();
+        List<String> args = List.of("--no-playlist", "https://example.org/a'b");
+        List<String> events = new ArrayList<>();
+        assertFalse(engine.run(new Extractor("Could not import yt_dlp", 1), args, events::add));
+        Extractor ready = new Extractor("[generic] Extracting URL: test\nVYD|1|4|NA|NA|vp9|none\n", 0);
+        assertTrue(engine.run(ready, args, events::add));
+        assertEquals(ExtractorWarmup.options(args), ready.input.toString());
+        assertEquals(3, events.size());
+        for (String progress : List.of("[generic] Extracting URL: test", "VYD|1|4|NA|NA|vp9|none")) {
+            EOFException stopped = assertThrows(EOFException.class,
+                    () -> engine.run(new Extractor(progress, 1), args, events::add));
+            assertTrue(VideoWorker.recoverable(stopped));
+        }
+        IOException unavailable = assertThrows(IOException.class,
+                () -> engine.run(new Extractor("ERROR: HTTP Error 404", 1), args, events::add));
+        assertFalse(VideoWorker.recoverable(unavailable));
+        assertEquals(DownloadIssue.SOURCE, DownloadIssue.classify(app, unavailable));
     }
 
     @Test public void movieDateUsesDownloadTimeWithoutChangingMediaOrDuration() throws Exception {
@@ -273,14 +360,18 @@ public class TransferTest {
         providerInfo.authority = "media";
         provider.attachInfo(app, providerInfo);
         ShadowContentResolver.registerProviderInternal("media", provider);
-        VideoWorker worker = TestListenableWorkerBuilder.from(app, VideoWorker.class).build();
+        Publication publication = new Publication(app, directory, UUID.randomUUID());
         long started = System.currentTimeMillis();
-        assertEquals(item, worker.publish(original, DownloadOption.QUICK));
+        assertEquals(item, publication.publish(original, DownloadOption.QUICK, () -> {}));
         assertTrue(output.lastModified() >= started - 2000);
         assertArrayEquals(Files.readAllBytes(original.toPath()), Files.readAllBytes(output.toPath()));
         assertFalse(provider.deleted);
         provider.reject = true;
-        assertThrows(IOException.class, () -> worker.publish(original, DownloadOption.QUICK));
+        File next = DownloadFiles.prepare(app, UUID.randomUUID());
+        try {
+            Publication failed = new Publication(app, next, UUID.randomUUID());
+            assertThrows(IOException.class, () -> failed.publish(original, DownloadOption.QUICK, () -> {}));
+        } finally { DownloadFiles.discard(next); }
         assertTrue(provider.deleted);
     }
 }

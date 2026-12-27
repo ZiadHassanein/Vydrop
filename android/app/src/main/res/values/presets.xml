@@ -1,0 +1,22 @@
+<resources>
+    <string name="presets">Download presets</string>
+    <string name="save_current_preset">Save current settings</string>
+    <string name="preset_name">Preset name</string>
+    <string name="save_preset">Save</string>
+    <string name="replace_preset">Replace this preset?</string>
+    <string name="preset_note">Saves the displayed quality, audio options and folder rule. Tracks, subtitles and clips belong to one link.</string>
+    <string name="invalid_preset">Enter a name up to 40 characters.</string>
+    <string name="preset_saved">Preset saved</string>
+    <string name="apply_preset">Apply</string>
+    <string name="delete_preset">Delete</string>
+    <string name="delete_preset_prompt">Delete this preset?</string>
+    <string name="preset_applied">Applied %1$s</string>
+    <string name="video_preset_unavailable">Choose an audio preset for this audio file.</string>
+    <string name="direct_preset_unavailable">This direct link has one resolution. Choose Original or Gallery MP4.</string>
+    <string name="preset_artwork">Cover art</string>
+    <string name="manual_destination">Choose a folder</string>
+    <string name="by_website">Group by website</string>
+    <string name="by_media">Separate videos and audio</string>
+    <string name="site_placeholder">Website</string>
+    <string name="organize_downloads">Organize downloads</string>
+</resources>

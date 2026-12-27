@@ -1,0 +1,18 @@
+<resources>
+    <string name="more_actions">More tools</string>
+    <string name="pc_send">Send to PC</string>
+    <string name="pc_pair">Pair with a PC</string>
+    <string name="pc_help">On the same Wi-Fi, open Settings → Receive from phone in Vydrop on your PC. Paste the one-time pairing link here or scan the QR code with your camera app.</string>
+    <string name="pc_pending">Connecting to your PC…</string>
+    <string name="pc_approve">Waiting for approval on your PC…</string>
+    <string name="pc_next">Connect</string>
+    <string name="pc_confirm">Send %1$s to %2$s? The PC will receive the link and use the %3$s preset. Its own save settings apply.</string>
+    <string name="pc_success">Added to the PC queue</string>
+    <string name="pc_keep">No confirmation received. Check the PC queue before trying again. Your link is still here.</string>
+    <string name="pc_failed">Could not pair. Check the network and use a fresh code from your own PC.</string>
+    <string name="pc_invalid">Use the pairing link from your own PC.</string>
+    <string name="pc_ready">Pairing link ready. Choose a download and tap Send to PC.</string>
+    <string name="pc_custom">Only the link and the video or audio preset are shared. Custom tracks, clips and folders stay on this phone.</string>
+    <string name="clip_action">Trim video or pick a chapter</string>
+    <string name="clip_no_subs">Clear the clip to add subtitles.</string>
+</resources>

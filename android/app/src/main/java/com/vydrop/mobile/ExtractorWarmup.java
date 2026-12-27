@@ -18,20 +18,30 @@ final class ExtractorWarmup {
         if (pending != null) return;
         Context app = context.getApplicationContext();
         if (app.getApplicationInfo().nativeLibraryDir == null) return;
-        MediaTools tools = new MediaTools(app);
-        if (!tools.python.isFile()) return;
-        pending = VideoWorker.prepareEngine(app).thenApplyAsync(ignored -> {
-            try {
-                // yt-dlp finishes its Python imports and blocks reading options from stdin.
-                return tools.process(tools.python.toString(), tools.extractor.toString(), "--ignore-config",
-                        "--no-plugin-dirs", "--js-runtimes", "quickjs:" + tools.quickJs,
-                        "--ffmpeg-location", tools.ffmpeg.toString(), "--config-locations", "-").start();
-            } catch (IOException | SecurityException e) {
-                return null; // Use the normal library path if preloading isn't available.
-            }
-        });
+        // Creating the engine paths can touch storage. Both paste and share run on the UI thread.
+        pending = CompletableFuture.supplyAsync(() -> {
+            MediaTools tools = new MediaTools(app);
+            return tools.python.isFile() ? tools : null;
+        }).thenCompose(tools -> tools == null ? CompletableFuture.completedFuture(null) :
+                VideoWorker.prepareEngine(app).thenApplyAsync(ignored -> launch(app, tools)));
         CompletableFuture<Process> slot = pending;
         new Handler(Looper.getMainLooper()).postDelayed(() -> expire(slot), 45000);
+    }
+
+    private static Process launch(Context app, MediaTools tools) {
+        try {
+            StringBuilder script = new StringBuilder();
+            try (BufferedReader in = new BufferedReader(new InputStreamReader(
+                    app.getResources().openRawResource(R.raw.prepare_extractor), StandardCharsets.UTF_8))) {
+                for (String line; (line = in.readLine()) != null;) script.append(line).append('\n');
+            }
+            return tools.process(tools.python.toString(), "-B", "-u", "-c", script.toString(),
+                    tools.extractor.toString(), "--ignore-config",
+                    "--no-plugin-dirs", "--js-runtimes", "quickjs:" + tools.quickJs,
+                    "--ffmpeg-location", tools.ffmpeg.toString(), "--config-locations", "-").start();
+        } catch (IOException | SecurityException e) {
+            return null; // Use the normal library path if preloading isn't available.
+        }
     }
 
     private static synchronized void expire(CompletableFuture<Process> slot) {
@@ -53,17 +63,24 @@ final class ExtractorWarmup {
         return input.toString();
     }
 
-    boolean execute(List<String> args, Consumer<String> listener) throws Exception {
+    boolean execute(Context app, List<String> args, Consumer<String> listener) throws Exception {
         CompletableFuture<Process> slot = take();
-        if (slot == null) return false;
         Process process;
         try {
-            process = slot.get();
+            // Retries, parallel submissions and restored jobs can arrive without an idle process.
+            // This worker has already prepared the runtime, so use the same fast dispatch path.
+            process = slot == null ? launch(app, new MediaTools(app)) : slot.get();
+        } catch (java.util.concurrent.ExecutionException unavailable) {
+            return false;
         } catch (InterruptedException interrupted) {
-            slot.thenAccept(p -> { if (p != null) p.destroyForcibly(); });
+            if (slot != null) slot.thenAccept(p -> { if (p != null) p.destroyForcibly(); });
             throw interrupted;
         }
         if (process == null || !process.isAlive()) return false;
+        return run(process, args, listener);
+    }
+
+    boolean run(Process process, List<String> args, Consumer<String> listener) throws Exception {
         running = process;
         try {
             if (Thread.currentThread().isInterrupted()) throw new InterruptedException();
@@ -73,16 +90,22 @@ final class ExtractorWarmup {
                 return false;
             }
             String error = null;
+            boolean started = false;
             try (BufferedReader reader = new BufferedReader(
                     new InputStreamReader(process.getInputStream(), StandardCharsets.UTF_8))) {
                 for (String line; (line = reader.readLine()) != null; ) {
                     if (line.startsWith("ERROR:")) error = line;
+                    if (line.startsWith("[") || line.startsWith("VYD|") || line.startsWith(DownloadPreview.PREFIX))
+                        started = true;
                     listener.accept(line);
                 }
             }
             if (process.waitFor() == 0) return true;
-            if (error == null) return false;
-            throw new IOException(error);
+            // Only fall back for a failed bootstrap. Never repeat an active transfer in a
+            // second engine. WorkManager owns bounded retries and resumes the same job.
+            if (error != null) throw new IOException(error);
+            if (started) throw new EOFException("Media process interrupted");
+            return false;
         } finally {
             stop();
             running = null;

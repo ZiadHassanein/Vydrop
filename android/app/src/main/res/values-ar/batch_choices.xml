@@ -1,0 +1,29 @@
+<resources>
+    <string name="already_saved">سبق تنزيل هذا الملف</string>
+    <string name="open_existing">فتح الملف</string>
+    <string name="save_another">حفظ نسخة أخرى</string>
+    <string name="network_options">تفضيلات التنزيل</string>
+    <string name="only_unmetered">بدء التنزيلات على الشبكات غير المحدودة فقط</string>
+    <string name="serial">تنزيل ملف واحد في كل مرة</string>
+    <string name="waiting_unmetered">بانتظار شبكة غير محدودة</string>
+    <string name="change_folder">تغيير</string>
+    <string name="choose_folder">الحفظ في مجلد فرعي</string>
+    <string name="folder_hint">اسم المجلد</string>
+    <string name="default_folder">الافتراضي</string>
+    <string name="invalid_folder">استخدم حتى 64 حرفًا وتجنب الشرطات المائلة والنقاط في البداية أو النهاية.</string>
+    <string name="multiple_links">روابط متعددة</string>
+    <string name="choose_playlist">اختيار من قائمة تشغيل</string>
+    <string name="batch_hint">الصق كل رابط في سطر منفصل</string>
+    <string name="review_links">مراجعة الروابط</string>
+    <string name="batch_too_many">الصق ما يصل إلى 100 رابط في المرة الواحدة.</string>
+    <string name="playlist_loading">جارٍ البحث عن عناصر القائمة…</string>
+    <string name="no_playlist">لم يتم العثور على عناصر متاحة. تحقّق من الرابط أو الاتصال.</string>
+    <string name="batch_result">أُضيف %1$d · تم تخطّي %2$d مكرر · تعذّر إضافة %3$d</string>
+    <string name="batch_limit">اختر حتى 25 عنصرًا. سيتم تخطّي الملفات المحفوظة.</string>
+    <string name="playlist_limit">أول 100 عنصر · اختر حتى 25. سيتم تخطّي الملفات المحفوظة.</string>
+    <string name="clear_selection">مسح</string>
+    <string name="batch_count">تنزيل (%1$d)</string>
+    <string name="common_format">كل العناصر · %1$s</string>
+    <string name="all_formats">تطبيق على الكل</string>
+    <string name="item_format">تغيير الصيغة</string>
+</resources>

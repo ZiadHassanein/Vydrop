@@ -1,4 +1,5 @@
 plugins { id 'com.android.application' version '8.13.2' }
+apply from: 'webp16k.gradle'
 
 def arm64Only = providers.gradleProperty('arm64Only').isPresent()
 if (arm64Only) layout.buildDirectory.set(rootProject.layout.buildDirectory.dir('arm64/app'))
@@ -12,8 +13,8 @@ android {
         applicationId 'com.vydrop.mobile'
         minSdk 29
         targetSdk 35
-        versionCode 10
-        versionName '1.0.2'
+        versionCode 11
+        versionName '1.0.3'
         ndk {
             abiFilters 'arm64-v8a'
             if (!arm64Only) abiFilters 'x86_64', 'armeabi-v7a', 'x86'

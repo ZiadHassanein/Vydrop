@@ -36,9 +36,15 @@
     <string name="video">فيديو</string>
     <string name="audio">صوت</string>
     <string name="quality">جودة الفيديو المفضلة</string>
+    <string name="invalid_media">تعذّر تشغيل الملف المُنزّل. أعد المحاولة أو اختر صيغة أخرى.</string>
+    <string name="verifying">جارٍ التحقق من الملف</string>
+    <string name="original_file">الملف الأصلي</string>
     <string name="format">صيغة الصوت</string>
     <string name="quick">تنزيل سريع</string>
-    <string name="best">أفضل جودة متاحة</string>
+    <string name="video_format">صيغة الفيديو</string>
+    <string name="saved_resolution">تم الحفظ بدقة %1$s · %2$s</string>
+    <string name="gallery_mp4">MP4 للمعرض</string>
+    <string name="best">أفضل جودة للهاتف</string>
     <string name="full_hd">تفضيل 1080p</string>
     <string name="hd">تفضيل 720p</string>
     <string name="sd">تفضيل 480p</string>
@@ -48,7 +54,7 @@
     <string name="all">الكل</string>
     <string name="videos">فيديوهات</string>
     <string name="search">ابحث في الملفات المحفوظة</string>
-    <string name="empty">ستظهر هنا ملفات الفيديو والصوت المحفوظة.</string>
+    <string name="empty">ستظهر هنا الفيديوهات والملفات الصوتية والصور المحفوظة.</string>
     <string name="empty_queue">لا توجد تنزيلات جارية.</string>
     <string name="no_results">لا توجد نتائج. جرّب اسمًا أو فلترًا آخر.</string>
     <string name="queued">في انتظار الاتصال</string>
@@ -68,6 +74,7 @@
     <string name="saving">جارٍ الحفظ في التنزيلات…</string>
     <string name="failed">فشل التنزيل</string>
     <string name="save_failed">تعذّر حفظ الملف. تأكّد من المساحة المتاحة وأعد المحاولة.</string>
+    <string name="storage_full">وفّر مساحة على الجهاز، ثم اضغط على «إعادة المحاولة» لمتابعة التنزيل.</string>
     <string name="no_media">لم يُعثر على ملف قابل للتشغيل. راجع الرابط أو جرّب صيغة أخرى.</string>
     <string name="saved">حُفظ في Downloads/Vydrop</string>
     <string name="cancel">إلغاء</string>
@@ -80,6 +87,8 @@
     <string name="remaining">متبقٍ %1$s</string>
     <string name="cannot_queue">تعذّر إضافة الرابط. أعد المحاولة.</string>
     <string name="dismiss">إخفاء</string>
+    <string name="discard_failed">هل تريد إزالة هذا التنزيل المتعذّر وملفاته المؤقتة؟ قد تحتاج إلى تنزيله مجددًا من البداية.</string>
+    <string name="discard">إزالة</string>
     <string name="completed">اكتمل التنزيل</string>
     <string name="view_all">عرض الكل</string>
     <string name="done">تم</string>

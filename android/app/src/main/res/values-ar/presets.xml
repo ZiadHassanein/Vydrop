@@ -1,0 +1,22 @@
+<resources>
+    <string name="presets">إعدادات تنزيل محفوظة</string>
+    <string name="save_current_preset">حفظ الإعدادات الحالية</string>
+    <string name="preset_name">اسم الإعداد</string>
+    <string name="save_preset">حفظ</string>
+    <string name="replace_preset">استبدال الإعداد المحفوظ؟</string>
+    <string name="preset_note">يحفظ الجودة المعروضة وخيارات الصوت وطريقة تنظيم المجلدات. تظل المسارات والترجمات والمقاطع خاصة بالرابط الحالي.</string>
+    <string name="invalid_preset">اكتب اسمًا لا يتجاوز 40 حرفًا.</string>
+    <string name="preset_saved">تم حفظ الإعداد</string>
+    <string name="apply_preset">تطبيق</string>
+    <string name="delete_preset">حذف</string>
+    <string name="delete_preset_prompt">حذف هذا الإعداد؟</string>
+    <string name="preset_applied">تم تطبيق %1$s</string>
+    <string name="video_preset_unavailable">اختر إعدادًا صوتيًا لهذا الملف الصوتي.</string>
+    <string name="direct_preset_unavailable">لهذا الملف المباشر دقة واحدة. اختر الملف الأصلي أو MP4 للمعرض.</string>
+    <string name="preset_artwork">صورة الغلاف</string>
+    <string name="manual_destination">اختيار مجلد</string>
+    <string name="by_website">التجميع حسب الموقع</string>
+    <string name="by_media">فصل الفيديوهات عن الصوتيات</string>
+    <string name="site_placeholder">الموقع</string>
+    <string name="organize_downloads">تنظيم التنزيلات</string>
+</resources>

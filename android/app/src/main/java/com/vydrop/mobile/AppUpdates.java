@@ -20,17 +20,22 @@ final class AppUpdates {
     private boolean started;
     private AlertDialog dialog;
 
-    AppUpdates(Activity activity, View button) {
-        this(activity, button, () -> CompletableFuture.supplyAsync(() -> {
+    AppUpdates(Activity activity) {
+        this(activity, null, () -> CompletableFuture.supplyAsync(() -> {
             try { return AndroidRelease.check(); }
             catch (Exception e) { throw new CompletionException(e); }
         }));
     }
 
+    AppUpdates(Activity activity, View button) {
+        this(activity);
+        button.setOnClickListener(view -> check());
+    }
+
     AppUpdates(Activity activity, View button, Supplier<CompletableFuture<AndroidRelease>> lookup) {
         this.activity = activity;
         this.lookup = lookup;
-        button.setOnClickListener(view -> check());
+        if (button != null) button.setOnClickListener(view -> check());
     }
 
     void start() { started = true; }
@@ -41,7 +46,7 @@ final class AppUpdates {
         dialog = null;
     }
 
-    private void check() {
+    void check() {
         if (!started || activity.isFinishing() || activity.isDestroyed()) return;
         AlertDialog progress = new AlertDialog.Builder(activity).setTitle(R.string.updates)
                 .setMessage(activity.getString(R.string.checking) + "\nVydrop " + BuildConfig.VERSION_NAME)

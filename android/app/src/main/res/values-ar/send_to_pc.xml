@@ -1,0 +1,18 @@
+<resources>
+    <string name="more_actions">أدوات إضافية</string>
+    <string name="pc_send">إرسال إلى الكمبيوتر</string>
+    <string name="pc_pair">الربط بجهاز كمبيوتر</string>
+    <string name="pc_help">على نفس شبكة الواي فاي، افتح إعدادات Vydrop على الكمبيوتر واختر «استقبال من الهاتف». الصق رابط الربط المؤقت هنا أو امسح رمز QR بتطبيق الكاميرا.</string>
+    <string name="pc_pending">جارٍ الاتصال بالكمبيوتر…</string>
+    <string name="pc_approve">في انتظار موافقتك على الكمبيوتر…</string>
+    <string name="pc_next">اتصال</string>
+    <string name="pc_confirm">إرسال %1$s إلى %2$s؟ سيستلم الكمبيوتر الرابط ويستخدم خيار %3$s وإعدادات الحفظ الخاصة به.</string>
+    <string name="pc_success">تمت الإضافة لقائمة التنزيل على الكمبيوتر</string>
+    <string name="pc_keep">لم يصل التأكيد. راجع قائمة التنزيل على الكمبيوتر قبل إعادة المحاولة. لا يزال رابطك هنا.</string>
+    <string name="pc_failed">تعذّر الربط. تحقق من الشبكة واستخدم رمزًا جديدًا من جهازك.</string>
+    <string name="pc_invalid">استخدم رابط الربط المعروض على جهازك.</string>
+    <string name="pc_ready">رابط الربط جاهز. اختر التنزيل واضغط على إرسال إلى الكمبيوتر.</string>
+    <string name="pc_custom">تتم مشاركة الرابط واختيار الفيديو أو الصوت فقط. المسارات والمقاطع والمجلدات المخصصة تظل على الهاتف.</string>
+    <string name="clip_action">قص الفيديو أو اختيار فصل</string>
+    <string name="clip_no_subs">ألغِ تحديد المقطع لإضافة الترجمة.</string>
+</resources>

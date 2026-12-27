@@ -66,7 +66,7 @@ final class Views {
     }
 
     TextView heading(int title) {
-        TextView label = text(activity.getString(title), compactHeight() ? 22 : 28, ink, true);
+        TextView label = text(activity.getString(title), compactHeight() ? 22 : 24, ink, true);
         label.setPadding(0, dp(compactHeight() ? 0 : 8), 0, dp(4));
         label.setAccessibilityHeading(true);
         return label;
@@ -88,7 +88,7 @@ final class Views {
     Drawable navigationIcon(int icon, boolean selected) {
         GradientDrawable indicator = box(selected ? selection : navigation, 0, 18);
         indicator.setSize(dp(56), dp(32));
-        LayerDrawable badge = new LayerDrawable(new Drawable[]{indicator, icon(icon, selected ? accent : muted)});
+        LayerDrawable badge = new LayerDrawable(new Drawable[]{indicator, icon(icon, selected ? ink : muted)});
         badge.setLayerGravity(1, Gravity.CENTER);
         badge.setLayerSize(1, dp(24), dp(24));
         return badge;
@@ -121,7 +121,7 @@ final class Views {
         button.setMinWidth(dp(48));
         button.setMinHeight(dp(48));
         button.setPadding(dp(12), dp(8), dp(12), dp(8));
-        button.setTextColor(accent);
+        button.setTextColor(ink);
         button.setTextSize(14);
         button.setOnClickListener(v -> action.run());
         return button;
@@ -131,8 +131,8 @@ final class Views {
         Button b = button(activity.getString(title), click);
         b.setTextColor(onAction);
         b.setTextSize(16);
-        b.setMinHeight(dp(56));
-        b.setBackground(ripple(action, 0, 18));
+        b.setMinHeight(dp(52));
+        b.setBackground(ripple(action, 0, 12));
         b.setCompoundDrawablesRelativeWithIntrinsicBounds(icon(R.drawable.ic_download, onAction), null, null, null);
         b.setCompoundDrawablePadding(dp(10));
         return b;
@@ -172,15 +172,15 @@ final class Views {
 
     Button choice(String label, boolean selected, int iconId, Runnable action) {
         Button b = button(label, action);
-        int color = selected ? accent : ink;
+        int color = selected ? ink : muted;
         b.setSelected(selected);
         b.setTextColor(color);
-        b.setBackground(ripple(selected ? selection : surface, selected ? accent : outline, 14));
+        b.setBackground(ripple(selected ? surface : tonal, selected ? outline : 0, 10));
         b.setPadding(dp(8), dp(8), dp(8), dp(8));
-        b.setMinHeight(dp(iconId == 0 ? 48 : 56));
+        b.setMinHeight(dp(48));
         if (iconId != 0 && !largeText()) {
             b.setTextSize(16);
-            b.setCompoundDrawablesRelativeWithIntrinsicBounds(icon(iconId, color), null, null, null);
+            b.setCompoundDrawablesRelativeWithIntrinsicBounds(icon(iconId, selected ? accent : color), null, null, null);
         } else if (selected && !largeText()) {
             b.setCompoundDrawablesRelativeWithIntrinsicBounds(icon(R.drawable.ic_check, color), null, null, null);
         }
@@ -190,7 +190,11 @@ final class Views {
     }
 
     ImageView mediaIcon(boolean audio) {
-        ImageView icon = image(audio ? R.drawable.ic_audio : R.drawable.ic_video, ink);
+        return mediaIcon(audio, false);
+    }
+
+    ImageView mediaIcon(boolean audio, boolean photo) {
+        ImageView icon = image(photo ? R.drawable.ic_photo : audio ? R.drawable.ic_audio : R.drawable.ic_video, ink);
         icon.setBackground(box(tonal, 0));
         icon.setPadding(dp(10), dp(10), dp(10), dp(10));
         return icon;

@@ -12,7 +12,8 @@ enum DownloadOption {
     HD(R.string.hd, 720, null),
     SD(R.string.sd, 480, null),
     M4A(R.string.m4a, 0, "m4a"),
-    MP3(R.string.mp3, 0, "mp3");
+    MP3(R.string.mp3, 0, "mp3"),
+    PHOTO(R.string.photo, 0, null);
 
     final int label;
     final int height;
@@ -29,13 +30,39 @@ enum DownloadOption {
         return QUICK;
     }
 
-    boolean acceptsDirect(String ext) {
-        if (audio != null) return audio.equals(ext);
-        // A direct file has a single rendition even when a resolution was requested.
-        return "mp4".equals(ext) || "webm".equals(ext);
+    int labelFor(boolean directVideo) {
+        if (directVideo && this == QUICK) return R.string.original_file;
+        if (directVideo && this == BEST) return R.string.gallery_mp4;
+        return label;
+    }
+
+    String description(android.content.Context context, boolean directVideo, int resolution) {
+        String label = context.getString(labelFor(directVideo));
+        if (audio != null || resolution <= 0) return label;
+        if (height == resolution) return resolution + "p";
+        if (height > 0)
+            return context.getString(R.string.saved_requested, resolution + "p", height + "p");
+        return context.getString(R.string.saved_resolution, resolution + "p", label);
     }
 
     void configure(YoutubeDLRequest request, File staging, File cache) {
+        configure(request, staging, cache, DownloadSpec.DEFAULT);
+    }
+
+    void configure(YoutubeDLRequest request, File staging, File cache, DownloadSpec spec) {
+        if (this == PHOTO) {
+            // Only fetch metadata. InstagramPhoto validates and saves the selected still.
+            request.addOption("--ignore-config");
+            request.addOption("--no-plugin-dirs");
+            request.addOption("--no-playlist");
+            request.addOption("--no-warnings");
+            request.addOption("--socket-timeout", "10");
+            request.addOption("--extractor-retries", "1");
+            request.addOption("--extractor-args", "instagram:vydrop_photo=1");
+            request.addOption("--skip-download");
+            request.addOption("--dump-single-json");
+            return;
+        }
         request.addOption("--ignore-config");
         request.addOption("--cache-dir", cache.getAbsolutePath());
         request.addOption("--continue");
@@ -63,14 +90,29 @@ enum DownloadOption {
         // The post-processor is the authority on the final name, including remuxes.
         request.addCommands(Arrays.asList("--print-to-file", "after_move:%(filepath)j",
                 new File(staging, DownloadFiles.RECEIPT).getAbsolutePath()));
+        if (audio == null)
+            request.addCommands(Arrays.asList("--print-to-file", "before_dl:%(acodec)s",
+                    new File(staging, MediaValidation.EXPECTED).getAbsolutePath()));
         request.addOption("-o", new File(staging, "%(title).100B [%(id).32B].%(ext)s").getAbsolutePath());
         if (audio != null) {
-            request.addOption("-f", "ba[ext=" + audio + "]/ba/b");
+            request.addOption("-f", spec.format().isEmpty() ? "ba[ext=" + audio + "]/ba/b" : spec.format());
             request.addOption("-x");
             request.addOption("--audio-format", audio);
+            request.addOption("--embed-metadata");
+            if (spec.bitrate() > 0) request.addOption("--audio-quality", spec.bitrate() + "K");
             return;
         }
-        if (this == QUICK) {
+        if (!spec.subtitles().isEmpty()) {
+            request.addOption(spec.automatic() ? "--write-auto-subs" : "--write-subs");
+            request.addOption("--sub-langs", "^" + spec.subtitles() + "$");
+            request.addOption("--sub-format", "srt/vtt/ass/ttml");
+            request.addOption("--embed-subs");
+            request.addOption("--remux-video", "mkv");
+            request.addOption("--merge-output-format", "mkv");
+        }
+        if (!spec.format().isEmpty()) {
+            request.addOption("-f", spec.format());
+        } else if (this == QUICK) {
             // A combined stream needs one request and no merge on most sites.
             request.addOption("-f", "b[ext=mp4]/b/bv[ext=mp4]+ba[ext=m4a]/bv+ba/bv");
         } else if (this == BEST) {

@@ -1,0 +1,31 @@
+<resources>
+    <string name="photo">Photo</string>
+    <string name="photos">Photos</string>
+    <string name="save_photo">Save photo</string>
+    <string name="photo_available">Photo post</string>
+    <string name="finding_photo">Finding photo…</string>
+    <string name="instagram_image_only">This post has a photo. You can save it without the Instagram audio.</string>
+    <string name="instagram_no_photo">No photo was available for this link. Share a photo from the post or try Video.</string>
+    <string name="photo_hint">Saves the selected photo or the first photo in the post, without audio.</string>
+    <string name="saved_requested">Saved at %1$s · Requested %2$s</string>
+    <string name="video_received">Video complete ✓ · %1$s</string>
+    <string name="already_downloading">Already in the queue</string>
+    <string name="cancel_title">Cancel this download?</string>
+    <string name="cancel_message">%1$s\n\nVydrop will discard the unfinished file. You’ll need to download it again.</string>
+    <string name="cancel_discard">Cancel and discard</string>
+    <string name="keep_downloading">Keep downloading</string>
+    <string name="cancel_download">Cancel download</string>
+    <string name="pause">Pause</string>
+    <string name="resume">Resume</string>
+    <string name="paused">Paused</string>
+    <string name="discard_paused">Discard this paused download and its temporary files? You’ll need to start again.</string>
+    <string name="cannot_pause">Could not pause this download. Try again.</string>
+    <string name="change_format">Change format</string>
+    <string name="edit_options">Edit options</string>
+    <string name="free_space">Manage storage</string>
+    <string name="queue_format_error">This format could not be prepared for playback. Try another format.</string>
+    <string name="queue_network_error">The connection was interrupted. Check your network and retry.</string>
+    <string name="queue_source_error">The source did not provide this file. Check the link or try again later.</string>
+    <string name="queue_busy_error">The source is busy. Wait a little before retrying.</string>
+    <string name="queue_unknown_error">Check the link and try again. You can also change the download options.</string>
+</resources>
