@@ -28,9 +28,11 @@ Extract the complete ZIP before opening **Vydrop.exe**. Keep the **Browser** fol
 
 ## Android 10 and later
 
-**[Android 1.0.2 prerelease](download.md#android)** · [ARM64 APK, 62.2 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-arm64.apk) · [Universal APK, 207.6 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-universal.apk)
+**[Android 1.0.3 prerelease](download.md#android)** · [ARM64 APK, 62.5 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.3/Vydrop-Android-1.0.3-arm64.apk) · [Universal APK, 208.0 MB](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.3/Vydrop-Android-1.0.3-universal.apk)
 
-Share a link to **Vydrop**, choose a video quality or an audio format (MP3 or M4A), then tap **Download**. Follow progress in **Queue**. Open completed files in **Library** or `Downloads/Vydrop`.
+Share a link with **Vydrop**, choose a video quality or an audio format (MP3 or M4A), then tap **Download**. Use **Pause** and **Resume** in **Queue**. Open completed files in **Library**.
+
+For a public Instagram photo post, tap **Save photo**. Find the image in **Library → Photos**. Photos are saved without audio.
 
 This prerelease still needs physical-device testing. Keep Play Protect enabled and stop if installation is blocked.
 

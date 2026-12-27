@@ -28,9 +28,11 @@ last_reviewed: 2026-12-13
 
 ## أندرويد 10 أو أحدث
 
-**[إصدار أندرويد التجريبي 1.0.2](download.md#android)** · [نسخة ARM64 بحجم 62.2 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-arm64.apk) · [النسخة الشاملة بحجم 207.6 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-universal.apk)
+**[إصدار أندرويد التجريبي 1.0.3](download.md#android)** · [نسخة ARM64 بحجم 62.5 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.3/Vydrop-Android-1.0.3-arm64.apk) · [النسخة الشاملة بحجم 208.0 ميجابايت](https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.3/Vydrop-Android-1.0.3-universal.apk)
 
-شارك الرابط مع **Vydrop**، واختر جودة الفيديو أو صيغة الصوت MP3 أو M4A، ثم اضغط **تنزيل**. تظهر الصورة المصغّرة ونسبة التقدّم في **القائمة**. افتح الملفات المكتملة من **المكتبة** أو مجلد `Downloads/Vydrop`.
+شارك الرابط مع **Vydrop**، واختر جودة الفيديو أو صيغة الصوت MP3 أو M4A، ثم اضغط **تنزيل**. من **القائمة** يمكنك متابعة التقدّم وإيقاف التنزيل مؤقتًا واستئنافه. افتح الملفات المكتملة من **المكتبة**.
+
+لحفظ صورة من منشور عام على إنستغرام، اضغط **حفظ الصورة**. ستجدها في **المكتبة ← الصور** بدون صوت.
 
 لم يُختبر هذا الإصدار بعد على هاتف فعلي. أبقِ Google Play Protect مفعّلًا وتوقّف إذا منع التثبيت.
 

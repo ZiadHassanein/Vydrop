@@ -4,17 +4,17 @@
 
 <p align="center">
   <a href="https://github.com/ZiadHassanein/Vydrop/releases/download/v4.4.22/Vydrop-v4.4.22-win-x64.zip"><img src="assets/download-windows.svg" width="210" alt="Download Vydrop v4.4.22 ZIP for Windows — App and extensions"></a>
-  <a href="https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-arm64.apk"><img src="assets/download-android.svg" width="210" alt="Download Vydrop 1.0.2 for Android 10 and later — ARM64 APK, 62.2 MB"></a>
-  <a href="https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.2/Vydrop-Android-1.0.2-universal.apk"><img src="assets/download-android-universal.svg" width="210" alt="Download Vydrop 1.0.2 for Android 10 and later — Universal APK, 207.6 MB"></a>
+  <a href="https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.3/Vydrop-Android-1.0.3-arm64.apk"><img src="assets/download-android.svg" width="210" alt="Download Vydrop 1.0.3 for Android 10 and later — ARM64 APK, 62.5 MB"></a>
+  <a href="https://github.com/ZiadHassanein/Vydrop/releases/download/android-v1.0.3/Vydrop-Android-1.0.3-universal.apk"><img src="assets/download-android-universal.svg" width="210" alt="Download Vydrop 1.0.3 for Android 10 and later — Universal APK, 208.0 MB"></a>
 </p>
 
 | Platform | Download | What to choose |
 | --- | --- | --- |
 | Windows 10 or 11, x64 | [4.4.22 · Stable](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.22) | Extract the complete ZIP. It includes the app and the optional browser extension. |
-| Android 10 or later | [1.0.2 · Preview](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v1.0.2) | Choose **ARM64** (62.2 MB) for 64-bit ARM phones. Choose **Universal** (207.6 MB) if unsure. Both offer the same features. |
+| Android 10 or later | [1.0.3 · Preview](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v1.0.3) | Choose **ARM64** (62.5 MB) for 64-bit ARM phones. Choose **Universal** (208.0 MB) if unsure. Both offer the same features. |
 
 > [!IMPORTANT]
-> The Windows executable is unsigned. Android 1.0.2 still needs physical phone testing, including conversion on 16 KB devices. A user reported a Play Protect block with the earlier 0.2.0 ARM64 build. Keep Play Protect enabled and stop if it blocks installation. [Security and verification](SECURITY.md)
+> The Windows executable is unsigned. Android 1.0.3 still needs physical phone testing, including conversion on 16 KB devices. A user reported a Play Protect block with the earlier 0.2.0 ARM64 build. Keep Play Protect enabled and stop if it blocks installation. [Security and verification](SECURITY.md)
 
 [Get started](#getting-started) · [Browser setup](#browser-extension) · [Documentation](https://ziadhassanein.github.io/Vydrop/) · [Report a problem](https://github.com/ZiadHassanein/Vydrop/issues/new/choose) · [Contact us](#contact-us)
 
@@ -31,7 +31,9 @@ Paste a link or send one from your browser. Choose the format and quality for ea
 
 ## Android
 
-Share a link to **Vydrop** from another app or paste it on **Add**. Choose a video resolution or save just the audio. Watch progress in **Queue** and open the finished file from **Library**.
+Share a link with **Vydrop** or paste it in **Add**. Choose a video quality or save the audio as MP3 or M4A. In **Queue**, tap **Pause** to stop a download and **Resume** to continue it later. Some sources may restart the transfer.
+
+**Instagram photos.** Share a public Instagram post and tap **Save photo**. If a photo post failed as a video, you can also tap **Save photo** on its queue entry. Find the image in **Library → Photos**. The saved image has no soundtrack.
 
 <p align="center">
   <a href="docs/images/screenshots/android-add-en.png"><img src="docs/images/screenshots/android-add-en.png" width="29%" alt="Choose video or audio and preferred quality"></a>
@@ -53,13 +55,15 @@ Share a link to **Vydrop** from another app or paste it on **Add**. Choose a vid
 
 ### Android 10 and later
 
-Vydrop follows the phone’s language. To switch between English and Arabic, search your phone’s **Settings** for **Language**, change the system language and reopen Vydrop. This changes the language across the phone. Version 1.0.2 has no separate app language setting.
+Tap **العربية** or **English** at the top to change the app language. Use **⋮ → Appearance** to choose a theme.
 
 1. Download the matching APK and open it to review Android’s installation prompt.
-2. In your browser or another app, tap **Share → Vydrop**. Choose **Video** for Quick download, Best available, 1080p, 720p or 480p. Choose **Audio** for M4A or MP3.
-3. Tap **Download**. Files go to `Downloads/Vydrop`. Use the circular arrows to check for updates and confirm installation in Android.
+2. In your browser or another app, tap **Share → Vydrop**. Choose **Video** for Quick download, Best for this phone, 1080p, 720p or 480p. Choose **Audio** for M4A or MP3.
+3. Tap **Download**. Open the saved file in **Library** or the default folder, `Downloads/Vydrop`.
 
-Resolutions are preferences and depend on the source. Quick download favors a combined video and audio stream. Best available may need extra time and storage to convert video for playback. [Android guide and source](https://github.com/ZiadHassanein/Vydrop/tree/android-v1.0.2/android)
+Resolutions depend on the source. **Quick download** favors a single file containing video and audio. **Best for this phone** prioritizes playback in Gallery and may take extra time to convert the video.
+
+To update from 1.0.2, tap the circular arrows. In 1.0.3, open **⋮ → Check for updates**. When an update is available, tap **Download**, then open the APK to confirm installation in Android. [Android guide and source](https://github.com/ZiadHassanein/Vydrop/tree/android-v1.0.3/android)
 
 ## Browser extension
 
@@ -149,7 +153,7 @@ Vydrop checks for verified yt-dlp and Deno updates once daily when starting a do
 ./scripts/package.ps1 -Version 4.4.22
 ```
 
-**Android.** Open the [Android source folder](https://github.com/ZiadHassanein/Vydrop/tree/android-v1.0.2/android) in Android Studio. Its README covers the Gradle wrapper, APK variants and local media checks.
+**Android.** Open the [Android source folder](https://github.com/ZiadHassanein/Vydrop/tree/android-v1.0.3/android) in Android Studio. Its README covers the Gradle wrapper, APK variants and local media checks.
 
 See [LICENSE](LICENSE) for Vydrop’s source license and [third-party notices](THIRD-PARTY-NOTICES.txt) for bundled components. [Plain-text documentation](docs/llms-full.txt) is also available.
 
@@ -163,9 +167,13 @@ See [LICENSE](LICENSE) for Vydrop’s source license and [third-party notices](T
 
 **ويندوز 10 و11 ‏(64 بت)** — [نزّل الإصدار 4.4.22](https://github.com/ZiadHassanein/Vydrop/releases/tag/v4.4.22)، وفك ضغط الملف كاملًا، ثم افتح **Vydrop.exe**. الصق الرابط واختر الصيغة والجودة ومجلد الحفظ. لإعداد إضافة المتصفح، افتح **الإعدادات ← الربط بالمتصفح** واختر متصفحك، ثم استخدم المسار الذي ينسخه التطبيق. [دليل الإضافة بالصور](https://ziadhassanein.github.io/Vydrop/ar/browser-extension-setup.html)
 
-**أندرويد 10 أو أحدث** — [نزّل الإصدار التجريبي 1.0.2](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v1.0.2). اختر ARM64 لهواتف ARM بنظام 64 بت، أو Universal إذا لم تكن متأكدًا. اترك حماية Google Play مفعّلة وتوقّف إذا منعت التثبيت. شارك الرابط مع Vydrop، واختر فيديو أو صوتًا، وحدّد الجودة ثم اضغط **تنزيل**. ستجد الملف في مجلد `Downloads/Vydrop`.
+**أندرويد 10 أو أحدث** — [نزّل الإصدار التجريبي 1.0.3](https://github.com/ZiadHassanein/Vydrop/releases/tag/android-v1.0.3). اختر ARM64 لهواتف ARM بنظام 64 بت، أو Universal إذا لم تكن متأكدًا. اترك حماية Google Play مفعّلة وتوقّف إذا منعت التثبيت. شارك الرابط مع Vydrop، واختر فيديو أو صوتًا، وحدّد الجودة ثم اضغط **تنزيل**. ستجد الملف في مجلد `Downloads/Vydrop`.
 
-**تغيير اللغة على أندرويد** — يتبع التطبيق لغة الهاتف. ابحث عن «اللغة» في إعدادات الهاتف، واختر العربية أو الإنجليزية ثم أعد فتح Vydrop. يتغيّر بذلك إعداد اللغة للهاتف كله. لا يوجد في الإصدار 1.0.2 خيار مستقل للغة التطبيق.
+**صور إنستغرام** — شارك رابط منشور عام مع Vydrop ثم اضغط **حفظ الصورة**. إذا تعذّر تنزيل المنشور كفيديو، يمكنك حفظ الصورة من **القائمة** أيضًا. ستجدها في **المكتبة ← الصور** بدون صوت.
+
+**إدارة التنزيلات** — افتح **القائمة** واضغط **إيقاف مؤقت** ثم **استئناف** عندما تريد المتابعة. قد يبدأ التنزيل من جديد حسب الموقع.
+
+**تغيير اللغة على أندرويد** — اضغط **العربية** أو **English** أعلى الشاشة لتغيير لغة التطبيق فقط. للتحديث من الإصدار 1.0.2 اضغط السهمين الدائريين. في الإصدار 1.0.3 اختر **⋮ ← البحث عن تحديثات**.
 
 ### أسئلة شائعة
 
@@ -203,7 +211,7 @@ See [LICENSE](LICENSE) for Vydrop’s source license and [third-party notices](T
 
 ## Contact us
 
-On Android, tap the envelope next to the update button. On Windows, use **Contact us** in the footer. Choose **LinkedIn**, **GitHub** or **Email**, then select the profile or address you want.
+On Android, open **⋮ → Contact us**. On Windows, use **Contact us** in the footer. Choose **LinkedIn**, **GitHub** or **Email**, then select the profile or address you want.
 
 | Email | GitHub | LinkedIn |
 | --- | --- | --- |
